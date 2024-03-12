@@ -1,0 +1,71 @@
+#root {
+  display: flex;
+  align-items: start;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 0;
+  padding: 2rem;
+}
+
+.BarChart {
+  display: flex;
+  flex-direction: column;
+}
+
+.BarChart-Title {
+  margin-bottom: 0.25rem;
+}
+
+.BarChart-Bars {
+  display: flex;
+  align-items: end;
+  height: 120px;
+  gap: 0.5rem;
+}
+
+.BarChart-Bar {
+  height: calc(var(--BarChart-height) * 100%);
+  background-color: #e16a00;
+  width: 1rem;
+}
+
+.BarChart-Legends {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.BarChart-Legend {
+  width: 1rem;
+  text-align: center;
+}
+
+.Radio-Button {
+  width: 64px;
+  filter: grayscale(1);
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.Radio-Button:hover {
+  filter: grayscale(0.5);
+}
+
+.Radio-Button--active, .Radio-Button:hover.Radio-Button--active {
+  filter: grayscale(0);
+}
+
+.InputRange {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.Row {
+  display: flex;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.Column {
+  flex: 1;
+}

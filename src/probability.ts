@@ -1,0 +1,56 @@
+export const PROBABILITY_MAP_IDENTITY: ProbabilityMap = new Map([[0, 1]]);
+
+function probabilityOfGettingExactly(
+  successChance: number,
+  sucesses: number,
+  tries: number
+): number {
+  const combinations = binomialCoefficient(tries, sucesses);
+  const successProbability = Math.pow(successChance, sucesses);
+  const failureProbability = Math.pow(1 - successChance, tries - sucesses);
+  const probability = combinations * successProbability * failureProbability;
+
+  return probability;
+}
+
+// n choose k
+function binomialCoefficient(n: number, k: number) {
+  let coefficient = 1;
+
+  for (let i = 1; i <= k; i++) {
+    coefficient *= (n - i + 1) / i;
+  }
+
+  return coefficient;
+}
+
+// A ProbabilityMap maps values to probabilities.
+// The ProbabilityMap for a fair, 4-sided die is:
+// { 1 → 0.25, 2 → 0.25, 3 → 0.25, 4 → 0.25 }
+// The ProbabilityMap for a fair coin where one side is worth 5, and the other 2 is:
+// {5: 0.5, 2: 0.5}
+// The probabilties (i.e. the values of the map) must add up to one. The order of the
+// entries is irrelevant.
+// This data structure has the property that it can be merged using the function below.
+// Taking the 4-sided die from above and merging it with another 4 sided die gives a
+// new ProbabilityMap:
+// { 2 → 0.0625, 3 → 0.125, 4 → 0.1875, 5 → 0.25, 6 → 0.1875, 7 → 0.125, 8 → 0.0625 }
+export type ProbabilityMap = Map<number, number>;
+
+function merge(
+  probabilities1: ProbabilityMap,
+  probabilities2: ProbabilityMap
+): ProbabilityMap {
+  const result: ProbabilityMap = new Map();
+  for (let [v1, p1] of probabilities1.entries()) {
+    for (let [v2, p2] of probabilities2.entries()) {
+      const v = v1 + v2;
+      const p = p1 * p2 + (result.get(v) || 0);
+      result.set(v, p);
+    }
+  }
+
+  return result;
+}
+
+export { probabilityOfGettingExactly, merge };

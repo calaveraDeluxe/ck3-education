@@ -1,0 +1,155 @@
+import { ProbabilityMap, probabilityOfGettingExactly } from "../probability";
+
+enum Trait {
+  Shrewd = 1,
+  GoodIntellect1,
+  GoodIntellect2,
+  GoodIntellect3,
+  Dull,
+  BadIntellect1,
+  BadIntellect2,
+  BadIntellect3,
+  Inbred
+}
+
+enum Affinity {
+  Positive = 1,
+  Neutral,
+  Negative
+}
+
+function wardEducation(
+  childTraits: Trait[],
+  childAffinity: Affinity,
+  hasEducator: boolean,
+  educatorTraits: Trait[],
+  educatorTrainingSkill: number,
+  educatorLearningSkill: number,
+  hasStorytellerTradition: boolean
+): ProbabilityMap {
+  let success =
+    60 +
+    successModifications(
+      childTraits,
+      childAffinity,
+      hasEducator,
+      educatorTraits,
+      educatorTrainingSkill,
+      educatorLearningSkill,
+      hasStorytellerTradition
+    );
+  let failure =
+    40 + failureModifications(childTraits, hasEducator, educatorTraits);
+
+  const total = success + failure;
+
+  const successChance = success / total;
+
+  const result: ProbabilityMap = new Map();
+  for (let i = 0; i <= 10; i++) {
+    const probability = probabilityOfGettingExactly(successChance, i, 10);
+    result.set(i * 2, probability);
+  }
+
+  return result;
+}
+
+function successModifications(
+  childTraits: Trait[],
+  childAffinity: Affinity,
+  hasEducator: boolean,
+  educatorTraits: Trait[],
+  educatorTrainingSkill: number,
+  educatorLearningSkill: number,
+  hasStorytellerTradition: boolean
+): number {
+  let successModification = 0;
+
+  if (childTraits.includes(Trait.GoodIntellect3)) {
+    successModification += 20;
+  }
+  if (childTraits.includes(Trait.GoodIntellect2)) {
+    successModification += 15;
+  }
+  if (
+    childTraits.includes(Trait.GoodIntellect1) ||
+    childTraits.includes(Trait.Shrewd)
+  ) {
+    successModification += 10;
+  }
+
+  if (hasEducator) {
+    if (educatorTraits.includes(Trait.GoodIntellect3)) {
+      successModification += 15;
+    }
+    if (educatorTraits.includes(Trait.GoodIntellect2)) {
+      successModification += 10;
+    }
+    if (
+      educatorTraits.includes(Trait.GoodIntellect1) ||
+      educatorTraits.includes(Trait.Shrewd)
+    ) {
+      successModification += 5;
+    }
+
+    successModification += educatorTrainingSkill * 0.4; // educator_skill_modifier_factor
+    successModification += educatorLearningSkill * 0.2; // educator_learning_skill_modifier_factor
+
+    if (hasStorytellerTradition) {
+      successModification += 10;
+    }
+  }
+
+  if (childAffinity === Affinity.Positive) {
+    successModification += 20; // matching_childhood_trait_modifier_value
+  } else if (childAffinity === Affinity.Negative) {
+    successModification -= 20; // mismatching_childhood_trait_modifier_value
+  }
+
+  return successModification;
+}
+
+function failureModifications(
+  childTraits: Trait[],
+  hasEducator: boolean,
+  educatorTraits: Trait[]
+): number {
+  let failure = 0;
+
+  if (
+    childTraits.includes(Trait.BadIntellect3) ||
+    childTraits.includes(Trait.Inbred)
+  ) {
+    failure += 20;
+  }
+  if (childTraits.includes(Trait.BadIntellect2)) {
+    failure += 15;
+  }
+  if (
+    childTraits.includes(Trait.BadIntellect1) ||
+    childTraits.includes(Trait.Dull)
+  ) {
+    failure += 10;
+  }
+
+  if (hasEducator) {
+    if (educatorTraits.includes(Trait.BadIntellect3)) {
+      failure += 15;
+    }
+    if (educatorTraits.includes(Trait.BadIntellect2)) {
+      failure += 10;
+    }
+    if (
+      educatorTraits.includes(Trait.BadIntellect1) ||
+      educatorTraits.includes(Trait.Dull)
+    ) {
+      failure += 5;
+    }
+  } else {
+    failure += 20;
+  }
+
+  return failure;
+}
+
+export { Trait, Affinity, wardEducation };
