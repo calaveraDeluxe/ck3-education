@@ -16,7 +16,6 @@
 - What are styleFns and should we have a common type for them?
 - Dynasty Legitimacy lvl. 5 effect 
   - icon
-- hasKinLgacyStudiousYouth <- typo
 - Tooltips can overflow page
 - Estate Education Hall also works if liege has it
 ---------------------------------

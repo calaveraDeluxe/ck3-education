@@ -55,7 +55,7 @@ type Settings = {
   childBastardTrait: Trait | undefined;
   hasCultureTraditionCharismatic: boolean;
   hasCultureTraditionAgrarian: boolean;
-  hasKinLgacyStudiousYouth: boolean;
+  hasKinLegacyStudiousYouth: boolean;
   childAffinity: Affinity;
   visitsUniversity: boolean;
   estateHasEducationHall: boolean;
@@ -78,7 +78,7 @@ const defaultSettings: Readonly<Settings> = {
   childBastardTrait: undefined,
   hasCultureTraditionCharismatic: false,
   hasCultureTraditionAgrarian: false,
-  hasKinLgacyStudiousYouth: false,
+  hasKinLegacyStudiousYouth: false,
   childAffinity: Affinity.Neutral,
   visitsUniversity: false,
   estateHasEducationHall: false,
@@ -131,7 +131,7 @@ function App(): React.ReactNode {
   const [childBastardTrait, toggleChildBastardTrait, _setChildBastardTrait] = useToggleState<Trait>(loadedSettings.childBastardTrait);
   const [hasCultureTraditionCharismatic, setHasCultureTraditionCharismatic] = useState(loadedSettings.hasCultureTraditionCharismatic);
   const [hasCultureTraditionAgrarian, setHasCultureTraditionAgrarian] = useState(loadedSettings.hasCultureTraditionAgrarian);
-  const [hasKinLgacyStudiousYouth, setHasKinLgacyStudiousYouth] = useState(loadedSettings.hasKinLgacyStudiousYouth);
+  const [hasKinLegacyStudiousYouth, setHasKinLegacyStudiousYouth] = useState(loadedSettings.hasKinLegacyStudiousYouth);
   const [childAffinity, setChildAffinity] = useState(loadedSettings.childAffinity);
   const [visitsUniversity, setVisitsUniversity] = useState(loadedSettings.visitsUniversity);
   const [estateHasEducationHall, setEstateHasEducationHall] = useState(loadedSettings.estateHasEducationHall);
@@ -157,7 +157,7 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
@@ -194,7 +194,7 @@ function App(): React.ReactNode {
         </Checkbox.ContentOutsidelabel>
       </Checkbox>
 
-      <Checkbox value={hasKinLgacyStudiousYouth} setter={setHasKinLgacyStudiousYouth}>
+      <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>
         Has dynasty legacy "Studious Youth"
         <Tooltip>
           <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
@@ -307,7 +307,7 @@ function App(): React.ReactNode {
       hasStoryTellerTradition,
     ),
     visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
-    hasKinLgacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
+    hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
     hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
     hasCultureTraditionCharismatic ? cultureTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
     hasCultureTraditionAgrarian ? cultureTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
