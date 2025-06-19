@@ -1,17 +1,17 @@
 import { Trait, Modifier } from "../lib/ck3Info";
 import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityOfGettingExactly } from "../lib/probability";
 
-// From 00_councillor_effects.txt add_patronage_spouse_education_points_effect
-
-// FIXME: Consistent naming
-const _low_skill_rating = 5;
+// From 00_basic_values.txt
+const _lowSkillRating = 5;
 const mediocreSkillRating = 8;
-const MediumSkillRating = 10;
-const DecentSkillRating = 12;
-const _HighSkillRating = 15;
-const VeryHighSkillRating = 18;
-const _ExtremelyHighSkillRating = 20;
+const mediumSkillRating = 10;
+const decentSkillRating = 12;
+const _highSkillRating = 15;
+const veryHighSkillRating = 18;
+const _extremelyHighSkillRating = 20;
+const _monumentallyHighSkillRating = 25;
 
+// From 00_councillor_effects.txt add_patronage_spouse_education_points_effect
 
 /*
 spouse_learning_tier_1_trigger = {
@@ -63,11 +63,11 @@ function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacte
     (
       spouseCharacterModifiers.includes(Modifier.Learning2) ||
       spouseTraits.includes(Trait.Scholar) ||
-      spouseLearningSkill > DecentSkillRating ||
+      spouseLearningSkill > decentSkillRating ||
       (
         spouseIsPerformingPatronageTask &&
         (
-          spouseLearningSkill > MediumSkillRating ||
+          spouseLearningSkill > mediumSkillRating ||
           spouseCharacterModifiers.includes(Modifier.Learning1) ||
           spouseCharacterModifiers.includes(Modifier.Learning2) ||
           spouseTraits.includes(Trait.Scholar)
@@ -102,11 +102,11 @@ function spouseLearningTier3Trigger(spouseOpinionOfLiege: number, spouseCharacte
   return spouseOpinionOfLiege > 50 &&
     (
       spouseTraits.includes(Trait.Scholar) ||
-      spouseLearningSkill >= VeryHighSkillRating ||
+      spouseLearningSkill >= veryHighSkillRating ||
       (
         spouseIsPerformingPatronageTask &&
         (
-          spouseLearningSkill > MediumSkillRating ||
+          spouseLearningSkill > mediumSkillRating ||
           spouseCharacterModifiers.includes(Modifier.Learning2) ||
           spouseTraits.includes(Trait.Scholar)
         )
