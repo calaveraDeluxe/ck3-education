@@ -1,71 +1,276 @@
 import './App.css'
-import { Trait, Affinity } from "./education/wardEducation";
+import { PROBABILITY_MAP_IDENTITY, merge } from "./lib/probability";
 import { wardEducation } from "./education/wardEducation";
-import { courtEducator } from "./education/courtEducator";
+import { courtTutor } from "./education/courtTutor";
 import { university } from "./education/university";
-import { PROBABILITY_MAP_IDENTITY, ProbabilityMap, merge } from "./probability";
+import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
 import { quantize } from "./education/education";
 import { useState } from 'react';
-import { traitIcons } from './assets/trait-icons';
-import classNames from 'classnames';
+import _ from 'lodash';
+import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
 
-const traitToIcon = new Map<Trait, string>();
-traitToIcon.set(Trait.BadIntellect1, traitIcons.Trait_intellect_bad_1);
-traitToIcon.set(Trait.BadIntellect2, traitIcons.Trait_intellect_bad_2);
-traitToIcon.set(Trait.BadIntellect3, traitIcons.Trait_intellect_bad_3);
-traitToIcon.set(Trait.GoodIntellect1, traitIcons.Trait_intellect_good_1);
-traitToIcon.set(Trait.GoodIntellect2, traitIcons.Trait_intellect_good_2);
-traitToIcon.set(Trait.GoodIntellect3, traitIcons.Trait_intellect_good_3);
-traitToIcon.set(Trait.Dull, traitIcons.Trait_dull);
-traitToIcon.set(Trait.Shrewd, traitIcons.Trait_shrewd);
-traitToIcon.set(Trait.Inbred, traitIcons.Trait_inbred);
-
-const traitToName = new Map<Trait, string>();
-traitToName.set(Trait.BadIntellect1, "Slow");
-traitToName.set(Trait.BadIntellect2, "Stupid");
-traitToName.set(Trait.BadIntellect3, "Imbecile");
-traitToName.set(Trait.GoodIntellect1, "Quick");
-traitToName.set(Trait.GoodIntellect2, "Intelligent");
-traitToName.set(Trait.GoodIntellect3, "Genius");
-traitToName.set(Trait.Dull, "Dull");
-traitToName.set(Trait.Shrewd, "Shrewd");
-traitToName.set(Trait.Inbred, "Inbred");
+import Tooltip from './components/Tooltip';
+import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
+import EducationPointsBarChart from './components/EducationPointsBarChart';
+import EducationLevelBarChart from './components/EducationLevelBarChart';
+import { cultureTraditionCharismatic } from './education/cultureTraditionCharismatic';
+import { cultureTraditionAgrarian } from './education/cultureTraditionAgrarian';
+import LZUTF8 from 'lzutf8';
+import { spousePatronage } from './education/spousePatronage';
+import InputRangeInt from './components/InputRangeInt';
+import Checkbox from './components/Checkbox';
+import OpinionText from './components/OpinionText';
+import InputRangeSkill from './components/InputRangeSkill';
+import SkillRadio from './components/SkillRadio';
+import TraitRadio from './components/TraitRadio';
+import ModifierRadio from './components/ModifierRadio';
+import Row from './components/Row';
+import Column from './components/Column';
 
 
-function createToggle<T>(compareValue: T | undefined, setter: (a: T | undefined) => void) {
-  return function (value: T) {
-    const newValue = value === compareValue ? undefined : value;
-    setter(newValue);
-  }
-}
-
-function useToggleState<T>() {
-  const [value, setter] = useState<T>();
-  const toggle = createToggle(value, setter);
+function useToggleState<T>(initialValue: T | undefined = undefined) {
+  const [value, setter] = useState<T | undefined>(initialValue);
+  const toggle = (newValue: T) => setter(value === newValue ? undefined : newValue)
 
   return [value, toggle, setter] as const;
 }
 
+function useUnclearableToggleState<T>(initialValue: T) {
+  const [value, setter] = useState<T>(initialValue);
+  const toggle = (newValue: T) => setter(newValue);
+
+  return [value, toggle, setter] as const;
+}
+
+function cleanList<T>(list: (T | undefined)[]): T[] {
+  return list.filter((entry): entry is T => !!entry);
+}
+
+type Settings = {
+  childEducationFocusSkill: Skill;
+  childIntellectTrait: Trait | undefined;
+  childWisdomTrait: Trait | undefined;
+  childInbredTrait: Trait | undefined;
+  childBastardTrait: Trait | undefined;
+  hasCultureTraditionCharismatic: boolean;
+  hasCultureTraditionAgrarian: boolean;
+  hasKinLgacyStudiousYouth: boolean;
+  childAffinity: Affinity;
+  visitsUniversity: boolean;
+  hasEducator: boolean;
+  educatorIntellectTrait: Trait | undefined;
+  educatorWisdomTrait: Trait | undefined;
+  educatorTrainingSkill: number;
+  educatorLearningSkill: number;
+  hasStoryTellerTradition: boolean;
+  hasCourtTutor: boolean;
+  courtTutorAptitude: Aptitude;
+};
+
+const defaultSettings: Readonly<Settings> = {
+  childEducationFocusSkill: Skill.Diplomacy,
+  childIntellectTrait: undefined,
+  childWisdomTrait: undefined,
+  childInbredTrait: undefined,
+  childBastardTrait: undefined,
+  hasCultureTraditionCharismatic: false,
+  hasCultureTraditionAgrarian: false,
+  hasKinLgacyStudiousYouth: false,
+  childAffinity: Affinity.Neutral,
+  visitsUniversity: false,
+  hasEducator: false,
+  educatorIntellectTrait: undefined,
+  educatorWisdomTrait: undefined,
+  educatorTrainingSkill: 0,
+  educatorLearningSkill: 0,
+  hasStoryTellerTradition: false,
+  hasCourtTutor: false,
+  courtTutorAptitude: Aptitude.Terrible,
+};
+
+function loadSettingsFromFragment() {
+  const fragment = window.location.hash.substring(1);
+  if (fragment.length === 0) {
+    return defaultSettings;
+  }
+  try {
+    const json = LZUTF8.decompress(fragment, { inputEncoding: 'Base64' });
+    const settings = JSON.parse(json) as Settings;
+    return { ...defaultSettings, ...settings };
+  } catch (e) {
+    if (e instanceof DOMException) {
+      console.error("error in loadSettingsFromFragment", e);
+      return defaultSettings;
+    } else {
+      throw e;
+    }
+  }
+}
+
+function saveSettingsToFragment(settings: Settings) {
+  const json = JSON.stringify(settings);
+  // console.log(json.length, LZUTF8.compress(json, { outputEncoding: 'Base64' }).length, btoa(json).length);
+  const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
+  window.location.hash = base64;
+}
+
+const debouncedSaveSettingsToFragment = _.debounce(saveSettingsToFragment, 50);
+
+const loadedSettings = loadSettingsFromFragment();
+
 function App() {
-  const [childIntellectTrait, toggleChildIntellectTrait, _setChildIntellectTrait] = useToggleState<Trait>();
-  const [childWisdomTrait, toggleChildWisdomTrait, _setChildWisdomTrait] = useToggleState<Trait>();
-  const [childInbredTrait, toggleChildInbredTrait, _setChildInbredTrait] = useToggleState<Trait>();
-  const childTraits = [childIntellectTrait, childWisdomTrait, childInbredTrait].filter((entry): entry is Trait => !!entry);
+  const [childEducationFocusSkill, toggleChildEducationFocusSkill, _setChildEducationFocusSkill] = useUnclearableToggleState<Skill>(loadedSettings.childEducationFocusSkill);
+  const [childIntellectTrait, toggleChildIntellectTrait, _setChildIntellectTrait] = useToggleState<Trait>(loadedSettings.childIntellectTrait);
+  const [childWisdomTrait, toggleChildWisdomTrait, _setChildWisdomTrait] = useToggleState<Trait>(loadedSettings.childWisdomTrait);
+  const [childInbredTrait, toggleChildInbredTrait, _setChildInbredTrait] = useToggleState<Trait>(loadedSettings.childInbredTrait);
+  const [childBastardTrait, toggleChildBastardTrait, _setChildBastardTrait] = useToggleState<Trait>(loadedSettings.childBastardTrait);
+  const [hasCultureTraditionCharismatic, setHasCultureTraditionCharismatic] = useState(loadedSettings.hasCultureTraditionCharismatic);
+  const [hasCultureTraditionAgrarian, setHasCultureTraditionAgrarian] = useState(loadedSettings.hasCultureTraditionAgrarian);
+  const [hasKinLgacyStudiousYouth, setHasKinLgacyStudiousYouth] = useState(loadedSettings.hasKinLgacyStudiousYouth);
+  const [childAffinity, setChildAffinity] = useState(loadedSettings.childAffinity);
+  const [visitsUniversity, setVisitsUniversity] = useState(loadedSettings.visitsUniversity);
 
-  const [childAffinity, setChildAffinity] = useState(Affinity.Neutral);
-  const [visitsUniversity, setVisitsUniversity] = useState(false);
-  const [hasEducator, setHasEducator] = useState(true);
+  const [hasEducator, setHasEducator] = useState(loadedSettings.hasEducator);
+  const [educatorIntellectTrait, toggleEducatorIntellectTrait, _setEducatorIntellectTrait] = useToggleState<Trait>(loadedSettings.educatorIntellectTrait);
+  const [educatorWisdomTrait, toggleEducatorWisdomTrait, _setEducatorWisdomTrait] = useToggleState<Trait>(loadedSettings.educatorWisdomTrait);
+  const [educatorTrainingSkill, setEducatorTrainingSkill] = useState(loadedSettings.educatorTrainingSkill);
+  const [educatorLearningSkill, setEducatorLearningSkill] = useState(loadedSettings.educatorLearningSkill);
+  const [hasStoryTellerTradition, setHasStoryTellerTradition] = useState(loadedSettings.hasStoryTellerTradition);
 
-  const [educatorIntellectTrait, toggleEducatorIntellectTrait, _setEducatorIntellectTrait] = useToggleState<Trait>();
-  const [educatorWisdomTrait, toggleEducatorWisdomTrait, _setEducatorWisdomTrait] = useToggleState<Trait>();
-  const educatorTraits = [educatorIntellectTrait, educatorWisdomTrait].filter((entry): entry is Trait => !!entry);
+  const [hasCourtTutor, setHasCourtTutor] = useState(loadedSettings.hasCourtTutor);
+  const [courtTutorAptitude, setCourtTutorAptitude] = useState(loadedSettings.courtTutorAptitude);
 
-  const [educatorTrainingSkill, setEducatorTrainingSkill] = useState(0);
-  const [educatorLearningSkill, setEducatorLearningSkill] = useState(0);
+  const [hostHasSpouse, setHostHasSpouse] = useState(true);
+  const [isChildOfSpouse, setIsChildOfSpouse] = useState(true);
+  const [spouseOpinionOfChild, setSpouseOpinionOfChild] = useState(0);
+  const [spouseOpinionOfLiege, setSpouseOpinionOfLiege] = useState(0);
+  const [playerCharacterIsParentOfChild, setPlayerCharacterIsParentOfChild] = useState(true);
+  const [spouseScholarTrait, toggleSpouseScholarTrait, _setSpouseScholarTrait] = useToggleState<Trait>();
+  const [spouseLeariningCharacterModifier, toggleSpouseLearningCharacterModifier, _setSpouseLearningCharacterModifier] = useToggleState<Modifier>();
+  const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
+  const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  const [hasStoryTellerTradition, setHasStoryTellerTradition] = useState(false);
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude })
 
-  var probabilities = [
+  const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
+  const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
+  const spouseTraits = cleanList([spouseScholarTrait]);
+  const spouseCharacterModifiers = cleanList([spouseLeariningCharacterModifier]);
+
+  function ChildSettings() {
+    return <div className="SettingsSection">
+      <div className='SettingsSection-Header'>Child</div>
+
+      Education Focus:
+      <SkillRadio options={[Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning]} value={childEducationFocusSkill} toggle={toggleChildEducationFocusSkill}></SkillRadio>
+      <div className='Radio'>
+        Affinity:
+        <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Negative} checked={childAffinity === Affinity.Negative} onChange={() => setChildAffinity(Affinity.Negative)} /> Negative</label>
+        <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Neutral} checked={childAffinity === Affinity.Neutral} onChange={() => setChildAffinity(Affinity.Neutral)} /> Neutral</label>
+        <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Positive} checked={childAffinity === Affinity.Positive} onChange={() => setChildAffinity(Affinity.Positive)} /> Positive</label>
+        <Tooltip>
+          Whether or not the child has an affinity for the choosen Education Focus
+        </Tooltip>
+      </div>
+      Traits:
+      <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={childIntellectTrait} toggle={toggleChildIntellectTrait}></TraitRadio>
+      <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={childWisdomTrait} toggle={toggleChildWisdomTrait}></TraitRadio>
+      <TraitRadio options={[Trait.Inbred]} value={childInbredTrait} toggle={toggleChildInbredTrait}></TraitRadio>
+      <TraitRadio options={[Trait.Bastard, Trait.LegitimizedBastard]} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
+      <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
+        Visits University
+        <Checkbox.ContentOutsidelabel>
+          <Tooltip>
+            <div>Does the Guardian have a University building in their realm?</div>
+            <a href="https://ck3.paradoxwikis.com/Attributes#Point_modifiers" target="_blank">Wiki</a>
+          </Tooltip>
+        </Checkbox.ContentOutsidelabel>
+      </Checkbox>
+
+      <Checkbox value={hasKinLgacyStudiousYouth} setter={setHasKinLgacyStudiousYouth}>
+        Has dynasty legacy "Studious Youth"
+        <Tooltip>
+          <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
+          <a href="https://ck3.paradoxwikis.com/Dynasty#Kin" target="_blank">Wiki</a>
+        </Tooltip>
+      </Checkbox>
+
+      <Checkbox value={hasCultureTraditionCharismatic} setter={setHasCultureTraditionCharismatic}>
+        Has cultural tradition "Charismatic"
+        <Tooltip>
+          <div>Does the childs culture have the cultural tradition "Charismatic"?</div>
+          <a href="https://ck3.paradoxwikis.com/Traditions#Charismatic" target="_blank">Wiki</a>
+        </Tooltip>
+      </Checkbox>
+
+      <Checkbox value={hasCultureTraditionAgrarian} setter={setHasCultureTraditionAgrarian}>
+        Has cultural tradition "Agrarian"
+        <Tooltip>
+          <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
+          <a href="https://ck3.paradoxwikis.com/Traditions#Agrarian" target="_blank">Wiki</a>
+        </Tooltip>
+      </Checkbox>
+    </div>
+  }
+
+  function EducatorSettings() {
+    return <div className="SettingsSection">
+      <div className='SettingsSection-Header'>Educator</div>
+      <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
+      <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
+      <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
+      <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
+      <Checkbox value={hasStoryTellerTradition} setter={setHasStoryTellerTradition}>
+        Educator culture has "Storytellers" Tradition
+        <Checkbox.ContentOutsidelabel>
+          <Tooltip>
+            <div>Does the educators culture have the "Storytellers" tradition?</div>
+            <a href="https://ck3.paradoxwikis.com/Traditions#Storytellers" target="_blank">Wiki</a>
+          </Tooltip>
+        </Checkbox.ContentOutsidelabel>
+      </Checkbox>
+    </div>
+  }
+
+  function CourtTutorSettings() {
+    return <div className="SettingsSection">
+      <div className='SettingsSection-Header'>Court Tutor</div>
+      <div className='Radio'>
+        Aptitude:
+        <label className="Radio-Label"><input className='Radio-Input' name="courtTutorAptitude" type="radio" value={Aptitude.Terrible} checked={courtTutorAptitude === Aptitude.Terrible} onChange={() => setCourtTutorAptitude(Aptitude.Terrible)} /> Terrible</label>
+        <label className="Radio-Label"><input className='Radio-Input' name="courtTutorAptitude" type="radio" value={Aptitude.Poor} checked={courtTutorAptitude === Aptitude.Poor} onChange={() => setCourtTutorAptitude(Aptitude.Poor)} /> Poor</label>
+        <label className="Radio-Label"><input className='Radio-Input' name="courtTutorAptitude" type="radio" value={Aptitude.Average} checked={courtTutorAptitude === Aptitude.Average} onChange={() => setCourtTutorAptitude(Aptitude.Average)} /> Average</label>
+        <label className="Radio-Label"><input className='Radio-Input' name="courtTutorAptitude" type="radio" value={Aptitude.Good} checked={courtTutorAptitude === Aptitude.Good} onChange={() => setCourtTutorAptitude(Aptitude.Good)} /> Good</label>
+        <label className="Radio-Label"><input className='Radio-Input' name="courtTutorAptitude" type="radio" value={Aptitude.Excellent} checked={courtTutorAptitude === Aptitude.Excellent} onChange={() => setCourtTutorAptitude(Aptitude.Excellent)} /> Excellent</label>
+        <Tooltip>
+          ????
+        </Tooltip>
+      </div>
+    </div>
+  }
+
+  function HostSpouseSettings() {
+    return <div className="SettingsSection">
+      <div className='SettingsSection-Header'>
+        Host Spouse
+        <Tooltip>
+          The Spouse of the host of the court the child is at
+        </Tooltip>
+      </div>
+      <Checkbox value={isChildOfSpouse} setter={setIsChildOfSpouse}>Child is of Spouse</Checkbox>
+      <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
+      <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
+      <Checkbox value={playerCharacterIsParentOfChild} setter={setPlayerCharacterIsParentOfChild}>Player character is parent of child</Checkbox>
+      Traits:
+      <TraitRadio options={[Trait.Scholar]} value={spouseScholarTrait} toggle={toggleSpouseScholarTrait}></TraitRadio>
+      Character Modifiers:
+      <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={spouseLeariningCharacterModifier} toggle={toggleSpouseLearningCharacterModifier}></ModifierRadio>
+      <InputRangeSkill skill={Skill.Learning} setSkillValue={setSpouseLearningSkill} skillValue={spouseLearningSkill}>Spouse learning skill</InputRangeSkill>
+      <Checkbox value={spouseIsPerformingPatronageTask} setter={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
+    </div>
+  }
+
+  const probabilities = [
     wardEducation(
       childTraits,
       childAffinity,
@@ -73,93 +278,50 @@ function App() {
       educatorTraits,
       educatorTrainingSkill,
       educatorLearningSkill,
-      hasStoryTellerTradition
+      hasStoryTellerTradition,
     ),
-    visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY
+    visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
+    hasKinLgacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
+    hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
+    hasCultureTraditionCharismatic ? cultureTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+    hasCultureTraditionAgrarian ? cultureTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+    hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY
   ].reduce(merge);
 
-  quantize(probabilities);
-
-  function TraitRadio(options: Trait[], value: Trait | undefined, toggle: (trait: Trait) => void) {
-    return <div className='Radio'>
-      {options.map(trait => {
-        const classes = classNames({ 'Radio-Button': true, 'Radio-Button--active': value === trait });
-        const title = traitToName.get(trait);
-        return <img key={trait} title={title} className={classes} onClick={() => toggle(trait)} src={traitToIcon.get(trait) || traitIcons.Trait_fickle} />
-      })}
-    </div>
-  }
-
-  function ChildSettings() {
-    return <>
-      {TraitRadio([Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3], childIntellectTrait, toggleChildIntellectTrait)}
-      {TraitRadio([Trait.Dull, Trait.Shrewd], childWisdomTrait, toggleChildWisdomTrait)}
-      {TraitRadio([Trait.Inbred], childInbredTrait, toggleChildInbredTrait)}
-      <div>
-        <label><input name="childAffinity" type="radio" value={Affinity.Negative} checked={childAffinity === Affinity.Negative} onChange={() => setChildAffinity(Affinity.Negative)} /> Negative</label>
-        <label><input name="childAffinity" type="radio" value={Affinity.Neutral} checked={childAffinity === Affinity.Neutral} onChange={() => setChildAffinity(Affinity.Neutral)} /> Neutral</label>
-        <label><input name="childAffinity" type="radio" value={Affinity.Positive} checked={childAffinity === Affinity.Positive} onChange={() => setChildAffinity(Affinity.Positive)} /> Positive</label>
-      </div>
-      <div>
-        <label><input type="checkbox" checked={visitsUniversity} onChange={() => setVisitsUniversity(!visitsUniversity)} />Visits University</label>
-      </div>
-    </>
-  }
-
-  function EducatorSettings() {
-    return <>
-      {TraitRadio([Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3], educatorIntellectTrait, toggleEducatorIntellectTrait)}
-      {TraitRadio([Trait.Dull, Trait.Shrewd], educatorWisdomTrait, toggleEducatorWisdomTrait)}
-      <div>
-        <label className='InputRange'><input type="range" min="0" max="80" value={educatorTrainingSkill} onChange={(event) => setEducatorTrainingSkill(parseInt(event.target.value))} /> {educatorTrainingSkill} Training Skill</label>
-      </div>
-      <div>
-        <label className='InputRange'><input type="range" min="0" max="80" value={educatorLearningSkill} onChange={(event) => setEducatorLearningSkill(parseInt(event.target.value))} /> {educatorLearningSkill} Learning Skill</label>
-      </div>
-      <div>
-        <label><input type="checkbox" checked={hasStoryTellerTradition} onChange={() => setHasStoryTellerTradition(!hasStoryTellerTradition)} />Has Storyteller Tradition</label>
-      </div>
-    </>
-  }
-
-  function BarChart(probabilityMap: ProbabilityMap, title: string) {
-    const max = Math.max(...probabilityMap.values());
-    return <div className='BarChart'>
-      <div className="BarChart-Title">{title}</div>
-      <div className="BarChart-Bars">
-        {Array.from(probabilityMap.entries()).map(([k, v], i) => {
-          const style = { "--BarChart-height": v / max } as React.CSSProperties;
-          const key = `${k}-${v}-${i}`;
-          return <div className='BarChart-Bar' style={style} key={key} title={`${k} - ${(Math.round(v * 100))}%`}></div>
-        })}
-      </div>
-      <div className="BarChart-Legends">
-        {Array.from(probabilityMap.entries()).map(([k, v], i) => {
-          const key = `${k}-${v}-${i}`;
-          return <div className='BarChart-Legend' key={key} title={`${k} - ${(Math.round(v * 100))}%`}>{k}</div>
-        })}
-      </div>
-    </div>
-  }
+  const quantizedProbabilities = quantize(probabilities);
 
   return (
-    <>
-      <div className="Row">
-        <div className="Column">
-          <div className='Row'>
-            {BarChart(probabilities, "Education points at 16th birthday")}
-          </div>
-          <div className="Row">
-            {BarChart(quantize(probabilities), "Education level probability")}
-          </div>
-        </div>
-        <div className='Column'>
+    <Row>
+      <Column sticky>
+        <Row>
+          <Column>
+            <EducationPointsBarChart probabilityMap={probabilities}></EducationPointsBarChart>
+          </Column>
+        </Row>
+        <Row>
+          <Column>
+            <EducationLevelBarChart probabilityMap={quantizedProbabilities}></EducationLevelBarChart>
+          </Column>
+        </Row>
+        <Row>
+          <Column>
+            <EducationLevelSegmentChart probabilityMap={probabilities}></EducationLevelSegmentChart>
+          </Column>
+        </Row>
+      </Column>
+      <Column>
         {ChildSettings()}
-        <label><input type="checkbox" checked={hasEducator} onChange={() => setHasEducator(!hasEducator)} />Has Educator</label>
-        {hasEducator ? EducatorSettings() : null}
-      </div>
-      </div>
-    </>
+
+        <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
+        {hasEducator && EducatorSettings()}
+
+        <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>Has Court Tutor</Checkbox>
+        {hasCourtTutor && CourtTutorSettings()}
+
+        <Checkbox value={hostHasSpouse} setter={setHostHasSpouse}>Host has Spouse</Checkbox>
+        {hostHasSpouse && HostSpouseSettings()}
+      </Column>
+    </Row>
   )
 }
 

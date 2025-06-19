@@ -1,0 +1,169 @@
+import { Trait, Modifier } from "../lib/ck3Info";
+import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityOfGettingExactly } from "../lib/probability";
+
+// From 00_councillor_effects.txt add_patronage_spouse_education_points_effect
+
+const low_skill_rating = 5;
+const mediocreSkillRating = 8;
+const MediumSkillRating = 10;
+const DecentSkillRating = 12;
+const HighSkillRating = 15;
+const VeryHighSkillRating = 18;
+const ExtremelyHighSkillRating = 20;
+
+
+/*
+spouse_learning_tier_1_trigger = {
+  scope:councillor = {
+    OR = {
+      has_character_modifier = councillor_spouse_learning_2_modifier
+      has_character_modifier = councillor_spouse_learning_1_modifier
+      has_trait = scholar
+      learning >= spouse_skill_rating_1
+      is_performing_council_task = task_patronage
+    }
+  }
+}
+*/
+function spouseLearningTier1Trigger(spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean) {
+  return spouseCharacterModifiers.includes(Modifier.Learning1) ||
+    spouseCharacterModifiers.includes(Modifier.Learning2) ||
+    spouseTraits.includes(Trait.Scholar) ||
+    spouseLearningSkill >= mediocreSkillRating ||
+    spouseIsPerformingPatronageTask;
+}
+
+/*
+spouse_learning_tier_2_trigger = {
+  scope:councillor = {
+    opinion = {
+      target = liege
+      value > 30
+    }
+    OR = {
+      has_character_modifier = councillor_spouse_learning_2_modifier
+      has_trait = scholar
+      learning >= spouse_skill_rating_3
+      AND = {
+        is_performing_council_task = task_patronage
+        OR = {
+          learning >= spouse_skill_rating_2
+          has_character_modifier = councillor_spouse_learning_2_modifier
+          has_character_modifier = councillor_spouse_learning_1_modifier
+          has_trait = scholar
+        }
+      }
+    }
+  }
+}
+*/
+function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean) {
+  return spouseOpinionOfLiege > 30 &&
+    (
+      spouseCharacterModifiers.includes(Modifier.Learning2) ||
+      spouseTraits.includes(Trait.Scholar) ||
+      spouseLearningSkill > DecentSkillRating ||
+      (
+        spouseIsPerformingPatronageTask &&
+        (
+          spouseLearningSkill > MediumSkillRating ||
+          spouseCharacterModifiers.includes(Modifier.Learning1) ||
+          spouseCharacterModifiers.includes(Modifier.Learning2) ||
+          spouseTraits.includes(Trait.Scholar)
+        )
+      )
+    );
+}
+
+/*
+spouse_learning_tier_3_trigger = {
+  scope:councillor = {
+    opinion = {
+      target = liege
+      value > 50
+    }
+    OR = {
+      has_trait = scholar
+      learning >= spouse_skill_rating_4
+      AND = {
+        is_performing_council_task = task_patronage
+        OR = {
+          learning >= spouse_skill_rating_2
+          has_character_modifier = councillor_spouse_learning_2_modifier
+          has_trait = scholar
+        }
+      }
+    }
+  }
+}
+*/
+function spouseLearningTier3Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean) {
+  return spouseOpinionOfLiege > 50 &&
+    (
+      spouseTraits.includes(Trait.Scholar) ||
+      spouseLearningSkill >= VeryHighSkillRating ||
+      (
+        spouseIsPerformingPatronageTask &&
+        (
+          spouseLearningSkill > MediumSkillRating ||
+          spouseCharacterModifiers.includes(Modifier.Learning2) ||
+          spouseTraits.includes(Trait.Scholar)
+        )
+      )
+    );
+}
+
+function childHasEducationFocusTrigger() {
+  return true;
+}
+
+function spousePatronage(
+  isChildOfSpouse: boolean,
+  spouseOpinionOfChild: number,
+  spouseOpinionOfLiege: number,
+  playerCharacterIsParentOfChild: boolean,
+  childTraits: Trait[],
+  spouseTraits: Trait[],
+  spouseCharacterModifiers: Modifier[],
+  spouseLearningSkill: number,
+  spouseIsPerformingPatronageTask: boolean
+): ProbabilityMap {
+  if (!(spouseLearningTier1Trigger(spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask) && childHasEducationFocusTrigger())) {
+    return PROBABILITY_MAP_IDENTITY;
+  }
+
+  let success = 7;
+
+  if (spouseLearningTier2Trigger(spouseOpinionOfLiege, spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask)) {
+    success += 7;
+  }
+
+  if (spouseLearningTier3Trigger(spouseOpinionOfLiege, spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask)) {
+    success += 7;
+  }
+
+  if (!isChildOfSpouse && spouseOpinionOfChild < 25) {
+    success -= 5;
+  }
+
+  if (spouseOpinionOfChild >= 50) {
+    success += 5;
+  }
+  const hasBastardTrait = (childTraits.includes(Trait.Bastard) || childTraits.includes(Trait.LegitimizedBastard));
+  if (!isChildOfSpouse && playerCharacterIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
+    success -= 20;
+  }
+
+  const successChance = success / 100;
+
+  const tries = 9;
+  const result: ProbabilityMap = new Map();
+  for (let i = 0; i <= tries; i++) {
+    const probability = probabilityOfGettingExactly(successChance, i, tries);
+    result.set(i, probability);
+  }
+
+  return result;
+}
+
+export { spousePatronage };

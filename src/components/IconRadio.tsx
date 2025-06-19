@@ -1,0 +1,21 @@
+import { traitIcons } from '../assets/icons';
+import cl from 'classnames';
+
+
+type IconRadioParams<T extends number> = {
+  options: T[];
+  value: T | undefined;
+  toggle: (trait: T) => void;
+  translations: Map<T, string>;
+  icons: Map<T, string>;
+}
+
+export default function IconRadio<T extends number>({ options, value, toggle, translations, icons }: IconRadioParams<T>) {
+  return <div className='IconRadio'>
+    {options.map(trait => {
+      const classes = cl({ 'IconRadio-Button': true, 'IconRadio-Button--active': value === trait });
+      const title = translations.get(trait);
+      return <img key={trait} title={title} className={classes} onClick={() => toggle(trait)} src={icons.get(trait) || traitIcons.Trait_fickle} />
+    })}
+  </div>
+}

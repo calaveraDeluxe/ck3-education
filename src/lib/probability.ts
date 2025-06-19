@@ -25,7 +25,7 @@ function binomialCoefficient(n: number, k: number) {
 }
 
 // A ProbabilityMap maps values to probabilities.
-// The ProbabilityMap for a fair, 4-sided die is:
+// As an example, the ProbabilityMap for a fair, 4-sided die is:
 // { 1 → 0.25, 2 → 0.25, 3 → 0.25, 4 → 0.25 }
 // The ProbabilityMap for a fair coin where one side is worth 5, and the other 2 is:
 // {5: 0.5, 2: 0.5}
@@ -36,15 +36,22 @@ function binomialCoefficient(n: number, k: number) {
 // new ProbabilityMap:
 // { 2 → 0.0625, 3 → 0.125, 4 → 0.1875, 5 → 0.25, 6 → 0.1875, 7 → 0.125, 8 → 0.0625 }
 export type ProbabilityMap = Map<number, number>;
+export type ProbabilityMapOrFn = ProbabilityMap | ((p: ProbabilityMap) => ProbabilityMap) | Map<(v: number, p: number) => number, number>;
 
 function merge(
   probabilities1: ProbabilityMap,
-  probabilities2: ProbabilityMap
+  probabilities2: ProbabilityMapOrFn
 ): ProbabilityMap {
+  if (typeof probabilities2 === 'function') {
+    probabilities2 = probabilities2(probabilities1);
+  }
   const result: ProbabilityMap = new Map();
   for (let [v1, p1] of probabilities1.entries()) {
     for (let [v2, p2] of probabilities2.entries()) {
-      const v = v1 + v2;
+      if (typeof v2 === "function") {
+        v2 = v2(v1, p1);
+      }
+      const v = Math.max(v1 + v2, 0);
       const p = p1 * p2 + (result.get(v) || 0);
       result.set(v, p);
     }

@@ -1,23 +1,11 @@
-import { ProbabilityMap, probabilityOfGettingExactly } from "../probability";
+import { Trait, Affinity } from "../lib/ck3Info";
+import { ProbabilityMap, probabilityOfGettingExactly } from "../lib/probability";
 
-enum Trait {
-  Shrewd = 1,
-  GoodIntellect1,
-  GoodIntellect2,
-  GoodIntellect3,
-  Dull,
-  BadIntellect1,
-  BadIntellect2,
-  BadIntellect3,
-  Inbred
-}
-
-enum Affinity {
-  Positive = 1,
-  Neutral,
-  Negative
-}
-
+/* Its not clear if the number of times the education is applied is 9 or 10.
+  The code suggests 10, but in a discussion here it is claimed that it is
+  only 9.
+  https://ck3.paradoxwikis.com/Talk:Attributes#Odds_of_recieving_each_education_level
+*/
 function wardEducation(
   childTraits: Trait[],
   childAffinity: Affinity,
@@ -46,8 +34,8 @@ function wardEducation(
   const successChance = success / total;
 
   const result: ProbabilityMap = new Map();
-  for (let i = 0; i <= 10; i++) {
-    const probability = probabilityOfGettingExactly(successChance, i, 10);
+  for (let i = 0; i <= 9; i++) {
+    const probability = probabilityOfGettingExactly(successChance, i, 9);
     result.set(i * 2, probability);
   }
 
@@ -82,10 +70,10 @@ function successModifications(
     if (educatorTraits.includes(Trait.GoodIntellect3)) {
       successModification += 15;
     }
-    if (educatorTraits.includes(Trait.GoodIntellect2)) {
+    else if (educatorTraits.includes(Trait.GoodIntellect2)) {
       successModification += 10;
     }
-    if (
+    else if (
       educatorTraits.includes(Trait.GoodIntellect1) ||
       educatorTraits.includes(Trait.Shrewd)
     ) {
@@ -136,10 +124,10 @@ function failureModifications(
     if (educatorTraits.includes(Trait.BadIntellect3)) {
       failure += 15;
     }
-    if (educatorTraits.includes(Trait.BadIntellect2)) {
+    else if (educatorTraits.includes(Trait.BadIntellect2)) {
       failure += 10;
     }
-    if (
+    else if (
       educatorTraits.includes(Trait.BadIntellect1) ||
       educatorTraits.includes(Trait.Dull)
     ) {
@@ -152,4 +140,4 @@ function failureModifications(
   return failure;
 }
 
-export { Trait, Affinity, wardEducation };
+export { wardEducation };

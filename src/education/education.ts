@@ -1,9 +1,10 @@
-import { ProbabilityMap } from "../probability";
+import { ProbabilityMap } from "../lib/probability";
 
 export function quantize(probabilities: ProbabilityMap): ProbabilityMap {
   const result: ProbabilityMap = new Map();
-  for (let [v, p] of probabilities.entries()) {
-    var key: number;
+  for (const [v, p] of probabilities.entries()) {
+    let key: number;
+    // FIXME: this should use educationPointsToLevel()
     if (v <= 7) {
       key = 0;
     } else if (v <= 12) {
@@ -17,4 +18,17 @@ export function quantize(probabilities: ProbabilityMap): ProbabilityMap {
   }
 
   return result;
+}
+
+// From 00_education_values.txt
+export function educationPointsToLevel(points: number) {
+  if (points <= 7) {
+    return { level: 0 };
+  } else if (points <= 12) {
+    return { level: 1 };
+  } else if (points <= 17) {
+    return { level: 2 };
+  } else {
+    return { level: 3 };
+  }
 }

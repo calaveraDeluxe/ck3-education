@@ -1,30 +1,48 @@
-# React + TypeScript + Vite
+# Run
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+`npm run dev`
 
-Currently, two official plugins are available:
+# TODO
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- What is a reasonable max. learning/training skill
+- Add tooltips with explanations and caveats to each section
+- implement results_of_patronage_spouse_education_points_effect (accumulated in add_patronage_spouse_education_points_effect)
+- Move Trait etc. into own file
+- make modifier type and icons
+  - https://ck3.paradoxwikis.com/Modifier_list
+- make shareable link with containing all settings in the fragment
+- Changes:
+  - There is now an education level 5
 
-## Expanding the ESLint configuration
+---------------------------------
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- cultural_traditions_education_boost_effect
+  - guardian_education_better_outcomes // only set by tradition_fp3_beacon_of_learning (only with legacy_of_persia DLC)
 
-- Configure the top-level `parserOptions` property like this:
+https://ck3.paradoxwikis.com/Event_modding
+https://ck3.paradoxwikis.com/Effects
+https://ck3.paradoxwikis.com/Triggers
+https://forum.paradoxplaza.com/forum/threads/basic-scripting-in-imperator.1288665/
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
-```
+https://vitejs.dev/guide/static-deploy
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+on_birthday // in birthday.txt
+  on_specific_birthday // in birthday.txt
+    on_16th_birthday // in childhood_on_actions.txt
+      coming_of_age.000X // in coming_of_age_events.txt, where X is: 1 = Learning, 2 = Stewardship, 3 = Martial, 4 = Intrigue, 5 = Diplomacy
+        results_of_patronage_spouse_education_points_effect
+        results_of_university_education_points_effect
+        dynasty_legacy_education_boost_effect -> 
+        cultural_traditions_education_boost_effect
+        court_tutor_education_boost_effect
+        // Check of education_[education_type]_variable to determine Skill level
+  on_birthday_childhood
+    on_birthday_education_events
+      childhood_education
+        childhood_education.9002
+        childhood_education.1001
+        childhood_education.9004 // Pedagogy effect (adds skillpoints)
+
+        childhood_education_patronage
+          childhood_education.9003
+            add_patronage_spouse_education_points_effect

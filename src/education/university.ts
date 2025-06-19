@@ -1,4 +1,4 @@
-import { ProbabilityMap } from "../probability";
+import { ProbabilityMap } from "../lib/probability";
 
 function university(): ProbabilityMap {
   return new Map([[12, 1]]);

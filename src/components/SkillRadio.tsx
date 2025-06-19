@@ -1,0 +1,12 @@
+import { Skill, skilltoName, skillToIcon } from "../lib/ck3Info";
+import IconRadio from "./IconRadio";
+
+type SkillRadioParams = {
+  options: Skill[];
+  value: Skill | undefined;
+  toggle: (skill: Skill) => void;
+}
+
+export default function SkillRadio({ options, value, toggle }: SkillRadioParams) {
+  return <IconRadio options={options} value={value} toggle={toggle} translations={skilltoName} icons={skillToIcon}></IconRadio>
+}

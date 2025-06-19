@@ -1,0 +1,52 @@
+# I am trying to decipher how the Court Tutor influences the education outcome of children, specifically with the `random_list` below. The file
+# is `\game\common\scripted_effects\00_education_effects.txt:2301` (`court_tutor_education_boost_effect`).
+# I understand the basis of how education works (a counter is kept on the child and, when they become an adult, the education level is determined
+# by how large that value is. In case of the Court Tutor, the value is applied at the moment the child becomes an adult)
+- searched for docs
+# I also understand how `random_list` works in general. It is a weighted list, and the modifier blocks might change the weight before one of the weight
+# blocks is chosen. The effect is, in this case, that the `education_diplomacy_variable` is changed by some amount.
+
+- modifier blocks: is `scope:court_tutor.aptitude:court_tutor_court_position = 4` the condition?
+- trigger block: does this mean that this whole weight block only "exists" when the condition is met?
+- Aptitude: according to ASDASD, Aptitude ranges from 1-5
+
+
+random_list = {
+	10 = { # Small chance for a GREAT boost
+		trigger = {
+			scope:court_tutor.aptitude:court_tutor_court_position = 4
+		}
+		change_variable = {
+			name = education_diplomacy_variable
+			add = 4
+		}
+	}
+	40 = {
+		modifier = {
+			add = 20
+			scope:court_tutor.aptitude:court_tutor_court_position = 4
+		}
+		modifier = {
+			add = 10
+			scope:court_tutor.aptitude:court_tutor_court_position = 3
+		}
+		change_variable = {
+			name = education_diplomacy_variable
+			add = 3
+		}
+	}
+	50 = {
+		modifier = {
+			add = 10
+			scope:court_tutor.aptitude:court_tutor_court_position = 2
+		}
+		modifier = {
+			add = 20
+			scope:court_tutor.aptitude:court_tutor_court_position = 1
+		}
+		change_variable = {
+			name = education_diplomacy_variable
+			add = 2
+		}
+	}
+}
