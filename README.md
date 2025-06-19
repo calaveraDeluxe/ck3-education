@@ -17,6 +17,8 @@
   - icon
 - Tooltips can overflow page
 - Estate Education Hall also works if liege has it
+- describe Affinity better, include that it can be changed once and how
+- Maybe: change UI to tabs?
 ---------------------------------
 
 - cultural_traditions_education_boost_effect

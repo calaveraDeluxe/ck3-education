@@ -206,6 +206,7 @@ function App(): React.ReactNode {
         Has cultural tradition "Charismatic"
         <Tooltip>
           <div>Does the childs culture have the cultural tradition "Charismatic"?</div>
+          <div><em>(Only has an effect when the education focus is "Diplomacy")</em></div>
           <a href="https://ck3.paradoxwikis.com/Traditions#Charismatic" target="_blank">Wiki</a>
         </Tooltip>
       </Checkbox>
@@ -214,6 +215,7 @@ function App(): React.ReactNode {
         Has cultural tradition "Agrarian"
         <Tooltip>
           <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
+          <div><em>(Only has an effect when the education focus is "Martial")</em></div>
           <a href="https://ck3.paradoxwikis.com/Traditions#Agrarian" target="_blank">Wiki</a>
         </Tooltip>
       </Checkbox>
