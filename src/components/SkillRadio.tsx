@@ -5,8 +5,8 @@ type SkillRadioParams = {
   options: Skill[];
   value: Skill | undefined;
   toggle: (skill: Skill) => void;
-}
+};
 
-export default function SkillRadio({ options, value, toggle }: SkillRadioParams) {
-  return <IconRadio options={options} value={value} toggle={toggle} translations={skilltoName} icons={skillToIcon}></IconRadio>
+export default function SkillRadio({ options, value, toggle }: SkillRadioParams): React.ReactNode {
+  return <IconRadio options={options} value={value} toggle={toggle} translations={skilltoName} icons={skillToIcon}></IconRadio>;
 }

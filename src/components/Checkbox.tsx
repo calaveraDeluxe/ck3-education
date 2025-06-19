@@ -3,17 +3,17 @@ import { ReactNode } from "react";
 
 
 type ContentOutsidelabelParams = {
-  children?: ReactNode
-}
+  children?: ReactNode;
+};
 
-function ContentOutsidelabel({ children }: ContentOutsidelabelParams) {
+function ContentOutsidelabel({ children }: ContentOutsidelabelParams): React.ReactNode {
   return <>{children}</>;
 }
 
-export default function Checkbox({ value, setter, children }: { value: boolean, setter: (v: boolean) => void, children?: ReactNode }) {
+export default function Checkbox({ value, setter, children }: { value: boolean, setter: (v: boolean) => void, children?: ReactNode; }): React.ReactNode {
 
-  let content: React.ReactNode[] = [];
-  let contentOutsideLabel: React.ReactNode[] = [];
+  const content: React.ReactNode[] = [];
+  const contentOutsideLabel: React.ReactNode[] = [];
 
   React.Children.forEach(children, (child) => {
     if (React.isValidElement(child) && child.type === ContentOutsidelabel) {
@@ -29,7 +29,7 @@ export default function Checkbox({ value, setter, children }: { value: boolean, 
       {content}
     </label>
     {contentOutsideLabel}
-  </div>
+  </div>;
 }
 
 Checkbox.ContentOutsidelabel = ContentOutsidelabel;

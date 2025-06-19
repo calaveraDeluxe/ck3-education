@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { ReactNode, useState } from "react";
 import { miscIcons } from "../assets/icons";
 
-export default function Tooltip({ children }: { children?: ReactNode }) {
+export default function Tooltip({ children }: { children?: ReactNode; }): React.ReactNode {
   const [hover, setHover] = useState<boolean>(false);
   const [stuck, setStuck] = useState<boolean>(false);
   const open = hover || stuck;

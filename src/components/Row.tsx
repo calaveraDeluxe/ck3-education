@@ -1,11 +1,11 @@
-import { ReactNode } from "react"
+import { ReactNode } from "react";
 
 type RowParams = {
-  children?: ReactNode
-}
+  children?: ReactNode;
+};
 
-export default function Row({ children }: RowParams) {
+export default function Row({ children }: RowParams): React.ReactNode {
   return <div className="Row">
     {children}
-  </div>
+  </div>;
 }

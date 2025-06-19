@@ -21,7 +21,7 @@ export function quantize(probabilities: ProbabilityMap): ProbabilityMap {
 }
 
 // From 00_education_values.txt
-export function educationPointsToLevel(points: number) {
+export function educationPointsToLevel(points: number): { level: number; } {
   if (points <= 7) {
     return { level: 0 };
   } else if (points <= 12) {

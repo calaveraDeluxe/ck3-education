@@ -13,7 +13,7 @@
 - make shareable link with containing all settings in the fragment
 - Changes:
   - There is now an education level 5
-
+- What are styleFns and should we have a common type for them?
 ---------------------------------
 
 - cultural_traditions_education_boost_effect

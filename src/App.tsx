@@ -1,4 +1,4 @@
-import './App.css'
+import './App.css';
 import { PROBABILITY_MAP_IDENTITY, merge } from "./lib/probability";
 import { wardEducation } from "./education/wardEducation";
 import { courtTutor } from "./education/courtTutor";
@@ -27,17 +27,18 @@ import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
 
+type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
-function useToggleState<T>(initialValue: T | undefined = undefined) {
+function useToggleState<T>(initialValue: T | undefined = undefined): readonly [T | undefined, (newValue: T) => void, ReactSetter<T | undefined>] {
   const [value, setter] = useState<T | undefined>(initialValue);
-  const toggle = (newValue: T) => setter(value === newValue ? undefined : newValue)
+  const toggle = (newValue: T): void => setter(value === newValue ? undefined : newValue);
 
   return [value, toggle, setter] as const;
 }
 
-function useUnclearableToggleState<T>(initialValue: T) {
+function useUnclearableToggleState<T>(initialValue: T): readonly [T, (newValue: T) => void, ReactSetter<T>] {
   const [value, setter] = useState<T>(initialValue);
-  const toggle = (newValue: T) => setter(newValue);
+  const toggle = (newValue: T): void => setter(newValue);
 
   return [value, toggle, setter] as const;
 }
@@ -88,7 +89,7 @@ const defaultSettings: Readonly<Settings> = {
   courtTutorAptitude: Aptitude.Terrible,
 };
 
-function loadSettingsFromFragment() {
+function loadSettingsFromFragment(): Readonly<Settings> {
   const fragment = window.location.hash.substring(1);
   if (fragment.length === 0) {
     return defaultSettings;
@@ -107,7 +108,7 @@ function loadSettingsFromFragment() {
   }
 }
 
-function saveSettingsToFragment(settings: Settings) {
+function saveSettingsToFragment(settings: Settings): void {
   const json = JSON.stringify(settings);
   // console.log(json.length, LZUTF8.compress(json, { outputEncoding: 'Base64' }).length, btoa(json).length);
   const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
@@ -118,7 +119,7 @@ const debouncedSaveSettingsToFragment = _.debounce(saveSettingsToFragment, 50);
 
 const loadedSettings = loadSettingsFromFragment();
 
-function App() {
+function App(): React.ReactNode {
   const [childEducationFocusSkill, toggleChildEducationFocusSkill, _setChildEducationFocusSkill] = useUnclearableToggleState<Skill>(loadedSettings.childEducationFocusSkill);
   const [childIntellectTrait, toggleChildIntellectTrait, _setChildIntellectTrait] = useToggleState<Trait>(loadedSettings.childIntellectTrait);
   const [childWisdomTrait, toggleChildWisdomTrait, _setChildWisdomTrait] = useToggleState<Trait>(loadedSettings.childWisdomTrait);
@@ -150,14 +151,14 @@ function App() {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude })
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
   const spouseTraits = cleanList([spouseScholarTrait]);
   const spouseCharacterModifiers = cleanList([spouseLeariningCharacterModifier]);
 
-  function ChildSettings() {
+  function ChildSettings(): React.ReactNode {
     return <div className="SettingsSection">
       <div className='SettingsSection-Header'>Child</div>
 
@@ -210,10 +211,10 @@ function App() {
           <a href="https://ck3.paradoxwikis.com/Traditions#Agrarian" target="_blank">Wiki</a>
         </Tooltip>
       </Checkbox>
-    </div>
+    </div>;
   }
 
-  function EducatorSettings() {
+  function EducatorSettings(): React.ReactNode {
     return <div className="SettingsSection">
       <div className='SettingsSection-Header'>Educator</div>
       <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
@@ -229,10 +230,10 @@ function App() {
           </Tooltip>
         </Checkbox.ContentOutsidelabel>
       </Checkbox>
-    </div>
+    </div>;
   }
 
-  function CourtTutorSettings() {
+  function CourtTutorSettings(): React.ReactNode {
     return <div className="SettingsSection">
       <div className='SettingsSection-Header'>Court Tutor</div>
       <div className='Radio'>
@@ -246,10 +247,10 @@ function App() {
           ????
         </Tooltip>
       </div>
-    </div>
+    </div>;
   }
 
-  function HostSpouseSettings() {
+  function HostSpouseSettings(): React.ReactNode {
     return <div className="SettingsSection">
       <div className='SettingsSection-Header'>
         Host Spouse
@@ -267,7 +268,7 @@ function App() {
       <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={spouseLeariningCharacterModifier} toggle={toggleSpouseLearningCharacterModifier}></ModifierRadio>
       <InputRangeSkill skill={Skill.Learning} setSkillValue={setSpouseLearningSkill} skillValue={spouseLearningSkill}>Spouse learning skill</InputRangeSkill>
       <Checkbox value={spouseIsPerformingPatronageTask} setter={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
-    </div>
+    </div>;
   }
 
   const probabilities = [
@@ -322,7 +323,7 @@ function App() {
         {hostHasSpouse && HostSpouseSettings()}
       </Column>
     </Row>
-  )
+  );
 }
 
 export default App;

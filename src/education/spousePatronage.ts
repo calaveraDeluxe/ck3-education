@@ -3,13 +3,14 @@ import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityOfGettingExactly }
 
 // From 00_councillor_effects.txt add_patronage_spouse_education_points_effect
 
-const low_skill_rating = 5;
+// FIXME: Consistent naming
+const _low_skill_rating = 5;
 const mediocreSkillRating = 8;
 const MediumSkillRating = 10;
 const DecentSkillRating = 12;
-const HighSkillRating = 15;
+const _HighSkillRating = 15;
 const VeryHighSkillRating = 18;
-const ExtremelyHighSkillRating = 20;
+const _ExtremelyHighSkillRating = 20;
 
 
 /*
@@ -25,7 +26,7 @@ spouse_learning_tier_1_trigger = {
   }
 }
 */
-function spouseLearningTier1Trigger(spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean) {
+function spouseLearningTier1Trigger(spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
   return spouseCharacterModifiers.includes(Modifier.Learning1) ||
     spouseCharacterModifiers.includes(Modifier.Learning2) ||
     spouseTraits.includes(Trait.Scholar) ||
@@ -57,7 +58,7 @@ spouse_learning_tier_2_trigger = {
   }
 }
 */
-function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean) {
+function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
   return spouseOpinionOfLiege > 30 &&
     (
       spouseCharacterModifiers.includes(Modifier.Learning2) ||
@@ -97,7 +98,7 @@ spouse_learning_tier_3_trigger = {
   }
 }
 */
-function spouseLearningTier3Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean) {
+function spouseLearningTier3Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
   return spouseOpinionOfLiege > 50 &&
     (
       spouseTraits.includes(Trait.Scholar) ||
@@ -113,7 +114,7 @@ function spouseLearningTier3Trigger(spouseOpinionOfLiege: number, spouseCharacte
     );
 }
 
-function childHasEducationFocusTrigger() {
+function childHasEducationFocusTrigger(): boolean {
   return true;
 }
 

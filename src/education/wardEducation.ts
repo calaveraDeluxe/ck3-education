@@ -15,7 +15,7 @@ function wardEducation(
   educatorLearningSkill: number,
   hasStorytellerTradition: boolean
 ): ProbabilityMap {
-  let success =
+  const success =
     60 +
     successModifications(
       childTraits,
@@ -26,7 +26,7 @@ function wardEducation(
       educatorLearningSkill,
       hasStorytellerTradition
     );
-  let failure =
+  const failure =
     40 + failureModifications(childTraits, hasEducator, educatorTraits);
 
   const total = success + failure;

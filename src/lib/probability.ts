@@ -14,7 +14,7 @@ function probabilityOfGettingExactly(
 }
 
 // n choose k
-function binomialCoefficient(n: number, k: number) {
+function binomialCoefficient(n: number, k: number): number {
   let coefficient = 1;
 
   for (let i = 1; i <= k; i++) {
@@ -46,8 +46,10 @@ function merge(
     probabilities2 = probabilities2(probabilities1);
   }
   const result: ProbabilityMap = new Map();
-  for (let [v1, p1] of probabilities1.entries()) {
-    for (let [v2, p2] of probabilities2.entries()) {
+  for (const [v1, p1] of probabilities1.entries()) {
+    for (const entry of probabilities2.entries()) {
+      let v2 = entry[0];
+      const p2 = entry[1];
       if (typeof v2 === "function") {
         v2 = v2(v1, p1);
       }

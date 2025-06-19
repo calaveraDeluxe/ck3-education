@@ -8,14 +8,14 @@ type IconRadioParams<T extends number> = {
   toggle: (trait: T) => void;
   translations: Map<T, string>;
   icons: Map<T, string>;
-}
+};
 
-export default function IconRadio<T extends number>({ options, value, toggle, translations, icons }: IconRadioParams<T>) {
+export default function IconRadio<T extends number>({ options, value, toggle, translations, icons }: IconRadioParams<T>): React.ReactNode {
   return <div className='IconRadio'>
     {options.map(trait => {
       const classes = cl({ 'IconRadio-Button': true, 'IconRadio-Button--active': value === trait });
       const title = translations.get(trait);
-      return <img key={trait} title={title} className={classes} onClick={() => toggle(trait)} src={icons.get(trait) || traitIcons.Trait_fickle} />
+      return <img key={trait} title={title} className={classes} onClick={() => toggle(trait)} src={icons.get(trait) || traitIcons.Trait_fickle} />;
     })}
-  </div>
+  </div>;
 }

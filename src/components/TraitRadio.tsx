@@ -5,8 +5,8 @@ type TraitRadioParams = {
   options: Trait[];
   value: Trait | undefined;
   toggle: (trait: Trait) => void;
-}
+};
 
-export default function TraitRadio({ options, value, toggle }: TraitRadioParams) {
-  return <IconRadio options={options} value={value} toggle={toggle} translations={traitToName} icons={traitToIcon}></IconRadio>
+export default function TraitRadio({ options, value, toggle }: TraitRadioParams): React.ReactNode {
+  return <IconRadio options={options} value={value} toggle={toggle} translations={traitToName} icons={traitToIcon}></IconRadio>;
 }
