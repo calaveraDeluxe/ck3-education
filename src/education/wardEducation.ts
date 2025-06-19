@@ -1,5 +1,5 @@
-import { Trait, Affinity } from "../lib/ck3Info";
-import { ProbabilityMap, probabilityOfGettingExactly } from "../lib/probability";
+import { Trait, Affinity } from '../lib/ck3Info';
+import { ProbabilityMap, probabilityOfGettingExactly } from '../lib/probability';
 
 /* Its not clear if the number of times the education is applied is 9 or 10.
   The code suggests 10, but in a discussion here it is claimed that it is

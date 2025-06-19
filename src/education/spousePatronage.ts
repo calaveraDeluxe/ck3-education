@@ -1,5 +1,5 @@
-import { Trait, Modifier } from "../lib/ck3Info";
-import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityOfGettingExactly } from "../lib/probability";
+import { Trait, Modifier } from '../lib/ck3Info';
+import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityOfGettingExactly } from '../lib/probability';
 
 // From 00_basic_values.txt
 const _lowSkillRating = 5;

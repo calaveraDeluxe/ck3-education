@@ -1,6 +1,6 @@
-import classNames from "classnames";
-import { ReactNode, useState } from "react";
-import { miscIcons } from "../assets/icons";
+import classNames from 'classnames';
+import { ReactNode, useState } from 'react';
+import { miscIcons } from '../assets/icons';
 
 export default function Tooltip({ children }: { children?: ReactNode; }): React.ReactNode {
   const [hover, setHover] = useState<boolean>(false);

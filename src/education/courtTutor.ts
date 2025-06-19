@@ -1,5 +1,5 @@
-import { Aptitude } from "../lib/ck3Info";
-import { ProbabilityMap } from "../lib/probability";
+import { Aptitude } from '../lib/ck3Info';
+import { ProbabilityMap } from '../lib/probability';
 
 
 // From 00_education_effects.txt court_tutor_education_boost_effect

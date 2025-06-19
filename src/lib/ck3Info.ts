@@ -1,4 +1,4 @@
-import { skillIcons, traitIcons, modifierIcons } from "../assets/icons";
+import { skillIcons, traitIcons, modifierIcons } from '../assets/icons';
 
 const educationLevelColors = new Map<number, { [key: string]: string; }>();
 educationLevelColors.set(0, { '--EducationLevel-color': 'red' });
@@ -56,8 +56,8 @@ modifierToIcon.set(Modifier.Learning1, modifierIcons.learning_positive);
 modifierToIcon.set(Modifier.Learning2, modifierIcons.learning_positive);
 
 export const modifierToName = new Map<Modifier, string>();
-modifierToName.set(Modifier.Learning1, "Learning 1");
-modifierToName.set(Modifier.Learning2, "Learning 2");
+modifierToName.set(Modifier.Learning1, 'Learning 1');
+modifierToName.set(Modifier.Learning2, 'Learning 2');
 
 
 export const traitToIcon = new Map<Trait, string>();
@@ -75,18 +75,18 @@ traitToIcon.set(Trait.LegitimizedBastard, traitIcons.Trait_legitimized_bastard);
 traitToIcon.set(Trait.Scholar, traitIcons.Trait_scholar);
 
 export const traitToName = new Map<Trait, string>();
-traitToName.set(Trait.BadIntellect1, "Slow");
-traitToName.set(Trait.BadIntellect2, "Stupid");
-traitToName.set(Trait.BadIntellect3, "Imbecile");
-traitToName.set(Trait.GoodIntellect1, "Quick");
-traitToName.set(Trait.GoodIntellect2, "Intelligent");
-traitToName.set(Trait.GoodIntellect3, "Genius");
-traitToName.set(Trait.Dull, "Dull");
-traitToName.set(Trait.Shrewd, "Shrewd");
-traitToName.set(Trait.Inbred, "Inbred");
-traitToName.set(Trait.Bastard, "Bastard");
-traitToName.set(Trait.LegitimizedBastard, "Legitimized Bastard");
-traitToName.set(Trait.Scholar, "Scholar");
+traitToName.set(Trait.BadIntellect1, 'Slow');
+traitToName.set(Trait.BadIntellect2, 'Stupid');
+traitToName.set(Trait.BadIntellect3, 'Imbecile');
+traitToName.set(Trait.GoodIntellect1, 'Quick');
+traitToName.set(Trait.GoodIntellect2, 'Intelligent');
+traitToName.set(Trait.GoodIntellect3, 'Genius');
+traitToName.set(Trait.Dull, 'Dull');
+traitToName.set(Trait.Shrewd, 'Shrewd');
+traitToName.set(Trait.Inbred, 'Inbred');
+traitToName.set(Trait.Bastard, 'Bastard');
+traitToName.set(Trait.LegitimizedBastard, 'Legitimized Bastard');
+traitToName.set(Trait.Scholar, 'Scholar');
 
 export const skillToIcon = new Map<Skill, string>();
 skillToIcon.set(Skill.Diplomacy, skillIcons.Diplomacy);
@@ -97,9 +97,9 @@ skillToIcon.set(Skill.Learning, skillIcons.Learning);
 skillToIcon.set(Skill.Prowess, skillIcons.Prowess);
 
 export const skilltoName = new Map<Skill, string>();
-skilltoName.set(Skill.Diplomacy, "Diplomacy");
-skilltoName.set(Skill.Martial, "Martial");
-skilltoName.set(Skill.Stewardship, "Stewardship");
-skilltoName.set(Skill.Intrigue, "Intrigue");
-skilltoName.set(Skill.Learning, "Learning");
-skilltoName.set(Skill.Prowess, "Prowess");
+skilltoName.set(Skill.Diplomacy, 'Diplomacy');
+skilltoName.set(Skill.Martial, 'Martial');
+skilltoName.set(Skill.Stewardship, 'Stewardship');
+skilltoName.set(Skill.Intrigue, 'Intrigue');
+skilltoName.set(Skill.Learning, 'Learning');
+skilltoName.set(Skill.Prowess, 'Prowess');

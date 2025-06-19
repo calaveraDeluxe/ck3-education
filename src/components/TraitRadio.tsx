@@ -1,5 +1,5 @@
-import { Trait, traitToIcon, traitToName } from "../lib/ck3Info";
-import IconRadio from "./IconRadio";
+import { Trait, traitToIcon, traitToName } from '../lib/ck3Info';
+import IconRadio from './IconRadio';
 
 type TraitRadioParams = {
   options: Trait[];

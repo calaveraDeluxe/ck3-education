@@ -1,5 +1,5 @@
-import { Modifier, modifierToName, modifierToIcon } from "../lib/ck3Info";
-import IconRadio from "./IconRadio";
+import { Modifier, modifierToName, modifierToIcon } from '../lib/ck3Info';
+import IconRadio from './IconRadio';
 
 type ModifierRadioParams = {
   options: Modifier[];

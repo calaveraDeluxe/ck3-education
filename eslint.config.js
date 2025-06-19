@@ -5,8 +5,6 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 import stylistic from "@stylistic/eslint-plugin";
 
-const stylisticConfig = stylistic.configs.customize({});
-
 export default tseslint.config(
   { ignores: ["dist"] },
   {
@@ -49,6 +47,7 @@ export default tseslint.config(
           multilineDetection: "brackets",
         },
       ],
+      "@stylistic/quotes": ["error", "single", { allowTemplateLiterals: true, avoidEscape: false }],
     },
   }
 );

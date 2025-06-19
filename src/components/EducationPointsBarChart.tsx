@@ -1,8 +1,8 @@
-import { educationLevelColors } from "../lib/ck3Info";
-import { ProbabilityMap } from "../lib/probability";
-import { educationPointsToLevel } from "../education/education";
-import BarChart from "./BarChart";
-import { type StyleFn } from "./common-types";
+import { educationLevelColors } from '../lib/ck3Info';
+import { ProbabilityMap } from '../lib/probability';
+import { educationPointsToLevel } from '../education/education';
+import BarChart from './BarChart';
+import { type StyleFn } from './common-types';
 
 export default function EducationPointsBarChart({ probabilityMap }: { probabilityMap: ProbabilityMap; }): React.ReactNode {
   const styleFn: StyleFn = (points: number) => educationLevelColors.get(educationPointsToLevel(points).level) || {};

@@ -1,8 +1,8 @@
-import { quantize } from "../education/education";
-import { ProbabilityMap } from "../lib/probability";
-import SegmentChart from "./SegmentChart";
-import { educationLevelColors } from "../lib/ck3Info";
-import { type StyleFn, KeyFn } from "./common-types";
+import { quantize } from '../education/education';
+import { ProbabilityMap } from '../lib/probability';
+import SegmentChart from './SegmentChart';
+import { educationLevelColors } from '../lib/ck3Info';
+import { type StyleFn, KeyFn } from './common-types';
 
 type EducationLevelSegmentChartParams = {
   probabilityMap: ProbabilityMap;

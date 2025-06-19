@@ -1,10 +1,10 @@
 import './App.css';
-import { PROBABILITY_MAP_IDENTITY, merge } from "./lib/probability";
-import { wardEducation } from "./education/wardEducation";
-import { courtTutor } from "./education/courtTutor";
-import { university } from "./education/university";
+import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
+import { wardEducation } from './education/wardEducation';
+import { courtTutor } from './education/courtTutor';
+import { university } from './education/university';
 import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
-import { quantize } from "./education/education";
+import { quantize } from './education/education';
 import { useState } from 'react';
 import _ from 'lodash';
 import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
@@ -100,7 +100,7 @@ function loadSettingsFromFragment(): Readonly<Settings> {
     return { ...defaultSettings, ...settings };
   } catch (e) {
     if (e instanceof DOMException) {
-      console.error("error in loadSettingsFromFragment", e);
+      console.error('error in loadSettingsFromFragment', e);
       return defaultSettings;
     } else {
       throw e;

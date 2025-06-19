@@ -1,6 +1,6 @@
-import _ from "lodash";
-import { ProbabilityMap } from "../lib/probability";
-import { type StyleFn, KeyFn } from "./common-types";
+import _ from 'lodash';
+import { ProbabilityMap } from '../lib/probability';
+import { type StyleFn, KeyFn } from './common-types';
 
 type BarChartParams = {
   probabilityMap: ProbabilityMap;
@@ -21,7 +21,7 @@ export default function BarChart({ probabilityMap, title, styleFn, keyFn }: BarC
     <div className="BarChart-Title">{title}</div>
     <div className="BarChart-Bars">
       {entries.map(([k, v], i) => {
-        const style = { ...{ "--BarChart-height": v / max }, ...styleFn(k, v) } as React.CSSProperties;
+        const style = { ...{ '--BarChart-height': v / max }, ...styleFn(k, v) } as React.CSSProperties;
         const key = `${k}-${i}`;
         return <div className='BarChart-Bar' style={style} key={key} title={`${keyFn(k)} - ${(_.round(v * 100, 2))}%`}></div>;
       })}

@@ -1,5 +1,5 @@
-import React from "react";
-import { ReactNode } from "react";
+import React from 'react';
+import { ReactNode } from 'react';
 
 
 type ContentOutsidelabelParams = {

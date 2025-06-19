@@ -50,7 +50,7 @@ function merge(
     for (const entry of probabilities2.entries()) {
       let v2 = entry[0];
       const p2 = entry[1];
-      if (typeof v2 === "function") {
+      if (typeof v2 === 'function') {
         v2 = v2(v1, p1);
       }
       const v = Math.max(v1 + v2, 0);
