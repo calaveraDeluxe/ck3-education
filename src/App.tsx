@@ -58,6 +58,7 @@ type Settings = {
   hasKinLgacyStudiousYouth: boolean;
   childAffinity: Affinity;
   visitsUniversity: boolean;
+  estateHasEducationHall: boolean;
   hasEducator: boolean;
   educatorIntellectTrait: Trait | undefined;
   educatorWisdomTrait: Trait | undefined;
@@ -79,6 +80,7 @@ const defaultSettings: Readonly<Settings> = {
   hasKinLgacyStudiousYouth: false,
   childAffinity: Affinity.Neutral,
   visitsUniversity: false,
+  estateHasEducationHall: false,
   hasEducator: false,
   educatorIntellectTrait: undefined,
   educatorWisdomTrait: undefined,
@@ -130,6 +132,7 @@ function App(): React.ReactNode {
   const [hasKinLgacyStudiousYouth, setHasKinLgacyStudiousYouth] = useState(loadedSettings.hasKinLgacyStudiousYouth);
   const [childAffinity, setChildAffinity] = useState(loadedSettings.childAffinity);
   const [visitsUniversity, setVisitsUniversity] = useState(loadedSettings.visitsUniversity);
+  const [estateHasEducationHall, setEstateHasEducationHall] = useState(loadedSettings.estateHasEducationHall);
 
   const [hasEducator, setHasEducator] = useState(loadedSettings.hasEducator);
   const [educatorIntellectTrait, toggleEducatorIntellectTrait, _setEducatorIntellectTrait] = useToggleState<Trait>(loadedSettings.educatorIntellectTrait);
@@ -151,7 +154,7 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
@@ -209,6 +212,15 @@ function App(): React.ReactNode {
         <Tooltip>
           <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
           <a href="https://ck3.paradoxwikis.com/Traditions#Agrarian" target="_blank">Wiki</a>
+        </Tooltip>
+      </Checkbox>
+
+      <Checkbox value={estateHasEducationHall} setter={setEstateHasEducationHall}>
+        Parents Estate has the "Education Hall" upgrade
+        <Tooltip>
+          <div>Does the parents estate have the "Education Hall" upgrade?</div>
+          <div><em>(Requires the "Roads to Power" DLC)</em></div>
+          <a href="https://ck3.paradoxwikis.com/Estate#Villa" target="_blank">Wiki</a>
         </Tooltip>
       </Checkbox>
     </div>;
@@ -291,6 +303,15 @@ function App(): React.ReactNode {
 
   const quantizedProbabilities = quantize(probabilities);
 
+  // FIXME: This should probably be a function in its own file
+  if (estateHasEducationHall) {
+    const level3Probability = quantizedProbabilities.get(3);
+    if (level3Probability) {
+      quantizedProbabilities.set(3, level3Probability / 2);
+      quantizedProbabilities.set(4, level3Probability / 2);
+    }
+  }
+
   return (
     <Row>
       <Column sticky>
@@ -313,6 +334,7 @@ function App(): React.ReactNode {
       <Column>
         {ChildSettings()}
 
+        { /* use <> syntax instead of calling functions */}
         <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
         {hasEducator && EducatorSettings()}
 
