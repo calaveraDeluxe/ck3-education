@@ -14,7 +14,6 @@
 - Changes:
   - There is now an education level 5
 - What are styleFns and should we have a common type for them?
-- Clicking Tooltips next to Checkboxes toggles the Checkbox
 ---------------------------------
 
 - cultural_traditions_education_boost_effect
