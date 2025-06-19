@@ -2,7 +2,11 @@ import classNames from 'classnames';
 import { MouseEventHandler, ReactNode, useState } from 'react';
 import { miscIcons } from '../assets/icons';
 
-export default function Tooltip({ children }: { children?: ReactNode; }): React.ReactNode {
+type TooltipParams = {
+  children?: ReactNode;
+};
+
+export default function Tooltip({ children }: TooltipParams): React.ReactNode {
   const [hover, setHover] = useState<boolean>(false);
   const [stuck, setStuck] = useState<boolean>(false);
 
