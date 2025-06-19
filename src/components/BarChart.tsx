@@ -1,18 +1,21 @@
 import _ from "lodash";
 import { ProbabilityMap } from "../lib/probability";
+import { type StyleFn, KeyFn } from "./common-types";
 
 type BarChartParams = {
   probabilityMap: ProbabilityMap;
   title: string;
-  styleFn?: (p: number, v: number) => { [key: string]: string; };
-  keyFn?: (k: number) => number;
+  styleFn?: StyleFn;
+  keyFn?: KeyFn;
 };
+
+const emptyStylFn: StyleFn = () => ({});
+const emptyKeyFn: KeyFn = (k) => k;
 
 export default function BarChart({ probabilityMap, title, styleFn, keyFn }: BarChartParams): React.ReactNode {
   const max = Math.max(...probabilityMap.values());
-  // FIXME: these 2 functions can be constant
-  styleFn = styleFn ? styleFn : (): Record<string, string> => ({});
-  keyFn = keyFn ? keyFn : (k): number => k;
+  styleFn = styleFn ?? emptyStylFn;
+  keyFn = keyFn ?? emptyKeyFn;
   const entries = _.sortBy(Array.from(probabilityMap.entries()), ([k, _v]) => k);
   return <div className='BarChart'>
     <div className="BarChart-Title">{title}</div>

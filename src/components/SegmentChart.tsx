@@ -1,9 +1,20 @@
 import _ from "lodash";
 import { ProbabilityMap } from "../lib/probability";
+import { type StyleFn, KeyFn } from "./common-types";
 
-export default function SegmentChart({ probabilityMap, keyFn, styleFn }: { probabilityMap: ProbabilityMap, keyFn?: (k: number) => number, styleFn?: (p: number, v: number) => { [key: string]: string; }; }): React.ReactNode {
-  styleFn = styleFn ? styleFn : (): Record<string, string> => ({});
-  keyFn = keyFn ? keyFn : (k): number => k;
+
+type SegmentChartParams = {
+  probabilityMap: ProbabilityMap;
+  styleFn?: StyleFn;
+  keyFn?: KeyFn;
+};
+
+const emptyStylFn: StyleFn = () => ({});
+const emptyKeyFn: KeyFn = (k) => k;
+
+export default function SegmentChart({ probabilityMap, keyFn, styleFn }: SegmentChartParams): React.ReactNode {
+  styleFn = styleFn ?? emptyStylFn;
+  keyFn = keyFn ?? emptyKeyFn;
   const entries = _.sortBy(Array.from(probabilityMap.entries()), ([k, _v]) => k);
   return <div className="SegmentChart">
     <div className="SegmentChart-Segments">
