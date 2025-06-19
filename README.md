@@ -13,7 +13,6 @@
 - make shareable link with containing all settings in the fragment
 - Changes:
   - There is now an education level 5
-- What are styleFns and should we have a common type for them?
 - Dynasty Legitimacy lvl. 5 effect 
   - icon
 - Tooltips can overflow page
