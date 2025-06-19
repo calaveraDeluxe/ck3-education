@@ -10,7 +10,6 @@
 - Move Trait etc. into own file
 - make modifier type and icons
   - https://ck3.paradoxwikis.com/Modifier_list
-- make shareable link with containing all settings in the fragment
 - Changes:
   - There is now an education level 5
 - Dynasty Legitimacy lvl. 5 effect 
@@ -19,6 +18,7 @@
 - Estate Education Hall also works if liege has it
 - describe Affinity better, include that it can be changed once and how
 - Maybe: change UI to tabs?
+- App: The Affinity should be a Radio component, and why are SkillRadio and TraitRadio dedicated components?
 ---------------------------------
 
 - cultural_traditions_education_boost_effect
