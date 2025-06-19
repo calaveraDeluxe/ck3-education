@@ -4,9 +4,9 @@ import { skillToIcon } from "../lib/ck3Info";
 import { ReactNode } from "react";
 
 type InputRangeSkillParams = {
-  skillValue: number,
-  setSkillValue: (v: number) => void,
-  skill: Skill,
+  skillValue: number;
+  setSkillValue: (v: number) => void;
+  skill: Skill;
   children?: ReactNode;
 };
 

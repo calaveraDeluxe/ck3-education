@@ -1,6 +1,6 @@
 import { skillIcons, traitIcons, modifierIcons } from "../assets/icons";
 
-const educationLevelColors = new Map<number, { [key: string]: string }>();
+const educationLevelColors = new Map<number, { [key: string]: string; }>();
 educationLevelColors.set(0, { '--EducationLevel-color': 'red' });
 educationLevelColors.set(1, { '--EducationLevel-color': 'orange' });
 educationLevelColors.set(2, { '--EducationLevel-color': 'yellow' });

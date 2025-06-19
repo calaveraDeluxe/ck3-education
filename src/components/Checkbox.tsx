@@ -10,7 +10,13 @@ function ContentOutsidelabel({ children }: ContentOutsidelabelParams): React.Rea
   return <>{children}</>;
 }
 
-export default function Checkbox({ value, setter, children }: { value: boolean, setter: (v: boolean) => void, children?: ReactNode; }): React.ReactNode {
+type CheckboxParams = {
+  value: boolean;
+  setter: (v: boolean) => void;
+  children?: ReactNode;
+};
+
+export default function Checkbox({ value, setter, children }: CheckboxParams): React.ReactNode {
 
   const content: React.ReactNode[] = [];
   const contentOutsideLabel: React.ReactNode[] = [];
