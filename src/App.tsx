@@ -59,6 +59,7 @@ type Settings = {
   childAffinity: Affinity;
   visitsUniversity: boolean;
   estateHasEducationHall: boolean;
+  hasLegitimacyLegacyDieuEtMonDroit: boolean;
   hasEducator: boolean;
   educatorIntellectTrait: Trait | undefined;
   educatorWisdomTrait: Trait | undefined;
@@ -81,6 +82,7 @@ const defaultSettings: Readonly<Settings> = {
   childAffinity: Affinity.Neutral,
   visitsUniversity: false,
   estateHasEducationHall: false,
+  hasLegitimacyLegacyDieuEtMonDroit: false,
   hasEducator: false,
   educatorIntellectTrait: undefined,
   educatorWisdomTrait: undefined,
@@ -133,6 +135,7 @@ function App(): React.ReactNode {
   const [childAffinity, setChildAffinity] = useState(loadedSettings.childAffinity);
   const [visitsUniversity, setVisitsUniversity] = useState(loadedSettings.visitsUniversity);
   const [estateHasEducationHall, setEstateHasEducationHall] = useState(loadedSettings.estateHasEducationHall);
+  const [hasLegitimacyLegacyDieuEtMonDroit, setLegitimacyLegacyDieuEtMonDroit] = useState(loadedSettings.hasLegitimacyLegacyDieuEtMonDroit);
 
   const [hasEducator, setHasEducator] = useState(loadedSettings.hasEducator);
   const [educatorIntellectTrait, toggleEducatorIntellectTrait, _setEducatorIntellectTrait] = useToggleState<Trait>(loadedSettings.educatorIntellectTrait);
@@ -154,7 +157,7 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLgacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
@@ -220,6 +223,16 @@ function App(): React.ReactNode {
         <Tooltip>
           <div>Does the parents estate have the "Education Hall" upgrade?</div>
           <div><em>(Requires the "Roads to Power" DLC)</em></div>
+          <a href="https://ck3.paradoxwikis.com/Estate#Villa" target="_blank">Wiki</a>
+        </Tooltip>
+      </Checkbox>
+
+      <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setLegitimacyLegacyDieuEtMonDroit}>
+        Has dynasty legacy "Dieu et Mon Droit" (God and my right)
+        <Tooltip>
+          <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>
+          <div><em>Note that the legacy only works for one Skill type (selected when selecting the legacy) and has to match the childs education focus</em></div>
+          <div><em>(Requires the "Legends of the Dead" DLC)</em></div>
           <a href="https://ck3.paradoxwikis.com/Estate#Villa" target="_blank">Wiki</a>
         </Tooltip>
       </Checkbox>
@@ -304,7 +317,7 @@ function App(): React.ReactNode {
   const quantizedProbabilities = quantize(probabilities);
 
   // FIXME: This should probably be a function in its own file
-  if (estateHasEducationHall) {
+  if (estateHasEducationHall || hasLegitimacyLegacyDieuEtMonDroit) {
     const level3Probability = quantizedProbabilities.get(3);
     if (level3Probability) {
       quantizedProbabilities.set(3, level3Probability / 2);

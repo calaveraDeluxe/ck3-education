@@ -14,6 +14,11 @@
 - Changes:
   - There is now an education level 5
 - What are styleFns and should we have a common type for them?
+- Dynasty Legitimacy lvl. 5 effect 
+  - icon
+- hasKinLgacyStudiousYouth <- typo
+- Tooltips can overflow page
+- Estate Education Hall also works if liege has it
 ---------------------------------
 
 - cultural_traditions_education_boost_effect
