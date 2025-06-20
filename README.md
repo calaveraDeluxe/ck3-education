@@ -22,6 +22,15 @@
 - When does "Spouse is performing patronage task" have an effect? is that implemented? -> Tooltip if needed
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
 - When does "Player character is parent of child" have an effect? -> Tooltip if needed
+- In bar graphs with many entries (30+), numbers dont align with the bars
+  - maybe put numbers and bars into the same container?
+- Use a high number precision lib?
+- The Education Level Segment Chart does not show level 5
+- The level 5 Bar in the charts needs a better color
+- "quantize": This function name is too generic - it quantizes (is that even the right word?) specifically to CK3 Education levels
+- In the Education Level Probability Section, show the level Icon with the Probability Percentage next to it
+  - maybe this replaces the bar chart
+  - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
 
 - cultural_traditions_education_boost_effect
   - guardian_education_better_outcomes // only set by tradition_fp3_beacon_of_learning (only with legacy_of_persia DLC)
