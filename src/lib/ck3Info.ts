@@ -5,6 +5,7 @@ educationLevelColors.set(0, { '--EducationLevel-color': 'red' });
 educationLevelColors.set(1, { '--EducationLevel-color': 'orange' });
 educationLevelColors.set(2, { '--EducationLevel-color': 'yellow' });
 educationLevelColors.set(3, { '--EducationLevel-color': 'green' });
+educationLevelColors.set(4, { '--EducationLevel-color': '#00ff10' });
 
 export { educationLevelColors };
 
