@@ -103,3 +103,18 @@ skilltoName.set(Skill.Stewardship, 'Stewardship');
 skilltoName.set(Skill.Intrigue, 'Intrigue');
 skilltoName.set(Skill.Learning, 'Learning');
 skilltoName.set(Skill.Prowess, 'Prowess');
+
+const skillToEducationTraitIconBaseName = new Map<Skill, string>();
+skilltoName.set(Skill.Diplomacy, 'Trait_education_diplomacy_');
+skilltoName.set(Skill.Martial, 'Trait_education_martial_');
+skilltoName.set(Skill.Stewardship, 'Trait_education_stewardship_');
+skilltoName.set(Skill.Intrigue, 'Trait_education_intrigue_');
+skilltoName.set(Skill.Learning, 'Trait_education_learning_');
+
+export function skillToEducationTraitIcon(skill: Skill, level: number): string {
+  if (level < 0 || level > 4) { throw new Error(`invalid level ${level}`); }
+  const baseName = skillToEducationTraitIconBaseName.get(skill);
+  if (!baseName) { throw new Error(`no education trait base name for skil '${skill}'`); }
+
+  return `${baseName}_${level}`;
+}
