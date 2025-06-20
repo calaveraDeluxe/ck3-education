@@ -1,4 +1,3 @@
-import { quantize } from '../education/education';
 import { ProbabilityMap } from '../lib/probability';
 import SegmentChart from './SegmentChart';
 import { educationLevelColors } from '../lib/ck3Info';
