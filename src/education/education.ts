@@ -1,6 +1,6 @@
 import { ProbabilityMap } from '../lib/probability';
 
-export function quantize(probabilities: ProbabilityMap): ProbabilityMap {
+export function sumEducationPointsProbabilitiesByLevel(probabilities: ProbabilityMap): ProbabilityMap {
   const result: ProbabilityMap = new Map();
   for (const [v, p] of probabilities.entries()) {
     let key: number;

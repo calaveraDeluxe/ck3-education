@@ -4,7 +4,7 @@ import { wardEducation } from './education/wardEducation';
 import { courtTutor } from './education/courtTutor';
 import { university } from './education/university';
 import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
-import { quantize } from './education/education';
+import { sumEducationPointsProbabilitiesByLevel } from './education/education';
 import { useState } from 'react';
 import _ from 'lodash';
 import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
@@ -316,7 +316,7 @@ function App(): React.ReactNode {
     hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY
   ].reduce(merge);
 
-  const quantizedProbabilities = quantize(probabilities);
+  const quantizedProbabilities = sumEducationPointsProbabilitiesByLevel(probabilities);
 
   // FIXME: This should probably be a function in its own file
   if (estateHasEducationHall || hasLegitimacyLegacyDieuEtMonDroit) {
