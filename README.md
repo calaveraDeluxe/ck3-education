@@ -25,7 +25,6 @@
 - In bar graphs with many entries (30+), numbers dont align with the bars
   - maybe put numbers and bars into the same container?
 - Use a high number precision lib?
-- "quantize": This function name is too generic - it quantizes (is that even the right word?) specifically to CK3 Education levels
 - In the Education Level Probability Section, show the level Icon with the Probability Percentage next to it
   - maybe this replaces the bar chart
   - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
