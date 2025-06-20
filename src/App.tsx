@@ -221,7 +221,7 @@ function App(): React.ReactNode {
       </Checkbox>
 
       <Checkbox value={estateHasEducationHall} setter={setEstateHasEducationHall}>
-        Parents Estate has the "Education Hall" upgrade
+        Parent/Liege Estate has the "Education Hall" upgrade
         <Tooltip>
           <div>Does the parents estate have the "Education Hall" upgrade?</div>
           <div><em>(Requires the "Roads to Power" DLC)</em></div>

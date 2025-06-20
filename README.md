@@ -15,12 +15,12 @@
 - Dynasty Legitimacy lvl. 5 effect 
   - icon
 - Tooltips can overflow page
-- Estate Education Hall also works if liege has it
 - Describe Affinity better, include that it can be changed once and how
 - Maybe: change UI to tabs?
 - App: The Affinity should be a Radio component, and why are SkillRadio and TraitRadio dedicated components?
-- When the Education Focus is Learling, only show one slider in the Educator section
+- When the Education Focus is Learning, only show one slider in the Educator section
 - Does a Court Tutor require a DLC?
+
 - When does "Spouse is performing patronage task" have an effect? is that implemented? -> Tooltip if needed
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
 - When does "Player character is parent of child" have an effect? -> Tooltip if needed
