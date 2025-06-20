@@ -10,24 +10,23 @@
 - Move Trait etc. into own file
 - make modifier type and icons
   - https://ck3.paradoxwikis.com/Modifier_list
-- Changes:
-  - There is now an education level 5
 - Dynasty Legitimacy lvl. 5 effect 
   - icon
-- Tooltips can overflow page
+- Tooltips sometimes overflows page
 - Describe Affinity better, include that it can be changed once and how
 - Maybe: change UI to tabs?
-- App: The Affinity should be a Radio component, and why are SkillRadio and TraitRadio dedicated components?
+- App: The Affinity should be a Radio component (not raw radio inputs), and why are SkillRadio and TraitRadio dedicated components?
 - When the Education Focus is Learning, only show one slider in the Educator section
 - Does a Court Tutor require a DLC?
 
 - When does "Spouse is performing patronage task" have an effect? is that implemented? -> Tooltip if needed
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
 - When does "Player character is parent of child" have an effect? -> Tooltip if needed
----------------------------------
 
 - cultural_traditions_education_boost_effect
   - guardian_education_better_outcomes // only set by tradition_fp3_beacon_of_learning (only with legacy_of_persia DLC)
+
+---------------------------------
 
 https://ck3.paradoxwikis.com/Event_modding
 https://ck3.paradoxwikis.com/Effects
