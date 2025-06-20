@@ -12,5 +12,5 @@ type EducationLevelSegmentChartParams = {
 export default function EducationLevelSegmentChart({ probabilityMap }: EducationLevelSegmentChartParams): React.ReactNode {
   const styleFn: StyleFn = (level: number) => educationLevelColors.get(level) || {};
   const keyFn = (k: number): number => k + 1;
-  return <SegmentChart probabilityMap={quantize(probabilityMap)} styleFn={styleFn} keyFn={keyFn}></SegmentChart>;
+  return <SegmentChart probabilityMap={probabilityMap} styleFn={styleFn} keyFn={keyFn}></SegmentChart>;
 }

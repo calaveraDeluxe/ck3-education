@@ -342,7 +342,7 @@ function App(): React.ReactNode {
         </Row>
         <Row>
           <Column>
-            <EducationLevelSegmentChart probabilityMap={probabilities}></EducationLevelSegmentChart>
+            <EducationLevelSegmentChart probabilityMap={quantizedProbabilities}></EducationLevelSegmentChart>
           </Column>
         </Row>
       </Column>
