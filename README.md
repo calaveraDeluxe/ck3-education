@@ -17,6 +17,12 @@
 - Maybe: change UI to tabs?
 - App: The Affinity should be a Radio component (not raw radio inputs), and why are SkillRadio and TraitRadio dedicated components?
 - Does a Court Tutor require a DLC?
+- Rename cultureTradition* to culturalTradition*
+- Rename hasStoryTellerTradition to hasCultureTraditionStoryTeller
+
+- Educator (Court Tutor vs Guardian): in some cases, e.g. when adding education points in education_point_acquisition_support_effect, the game
+  checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of the 2 (e.g. Beacon of Learning).
+  - We could ask for all relvant info (Learning skill, taught Skill, Traits, traditions) from the court tutor only if no Guardian is set and then use that info.
 
 - When does "Spouse is performing patronage task" have an effect? is that implemented? -> Tooltip if needed
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
@@ -28,9 +34,9 @@
 - In the Education Level Probability Section, show the level Icon with the Probability Percentage next to it
   - maybe this replaces the bar chart
   - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
-
-- cultural_traditions_education_boost_effect
-  - guardian_education_better_outcomes // only set by tradition_fp3_beacon_of_learning (only with legacy_of_persia DLC)
+- Checkboxes have an ContentOutsidelabel slot(?), use that for all tooltips
+  - Rename ContentOutsidelabel to ContentOutsideLabel
+- probability.ts: give the type Map<(v: number, p: number) => number a name, find all usages and replace with new name
 
 ---------------------------------
 
@@ -54,9 +60,11 @@ on_birthday // in birthday.txt
   on_birthday_childhood
     on_birthday_education_events
       childhood_education
-        childhood_education.9002
+        childhood_education.9002 // in childhood_education_events.txt
+          education_point_acquisition_effect // in 00_education_effects.txt
+            education_point_acquisition_support_effect // in 00_education_effects.txt
         childhood_education.1001
-        childhood_education.9004 // Pedagogy effect (adds skillpoints)
+        childhood_education.9004 // in childhood_education_events.txt, Pedagogy effect (adds skillpoints)
 
         childhood_education_patronage
           childhood_education.9003

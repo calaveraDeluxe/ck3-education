@@ -26,6 +26,7 @@ import TraitRadio from './components/TraitRadio';
 import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
+import { cultureTraditionBeaconOfLearning } from './education/cultureTraditionBeaconOfLearning';
 
 type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
@@ -66,6 +67,7 @@ type Settings = {
   educatorTrainingSkill: number;
   educatorLearningSkill: number;
   hasStoryTellerTradition: boolean;
+  hasCultureTraditionBeaconOfLearning: boolean;
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
 };
@@ -89,6 +91,7 @@ const defaultSettings: Readonly<Settings> = {
   educatorTrainingSkill: 0,
   educatorLearningSkill: 0,
   hasStoryTellerTradition: false,
+  hasCultureTraditionBeaconOfLearning: false,
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
 };
@@ -143,6 +146,7 @@ function App(): React.ReactNode {
   const [educatorTrainingSkill, setEducatorTrainingSkill] = useState(loadedSettings.educatorTrainingSkill);
   const [educatorLearningSkill, setEducatorLearningSkill] = useState(loadedSettings.educatorLearningSkill);
   const [hasStoryTellerTradition, setHasStoryTellerTradition] = useState(loadedSettings.hasStoryTellerTradition);
+  const [hasCultureTraditionBeaconOfLearning, setHasCultureTraditionBeaconOfLearning] = useState(loadedSettings.hasCultureTraditionBeaconOfLearning);
 
   const [hasCourtTutor, setHasCourtTutor] = useState(loadedSettings.hasCourtTutor);
   const [courtTutorAptitude, setCourtTutorAptitude] = useState(loadedSettings.courtTutorAptitude);
@@ -157,7 +161,7 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCourtTutor, courtTutorAptitude });
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCultureTraditionBeaconOfLearning, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
@@ -249,11 +253,20 @@ function App(): React.ReactNode {
       <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
       <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
       <Checkbox value={hasStoryTellerTradition} setter={setHasStoryTellerTradition}>
-        Educator culture has "Storytellers" Tradition
+        Educator culture has the "Storytellers" tradition
         <Checkbox.ContentOutsidelabel>
           <Tooltip>
             <div>Does the educators culture have the "Storytellers" tradition?</div>
             <a href="https://ck3.paradoxwikis.com/Traditions#Storytellers" target="_blank">Wiki</a>
+          </Tooltip>
+        </Checkbox.ContentOutsidelabel>
+      </Checkbox>
+      <Checkbox value={hasCultureTraditionBeaconOfLearning} setter={setHasCultureTraditionBeaconOfLearning}>
+        Guardian culture has the "Beacon of Learning" tradition
+        <Checkbox.ContentOutsidelabel>
+          <Tooltip>
+            <div>Does the guardians culture have the "Beacon of Learning" tradition?</div>
+            <a href="https://ck3.paradoxwikis.com/Traditions#Beacon_of_Learning" target="_blank">Wiki</a>
           </Tooltip>
         </Checkbox.ContentOutsidelabel>
       </Checkbox>
@@ -308,13 +321,15 @@ function App(): React.ReactNode {
       educatorLearningSkill,
       hasStoryTellerTradition,
     ),
+    // results_of_patronage_spouse_education_points_effect 
     visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
     hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
-    hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
+    hasEducator && hasCultureTraditionBeaconOfLearning ? cultureTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
     hasCultureTraditionCharismatic ? cultureTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
     hasCultureTraditionAgrarian ? cultureTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+    hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
     hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY
-  ].reduce(merge);
+  ].reduce(merge, PROBABILITY_MAP_IDENTITY);
 
   const quantizedProbabilities = sumEducationPointsProbabilitiesByLevel(probabilities);
 
