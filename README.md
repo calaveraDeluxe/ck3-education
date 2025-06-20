@@ -16,7 +16,6 @@
 - Describe Affinity better, include that it can be changed once and how
 - Maybe: change UI to tabs?
 - App: The Affinity should be a Radio component (not raw radio inputs), and why are SkillRadio and TraitRadio dedicated components?
-- When the Education Focus is Learning, only show one slider in the Educator section
 - Does a Court Tutor require a DLC?
 
 - When does "Spouse is performing patronage task" have an effect? is that implemented? -> Tooltip if needed
