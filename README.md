@@ -32,8 +32,7 @@
 - In the Education Level Probability Section, show the level Icon with the Probability Percentage next to it
   - maybe this replaces the bar chart
   - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
-- Checkboxes have an ContentOutsidelabel slot(?), use that for all tooltips
-  - Rename ContentOutsidelabel to ContentOutsideLabel
+- Checkboxes have an ContentOutsideLabel slot(?), use that for all tooltips
 
 ---------------------------------
 

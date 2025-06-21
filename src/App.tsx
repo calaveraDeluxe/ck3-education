@@ -190,12 +190,12 @@ function App(): React.ReactNode {
       <TraitRadio options={[Trait.Bastard, Trait.LegitimizedBastard]} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
       <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
         Visits University
-        <Checkbox.ContentOutsidelabel>
+        <Checkbox.ContentOutsideLabel>
           <Tooltip>
             <div>Does the Guardian have a University building in their realm?</div>
             <a href="https://ck3.paradoxwikis.com/Attributes#Point_modifiers" target="_blank">Wiki</a>
           </Tooltip>
-        </Checkbox.ContentOutsidelabel>
+        </Checkbox.ContentOutsideLabel>
       </Checkbox>
 
       <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>
@@ -254,21 +254,21 @@ function App(): React.ReactNode {
       <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
       <Checkbox value={hasStoryTellerTradition} setter={setHasStoryTellerTradition}>
         Educator culture has the "Storytellers" tradition
-        <Checkbox.ContentOutsidelabel>
+        <Checkbox.ContentOutsideLabel>
           <Tooltip>
             <div>Does the educators culture have the "Storytellers" tradition?</div>
             <a href="https://ck3.paradoxwikis.com/Traditions#Storytellers" target="_blank">Wiki</a>
           </Tooltip>
-        </Checkbox.ContentOutsidelabel>
+        </Checkbox.ContentOutsideLabel>
       </Checkbox>
       <Checkbox value={hasCultureTraditionBeaconOfLearning} setter={setHasCultureTraditionBeaconOfLearning}>
         Guardian culture has the "Beacon of Learning" tradition
-        <Checkbox.ContentOutsidelabel>
+        <Checkbox.ContentOutsideLabel>
           <Tooltip>
             <div>Does the guardians culture have the "Beacon of Learning" tradition?</div>
             <a href="https://ck3.paradoxwikis.com/Traditions#Beacon_of_Learning" target="_blank">Wiki</a>
           </Tooltip>
-        </Checkbox.ContentOutsidelabel>
+        </Checkbox.ContentOutsideLabel>
       </Checkbox>
     </div>;
   }

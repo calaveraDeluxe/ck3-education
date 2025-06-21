@@ -2,11 +2,11 @@ import React from 'react';
 import { ReactNode } from 'react';
 
 
-type ContentOutsidelabelParams = {
+type ContentOutsideLabelParams = {
   children?: ReactNode;
 };
 
-function ContentOutsidelabel({ children }: ContentOutsidelabelParams): React.ReactNode {
+function ContentOutsideLabel({ children }: ContentOutsideLabelParams): React.ReactNode {
   return <>{children}</>;
 }
 
@@ -22,7 +22,7 @@ export default function Checkbox({ value, setter, children }: CheckboxParams): R
   const contentOutsideLabel: React.ReactNode[] = [];
 
   React.Children.forEach(children, (child) => {
-    if (React.isValidElement(child) && child.type === ContentOutsidelabel) {
+    if (React.isValidElement(child) && child.type === ContentOutsideLabel) {
       contentOutsideLabel.push(child);
     } else {
       content.push(child);
@@ -38,4 +38,4 @@ export default function Checkbox({ value, setter, children }: CheckboxParams): R
   </div>;
 }
 
-Checkbox.ContentOutsidelabel = ContentOutsidelabel;
+Checkbox.ContentOutsideLabel = ContentOutsideLabel;
