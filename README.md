@@ -16,7 +16,6 @@
 - Maybe: change UI to tabs?
 - App: The Affinity should be a Radio component (not raw radio inputs), and why are SkillRadio and TraitRadio dedicated components?
 - Does a Court Tutor require a DLC?
-- Rename hasStoryTellerTradition to hasCulturalTraditionStoryTeller
 
 - Educator (Court Tutor vs Guardian): in some cases, e.g. when adding education points in education_point_acquisition_support_effect, the game
   checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of the 2 (e.g. Beacon of Learning).

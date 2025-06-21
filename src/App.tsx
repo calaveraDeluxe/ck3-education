@@ -66,7 +66,7 @@ type Settings = {
   educatorWisdomTrait: Trait | undefined;
   educatorTrainingSkill: number;
   educatorLearningSkill: number;
-  hasStoryTellerTradition: boolean;
+  hasCulturalTraditionStoryTeller: boolean;
   hasCultureTraditionBeaconOfLearning: boolean;
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
@@ -90,7 +90,7 @@ const defaultSettings: Readonly<Settings> = {
   educatorWisdomTrait: undefined,
   educatorTrainingSkill: 0,
   educatorLearningSkill: 0,
-  hasStoryTellerTradition: false,
+  hasCulturalTraditionStoryTeller: false,
   hasCultureTraditionBeaconOfLearning: false,
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
@@ -145,7 +145,7 @@ function App(): React.ReactNode {
   const [educatorWisdomTrait, toggleEducatorWisdomTrait, _setEducatorWisdomTrait] = useToggleState<Trait>(loadedSettings.educatorWisdomTrait);
   const [educatorTrainingSkill, setEducatorTrainingSkill] = useState(loadedSettings.educatorTrainingSkill);
   const [educatorLearningSkill, setEducatorLearningSkill] = useState(loadedSettings.educatorLearningSkill);
-  const [hasStoryTellerTradition, setHasStoryTellerTradition] = useState(loadedSettings.hasStoryTellerTradition);
+  const [hasCulturalTraditionStoryTeller, setHasCulturalTraditionStoryTeller] = useState(loadedSettings.hasCulturalTraditionStoryTeller);
   const [hasCultureTraditionBeaconOfLearning, setHasCultureTraditionBeaconOfLearning] = useState(loadedSettings.hasCultureTraditionBeaconOfLearning);
 
   const [hasCourtTutor, setHasCourtTutor] = useState(loadedSettings.hasCourtTutor);
@@ -161,7 +161,7 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasStoryTellerTradition, hasCultureTraditionBeaconOfLearning, hasCourtTutor, courtTutorAptitude });
+  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasCulturalTraditionStoryTeller, hasCultureTraditionBeaconOfLearning, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
@@ -252,7 +252,7 @@ function App(): React.ReactNode {
       <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
       <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
       <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
-      <Checkbox value={hasStoryTellerTradition} setter={setHasStoryTellerTradition}>
+      <Checkbox value={hasCulturalTraditionStoryTeller} setter={setHasCulturalTraditionStoryTeller}>
         Educator culture has the "Storytellers" tradition
         <Checkbox.ContentOutsideLabel>
           <Tooltip>
@@ -319,7 +319,7 @@ function App(): React.ReactNode {
       educatorTraits,
       educatorTrainingSkill,
       educatorLearningSkill,
-      hasStoryTellerTradition,
+      hasCulturalTraditionStoryTeller,
     ),
     // results_of_patronage_spouse_education_points_effect 
     visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
