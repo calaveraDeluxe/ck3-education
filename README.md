@@ -34,7 +34,6 @@
   - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
 - Checkboxes have an ContentOutsidelabel slot(?), use that for all tooltips
   - Rename ContentOutsidelabel to ContentOutsideLabel
-- probability.ts: give the type Map<(v: number, p: number) => number a name, find all usages and replace with new name
 
 ---------------------------------
 

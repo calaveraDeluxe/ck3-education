@@ -46,12 +46,16 @@ function binomialCoefficient(n: number, k: number): number {
 // Taking the 4-sided die from above and merging it with another 4 sided die gives a
 // new ProbabilityMap:
 // { 2 → 0.0625, 3 → 0.125, 4 → 0.1875, 5 → 0.25, 6 → 0.1875, 7 → 0.125, 8 → 0.0625 }
+// In fact, given an array of ProbabilityMapLike you can use reduce with the merge 
+// function to merge them together.
 export type ProbabilityMap = Map<number, number>;
-export type ProbabilityMapOrFn = ProbabilityMap | ((p: ProbabilityMap) => ProbabilityMap) | Map<(v: number, p: number) => number, number>;
+export type ProbabilityMapFn = (p: ProbabilityMap) => ProbabilityMap;
+export type ProbabilityMapPointsFn = Map<(v: number, p: number) => number, number>;
+export type ProbabilityMapLike = ProbabilityMap | ProbabilityMapFn | ProbabilityMapPointsFn;
 
 function merge(
   probabilities1: ProbabilityMap,
-  probabilities2: ProbabilityMapOrFn
+  probabilities2: ProbabilityMapLike
 ): ProbabilityMap {
   if (typeof probabilities2 === 'function') {
     probabilities2 = probabilities2(probabilities1);
