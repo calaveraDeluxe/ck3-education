@@ -6,7 +6,6 @@
 
 - What is a reasonable max. learning/training skill
 - Add tooltips with explanations and caveats to each section
-- implement results_of_patronage_spouse_education_points_effect (accumulated in add_patronage_spouse_education_points_effect)
 - Move Trait etc. into own file
 - make modifier type and icons
   - https://ck3.paradoxwikis.com/Modifier_list
@@ -24,7 +23,6 @@
   checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of the 2 (e.g. Beacon of Learning).
   - We could ask for all relvant info (Learning skill, taught Skill, Traits, traditions) from the court tutor only if no Guardian is set and then use that info.
 
-- When does "Spouse is performing patronage task" have an effect? is that implemented? -> Tooltip if needed
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
 - When does "Player character is parent of child" have an effect? -> Tooltip if needed
 
