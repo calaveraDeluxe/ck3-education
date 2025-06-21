@@ -13,6 +13,17 @@ function probabilityOfGettingExactly(
   return probability;
 }
 
+function probabilityMapOfGettingExactlyAfterNTries(tries: number, successChance: number, pointTransform: (i: number) => number): ProbabilityMap {
+  const result: ProbabilityMap = new Map();
+  const numberOfOutcomes = tries + 1;
+  for (let i = 0; i < numberOfOutcomes; i++) {
+    const probability = probabilityOfGettingExactly(successChance, i, tries);
+    result.set(pointTransform(i), probability);
+  }
+
+  return result;
+}
+
 // n choose k
 function binomialCoefficient(n: number, k: number): number {
   let coefficient = 1;
@@ -62,4 +73,4 @@ function merge(
   return result;
 }
 
-export { probabilityOfGettingExactly, merge };
+export { probabilityMapOfGettingExactlyAfterNTries, merge };

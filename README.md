@@ -65,7 +65,6 @@ on_birthday // in birthday.txt
             education_point_acquisition_support_effect // in 00_education_effects.txt
         childhood_education.1001
         childhood_education.9004 // in childhood_education_events.txt, Pedagogy effect (adds skillpoints)
-
         childhood_education_patronage
           childhood_education.9003
             add_patronage_spouse_education_points_effect

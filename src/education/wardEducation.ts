@@ -1,5 +1,5 @@
 import { Trait, Affinity } from '../lib/ck3Info';
-import { ProbabilityMap, probabilityOfGettingExactly } from '../lib/probability';
+import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from '../lib/probability';
 
 /* Its not clear if the number of times the education is applied is 9 or 10.
   The code suggests 10, but in a discussion here it is claimed that it is
@@ -33,11 +33,7 @@ function wardEducation(
 
   const successChance = success / total;
 
-  const result: ProbabilityMap = new Map();
-  for (let i = 0; i <= 9; i++) {
-    const probability = probabilityOfGettingExactly(successChance, i, 9);
-    result.set(i * 2, probability);
-  }
+  const result = probabilityMapOfGettingExactlyAfterNTries(9, successChance, i => i * 2);
 
   return result;
 }

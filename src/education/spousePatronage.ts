@@ -1,5 +1,5 @@
 import { Trait, Modifier } from '../lib/ck3Info';
-import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityOfGettingExactly } from '../lib/probability';
+import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityMapOfGettingExactlyAfterNTries } from '../lib/probability';
 
 // From 00_basic_values.txt
 const _lowSkillRating = 5;
@@ -157,12 +157,7 @@ function spousePatronage(
 
   const successChance = success / 100;
 
-  const tries = 9;
-  const result: ProbabilityMap = new Map();
-  for (let i = 0; i <= tries; i++) {
-    const probability = probabilityOfGettingExactly(successChance, i, tries);
-    result.set(i, probability);
-  }
+  const result = probabilityMapOfGettingExactlyAfterNTries(9, successChance, i => i);
 
   return result;
 }
