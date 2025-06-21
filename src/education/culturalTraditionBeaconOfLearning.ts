@@ -2,7 +2,7 @@
 
 import { ProbabilityMapPointsFn } from '../lib/probability';
 
-function cultureTraditionBeaconOfLearning(): ProbabilityMapPointsFn {
+function culturalTraditionBeaconOfLearning(): ProbabilityMapPointsFn {
   const result: ProbabilityMapPointsFn = new Map();
   const bonusFn = (v: number, _p: number): number => {
     return Math.min(Math.round(v / 4), 3);
@@ -12,4 +12,4 @@ function cultureTraditionBeaconOfLearning(): ProbabilityMapPointsFn {
   return result;
 }
 
-export { cultureTraditionBeaconOfLearning };
+export { culturalTraditionBeaconOfLearning };

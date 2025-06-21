@@ -13,8 +13,8 @@ import Tooltip from './components/Tooltip';
 import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
 import EducationPointsBarChart from './components/EducationPointsBarChart';
 import EducationLevelBarChart from './components/EducationLevelBarChart';
-import { cultureTraditionCharismatic } from './education/cultureTraditionCharismatic';
-import { cultureTraditionAgrarian } from './education/cultureTraditionAgrarian';
+import { culturalTraditionCharismatic } from './education/culturalTraditionCharismatic';
+import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian';
 import LZUTF8 from 'lzutf8';
 import { spousePatronage } from './education/spousePatronage';
 import InputRangeInt from './components/InputRangeInt';
@@ -26,7 +26,7 @@ import TraitRadio from './components/TraitRadio';
 import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
-import { cultureTraditionBeaconOfLearning } from './education/cultureTraditionBeaconOfLearning';
+import { culturalTraditionBeaconOfLearning } from './education/culturalTraditionBeaconOfLearning';
 
 type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
@@ -324,9 +324,9 @@ function App(): React.ReactNode {
     // results_of_patronage_spouse_education_points_effect 
     visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
     hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
-    hasEducator && hasCultureTraditionBeaconOfLearning ? cultureTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
-    hasCultureTraditionCharismatic ? cultureTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
-    hasCultureTraditionAgrarian ? cultureTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+    hasEducator && hasCultureTraditionBeaconOfLearning ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
+    hasCultureTraditionCharismatic ? culturalTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+    hasCultureTraditionAgrarian ? culturalTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
     hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
     hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY
   ].reduce(merge, PROBABILITY_MAP_IDENTITY);

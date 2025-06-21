@@ -3,7 +3,7 @@ import { PROBABILITY_MAP_IDENTITY, ProbabilityMap } from '../lib/probability';
 
 // From 00_education_effects.txt cultural_traditions_education_boost_effect (Search for: martial_education_worse_outcomes)
 
-function cultureTraditionAgrarian(educationFocus: Skill): ProbabilityMap {
+function culturalTraditionAgrarian(educationFocus: Skill): ProbabilityMap {
   if (educationFocus === Skill.Martial) {
     return new Map([
       [-1, 1],
@@ -13,4 +13,4 @@ function cultureTraditionAgrarian(educationFocus: Skill): ProbabilityMap {
   }
 }
 
-export { cultureTraditionAgrarian };
+export { culturalTraditionAgrarian };
