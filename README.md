@@ -31,7 +31,10 @@
   - maybe this replaces the bar chart
   - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
 - Checkboxes have an ContentOutsideLabel slot(?), use that for all tooltips
-
+- App: some states are named in away that does not make it clear what character they belong to, e.g. `hasCulturalTraditionStoryTeller`
+- Use Zod when loading from fragment
+- When setting fragment, use setState (or whatever the "new" history api is called) instead of `window.location.hash` to prevent spamming the history
+  - currently you can go back, but we dont react to the fragment change (do we want to?)
 ---------------------------------
 
 https://ck3.paradoxwikis.com/Event_modding
