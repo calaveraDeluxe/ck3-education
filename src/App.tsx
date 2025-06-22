@@ -275,7 +275,14 @@ function App(): React.ReactNode {
 
   function CourtTutorSettings(): React.ReactNode {
     return <div className="SettingsSection">
-      <div className='SettingsSection-Header'>Court Tutor</div>
+      <div className='SettingsSection-Header'>
+        Court Tutor
+        <Tooltip>
+          <div>Does the court the child is at have a tutor?</div>
+          <div><em>(Requires the "Royal Court" DLC)</em></div>
+          <a href="https://ck3.paradoxwikis.com/Court#Tutor" target="_blank">Wiki</a>
+        </Tooltip>
+      </div>
       <div className='Radio'>
         Aptitude:
         <label className="Radio-Label"><input className='Radio-Input' name="courtTutorAptitude" type="radio" value={Aptitude.Terrible} checked={courtTutorAptitude === Aptitude.Terrible} onChange={() => setCourtTutorAptitude(Aptitude.Terrible)} /> Terrible</label>
