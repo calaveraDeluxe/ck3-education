@@ -8,35 +8,35 @@
   padding: 2rem;
 }
 
-.BarChart {
+.BarChartVertical {
   display: flex;
   flex-direction: column;
 }
 
-.BarChart-Title {
+.BarChartVertical-Title {
   margin-bottom: 0.25rem;
 }
 
-.BarChart-Bars {
+.BarChartVertical-Bars {
   display: flex;
   align-items: end;
   gap: 0.5rem;
   height: 120px;
 }
 
-.BarChart-Bar {
+.BarChartVertical-Bar {
   width: 1rem;
-  height: calc(var(--BarChart-height) * 100%);
+  height: calc(var(--BarChartVertical-height) * 100%);
   transition: height 0.25s cubic-bezier(0.25, 1, 0.5, 1);
   background-color: var(--EducationLevel-color, #e16a00);
 }
 
-.BarChart-Legends {
+.BarChartVertical-Legends {
   display: flex;
   gap: 0.5rem;
 }
 
-.BarChart-Legend {
+.BarChartVertical-Legend {
   width: 1rem;
   text-align: center;
 }
