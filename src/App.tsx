@@ -370,17 +370,16 @@ function App(): React.ReactNode {
         </Row>
       </Column>
       <Column>
-        {ChildSettings()}
+        <ChildSettings />
 
-        { /* FIXME: use <> syntax instead of calling functions */}
         <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
-        {hasEducator && EducatorSettings()}
+        {hasEducator && <EducatorSettings />}
 
         <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>Has Court Tutor</Checkbox>
-        {hasCourtTutor && CourtTutorSettings()}
+        {hasCourtTutor && <CourtTutorSettings />}
 
         <Checkbox value={hostHasSpouse} setter={setHostHasSpouse}>Host has Spouse</Checkbox>
-        {hostHasSpouse && HostSpouseSettings()}
+        {hostHasSpouse && <HostSpouseSettings />}
       </Column>
     </Row>
   );
