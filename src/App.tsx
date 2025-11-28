@@ -5,7 +5,7 @@ import { courtTutor } from './education/courtTutor';
 import { university } from './education/university';
 import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
 import { sumEducationPointsProbabilitiesByLevel } from './education/education';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import _ from 'lodash';
 import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
 
@@ -32,8 +32,10 @@ type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
 function useToggleState<T>(initialValue: T | undefined = undefined): readonly [T | undefined, (newValue: T) => void, ReactSetter<T | undefined>] {
   const [value, setter] = useState<T | undefined>(initialValue);
-  // FIXME: This should use useCallback, I think
-  const toggle = (newValue: T): void => setter(value === newValue ? undefined : newValue);
+  const toggle = useCallback(
+    (newValue: T): void => setter(value === newValue ? undefined : newValue),
+    [value]
+  );
 
   return [value, toggle, setter] as const;
 }
