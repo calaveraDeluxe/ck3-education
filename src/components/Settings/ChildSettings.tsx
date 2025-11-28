@@ -4,6 +4,13 @@ import TraitRadio from '../TraitRadio';
 import Tooltip from '../Tooltip';
 import { Trait, Affinity, Skill } from '../../lib/ck3Info';
 
+const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
+const childIntellectTraitOptions = [Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3];
+const childWisdomTraitOptions = [Trait.Dull, Trait.Shrewd];
+const childInbredTraitOptions = [Trait.Inbred];
+const childBastardTraitOptions = [Trait.Bastard, Trait.LegitimizedBastard];
+
+
 type ChildSettingsProps = {
   childEducationFocusSkill: Skill;
   setChildEducationFocusSkill: (skill: Skill) => void;
@@ -61,7 +68,7 @@ export function ChildSettings({
     <div className='SettingsSection-Header'>Child</div>
 
     Education Focus:
-    <SkillRadio options={[Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning]} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>
+    <SkillRadio options={childEducationFocusSkillOptions} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>
     <div className='Radio'>
       Affinity:
       <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Negative} checked={childAffinity === Affinity.Negative} onChange={() => setChildAffinity(Affinity.Negative)} /> Negative</label>
@@ -72,10 +79,10 @@ export function ChildSettings({
       </Tooltip>
     </div>
     Traits:
-    <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={childIntellectTrait} toggle={toggleChildIntellectTrait}></TraitRadio>
-    <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={childWisdomTrait} toggle={toggleChildWisdomTrait}></TraitRadio>
-    <TraitRadio options={[Trait.Inbred]} value={childInbredTrait} toggle={toggleChildInbredTrait}></TraitRadio>
-    <TraitRadio options={[Trait.Bastard, Trait.LegitimizedBastard]} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
+    <TraitRadio options={childIntellectTraitOptions} value={childIntellectTrait} toggle={toggleChildIntellectTrait}></TraitRadio>
+    <TraitRadio options={childWisdomTraitOptions} value={childWisdomTrait} toggle={toggleChildWisdomTrait}></TraitRadio>
+    <TraitRadio options={childInbredTraitOptions} value={childInbredTrait} toggle={toggleChildInbredTrait}></TraitRadio>
+    <TraitRadio options={childBastardTraitOptions} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
     <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
       Visits University
       <Checkbox.ContentOutsideLabel>
