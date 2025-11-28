@@ -32,6 +32,7 @@ type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
 function useToggleState<T>(initialValue: T | undefined = undefined): readonly [T | undefined, (newValue: T) => void, ReactSetter<T | undefined>] {
   const [value, setter] = useState<T | undefined>(initialValue);
+  // FIXME: This should use useCallback, I think
   const toggle = (newValue: T): void => setter(value === newValue ? undefined : newValue);
 
   return [value, toggle, setter] as const;
@@ -310,6 +311,7 @@ function App(): React.ReactNode {
     </div>;
   }
 
+  // FIXME: This should be wrapped in a useEffect, I think
   const probabilities = [
     wardEducation(
       childTraits,
