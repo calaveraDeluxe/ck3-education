@@ -21,11 +21,11 @@ import InputRangeInt from './components/InputRangeInt';
 import Checkbox from './components/Checkbox';
 import OpinionText from './components/OpinionText';
 import InputRangeSkill from './components/InputRangeSkill';
-import SkillRadio from './components/SkillRadio';
 import TraitRadio from './components/TraitRadio';
 import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
+import { ChildSettings } from './components/Settings/ChildSettings';
 import { culturalTraditionBeaconOfLearning } from './education/culturalTraditionBeaconOfLearning';
 
 type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
@@ -154,89 +154,13 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
+  // FIXME: This should be wrapped in a useEffect
   debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasCulturalTraditionStoryTeller, hasCultureTraditionBeaconOfLearning, hasCourtTutor, courtTutorAptitude });
 
   const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
   const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
   const spouseTraits = cleanList([spouseScholarTrait]);
   const spouseCharacterModifiers = cleanList([spouseLeariningCharacterModifier]);
-
-  function ChildSettings(): React.ReactNode {
-    return <div className="SettingsSection">
-      <div className='SettingsSection-Header'>Child</div>
-
-      Education Focus:
-      <SkillRadio options={[Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning]} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>
-      <div className='Radio'>
-        Affinity:
-        <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Negative} checked={childAffinity === Affinity.Negative} onChange={() => setChildAffinity(Affinity.Negative)} /> Negative</label>
-        <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Neutral} checked={childAffinity === Affinity.Neutral} onChange={() => setChildAffinity(Affinity.Neutral)} /> Neutral</label>
-        <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Positive} checked={childAffinity === Affinity.Positive} onChange={() => setChildAffinity(Affinity.Positive)} /> Positive</label>
-        <Tooltip>
-          Whether or not the child has an affinity for the choosen Education Focus
-        </Tooltip>
-      </div>
-      Traits:
-      <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={childIntellectTrait} toggle={toggleChildIntellectTrait}></TraitRadio>
-      <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={childWisdomTrait} toggle={toggleChildWisdomTrait}></TraitRadio>
-      <TraitRadio options={[Trait.Inbred]} value={childInbredTrait} toggle={toggleChildInbredTrait}></TraitRadio>
-      <TraitRadio options={[Trait.Bastard, Trait.LegitimizedBastard]} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
-      <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
-        Visits University
-        <Checkbox.ContentOutsideLabel>
-          <Tooltip>
-            <div>Does the Guardian have a University building in their realm?</div>
-            <a href="https://ck3.paradoxwikis.com/Attributes#Point_modifiers" target="_blank">Wiki</a>
-          </Tooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
-
-      <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>
-        Has dynasty legacy "Studious Youth"
-        <Tooltip>
-          <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
-          <a href="https://ck3.paradoxwikis.com/Dynasty#Kin" target="_blank">Wiki</a>
-        </Tooltip>
-      </Checkbox>
-
-      <Checkbox value={hasCultureTraditionCharismatic} setter={setHasCultureTraditionCharismatic}>
-        Has cultural tradition "Charismatic"
-        <Tooltip>
-          <div>Does the childs culture have the cultural tradition "Charismatic"?</div>
-          <div><em>(Only has an effect when the education focus is "Diplomacy")</em></div>
-          <a href="https://ck3.paradoxwikis.com/Traditions#Charismatic" target="_blank">Wiki</a>
-        </Tooltip>
-      </Checkbox>
-
-      <Checkbox value={hasCultureTraditionAgrarian} setter={setHasCultureTraditionAgrarian}>
-        Has cultural tradition "Agrarian"
-        <Tooltip>
-          <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
-          <div><em>(Only has an effect when the education focus is "Martial")</em></div>
-          <a href="https://ck3.paradoxwikis.com/Traditions#Agrarian" target="_blank">Wiki</a>
-        </Tooltip>
-      </Checkbox>
-
-      <Checkbox value={estateHasEducationHall} setter={setEstateHasEducationHall}>
-        Parent/Liege Estate has the "Education Hall" upgrade
-        <Tooltip>
-          <div>Does the parents estate have the "Education Hall" upgrade?</div>
-          <div><em>(Requires the "Roads to Power" DLC)</em></div>
-          <a href="https://ck3.paradoxwikis.com/Estate#Villa" target="_blank">Wiki</a>
-        </Tooltip>
-      </Checkbox>
-
-      <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setLegitimacyLegacyDieuEtMonDroit}>
-        Has dynasty legacy "Dieu et Mon Droit" (God and my right)
-        <Tooltip>
-          <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>
-          <div><em>Note that the legacy only works for one Skill type (selected when selecting the legacy) and has to match the childs education focus</em></div>
-          <div><em>(Requires the "Legends of the Dead" DLC)</em></div>
-          <a href="https://ck3.paradoxwikis.com/Estate#Villa" target="_blank">Wiki</a>
-        </Tooltip>
-      </Checkbox>
-    </div>;
-  }
 
   function EducatorSettings(): React.ReactNode {
     return <div className="SettingsSection">
@@ -364,7 +288,32 @@ function App(): React.ReactNode {
         </Row>
       </Column>
       <Column>
-        <ChildSettings />
+        <ChildSettings
+          childEducationFocusSkill={childEducationFocusSkill}
+          setChildEducationFocusSkill={setChildEducationFocusSkill}
+          childIntellectTrait={childIntellectTrait}
+          toggleChildIntellectTrait={toggleChildIntellectTrait}
+          childWisdomTrait={childWisdomTrait}
+          toggleChildWisdomTrait={toggleChildWisdomTrait}
+          childInbredTrait={childInbredTrait}
+          toggleChildInbredTrait={toggleChildInbredTrait}
+          childBastardTrait={childBastardTrait}
+          toggleChildBastardTrait={toggleChildBastardTrait}
+          hasCultureTraditionCharismatic={hasCultureTraditionCharismatic}
+          setHasCultureTraditionCharismatic={setHasCultureTraditionCharismatic}
+          hasCultureTraditionAgrarian={hasCultureTraditionAgrarian}
+          setHasCultureTraditionAgrarian={setHasCultureTraditionAgrarian}
+          hasKinLegacyStudiousYouth={hasKinLegacyStudiousYouth}
+          setHasKinLegacyStudiousYouth={setHasKinLegacyStudiousYouth}
+          childAffinity={childAffinity}
+          setChildAffinity={setChildAffinity}
+          visitsUniversity={visitsUniversity}
+          setVisitsUniversity={setVisitsUniversity}
+          estateHasEducationHall={estateHasEducationHall}
+          setEstateHasEducationHall={setEstateHasEducationHall}
+          hasLegitimacyLegacyDieuEtMonDroit={hasLegitimacyLegacyDieuEtMonDroit}
+          setLegitimacyLegacyDieuEtMonDroit={setLegitimacyLegacyDieuEtMonDroit}
+        />
 
         <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
         {hasEducator && <EducatorSettings />}
