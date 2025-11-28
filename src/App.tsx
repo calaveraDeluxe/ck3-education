@@ -110,7 +110,6 @@ function loadSettingsFromFragment(): Readonly<Settings> {
 
 function saveSettingsToFragment(settings: Settings): void {
   const json = JSON.stringify(settings);
-  // console.log(json.length, LZUTF8.compress(json, { outputEncoding: 'Base64' }).length, btoa(json).length);
   const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
   window.location.hash = base64;
 }
