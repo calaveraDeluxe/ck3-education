@@ -37,13 +37,6 @@ function useToggleState<T>(initialValue: T | undefined = undefined): readonly [T
   return [value, toggle, setter] as const;
 }
 
-function useUnclearableToggleState<T>(initialValue: T): readonly [T, (newValue: T) => void, ReactSetter<T>] {
-  const [value, setter] = useState<T>(initialValue);
-  const toggle = (newValue: T): void => setter(newValue);
-
-  return [value, toggle, setter] as const;
-}
-
 function cleanList<T>(list: (T | undefined)[]): T[] {
   return list.filter((entry): entry is T => !!entry);
 }
@@ -127,7 +120,7 @@ const debouncedSaveSettingsToFragment = _.debounce(saveSettingsToFragment, 50);
 const loadedSettings = loadSettingsFromFragment();
 
 function App(): React.ReactNode {
-  const [childEducationFocusSkill, toggleChildEducationFocusSkill, _setChildEducationFocusSkill] = useUnclearableToggleState<Skill>(loadedSettings.childEducationFocusSkill);
+  const [childEducationFocusSkill, setChildEducationFocusSkill] = useState<Skill>(loadedSettings.childEducationFocusSkill);
   const [childIntellectTrait, toggleChildIntellectTrait, _setChildIntellectTrait] = useToggleState<Trait>(loadedSettings.childIntellectTrait);
   const [childWisdomTrait, toggleChildWisdomTrait, _setChildWisdomTrait] = useToggleState<Trait>(loadedSettings.childWisdomTrait);
   const [childInbredTrait, toggleChildInbredTrait, _setChildInbredTrait] = useToggleState<Trait>(loadedSettings.childInbredTrait);
@@ -173,7 +166,7 @@ function App(): React.ReactNode {
       <div className='SettingsSection-Header'>Child</div>
 
       Education Focus:
-      <SkillRadio options={[Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning]} value={childEducationFocusSkill} toggle={toggleChildEducationFocusSkill}></SkillRadio>
+      <SkillRadio options={[Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning]} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>
       <div className='Radio'>
         Affinity:
         <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Negative} checked={childAffinity === Affinity.Negative} onChange={() => setChildAffinity(Affinity.Negative)} /> Negative</label>
