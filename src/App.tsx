@@ -328,7 +328,7 @@ function App(): React.ReactNode {
       educatorLearningSkill,
       hasCulturalTraditionStoryTeller,
     ),
-    // results_of_patronage_spouse_education_points_effect 
+    // FIXME: results_of_patronage_spouse_education_points_effect
     visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
     hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
     hasEducator && hasCultureTraditionBeaconOfLearning ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
@@ -342,6 +342,7 @@ function App(): React.ReactNode {
 
   // FIXME: This should probably be a function in its own file
   if (estateHasEducationHall || hasLegitimacyLegacyDieuEtMonDroit) {
+    // FIXME: Maybe it makes more sense to number the levels starting at 1
     const level3Probability = quantizedProbabilities.get(3);
     if (level3Probability) {
       quantizedProbabilities.set(3, level3Probability / 2);
@@ -371,7 +372,7 @@ function App(): React.ReactNode {
       <Column>
         {ChildSettings()}
 
-        { /* use <> syntax instead of calling functions */}
+        { /* FIXME: use <> syntax instead of calling functions */}
         <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
         {hasEducator && EducatorSettings()}
 
