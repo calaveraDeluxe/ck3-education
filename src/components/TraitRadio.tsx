@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Trait, traitToIcon, traitToName } from '../lib/ck3Info';
 import IconRadio from './IconRadio';
 
@@ -7,6 +8,8 @@ type TraitRadioParams = {
   toggle: (trait: Trait) => void;
 };
 
-export default function TraitRadio({ options, value, toggle }: TraitRadioParams): React.ReactNode {
+const TraitRadio = memo(function ({ options, value, toggle }: TraitRadioParams): React.ReactNode {
   return <IconRadio options={options} value={value} toggle={toggle} translations={traitToName} icons={traitToIcon}></IconRadio>;
-}
+});
+
+export default TraitRadio;

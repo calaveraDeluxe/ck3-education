@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Skill, skilltoName, skillToIcon } from '../lib/ck3Info';
 import IconRadio from './IconRadio';
 
@@ -7,6 +8,8 @@ type SkillRadioParams = {
   toggle: (skill: Skill) => void;
 };
 
-export default function SkillRadio({ options, value, toggle }: SkillRadioParams): React.ReactNode {
+function SkillRadio({ options, value, toggle }: SkillRadioParams): React.ReactNode {
   return <IconRadio options={options} value={value} toggle={toggle} translations={skilltoName} icons={skillToIcon}></IconRadio>;
-}
+};
+
+export default memo(SkillRadio);

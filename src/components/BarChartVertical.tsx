@@ -1,6 +1,7 @@
 import _ from 'lodash';
 import { ProbabilityMap } from '../lib/probability';
 import { type StyleFn, KeyFn } from './common-types';
+import { memo } from 'react';
 
 type BarChartVerticalParams = {
   probabilityMap: ProbabilityMap;
@@ -12,7 +13,7 @@ type BarChartVerticalParams = {
 const emptyStylFn: StyleFn = () => ({});
 const emptyKeyFn: KeyFn = (k) => k;
 
-export default function BarVerticalChart({ probabilityMap, title, styleFn, keyFn }: BarChartVerticalParams): React.ReactNode {
+function BarVerticalChart({ probabilityMap, title, styleFn, keyFn }: BarChartVerticalParams): React.ReactNode {
   const max = Math.max(...probabilityMap.values());
   styleFn = styleFn ?? emptyStylFn;
   keyFn = keyFn ?? emptyKeyFn;
@@ -34,3 +35,5 @@ export default function BarVerticalChart({ probabilityMap, title, styleFn, keyFn
     </div>
   </div>;
 }
+
+export default memo(BarVerticalChart);

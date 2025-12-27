@@ -5,7 +5,7 @@ import { courtTutor } from './education/courtTutor';
 import { university } from './education/university';
 import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
 import { sumEducationPointsProbabilitiesByLevel } from './education/education';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import _ from 'lodash';
 import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
 
@@ -18,14 +18,14 @@ import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian
 import LZUTF8 from 'lzutf8';
 import { spousePatronage } from './education/spousePatronage';
 import InputRangeInt from './components/InputRangeInt';
-import Checkbox from './components/Checkbox';
+import { Checkbox, CheckboxContentOutsideLabel } from './components/Checkbox';
 import OpinionText from './components/OpinionText';
 import InputRangeSkill from './components/InputRangeSkill';
 import TraitRadio from './components/TraitRadio';
 import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
-import { ChildSettings } from './components/Settings/ChildSettings';
+import ChildSettings from './components/Settings/ChildSettings';
 import { culturalTraditionBeaconOfLearning } from './education/culturalTraditionBeaconOfLearning';
 
 type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
@@ -159,10 +159,10 @@ function App(): React.ReactNode {
   // FIXME: This should be wrapped in a useEffect
   debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasCulturalTraditionStoryTeller, hasCultureTraditionBeaconOfLearning, hasCourtTutor, courtTutorAptitude });
 
-  const childTraits = cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]);
-  const educatorTraits = cleanList([educatorIntellectTrait, educatorWisdomTrait]);
-  const spouseTraits = cleanList([spouseScholarTrait]);
-  const spouseCharacterModifiers = cleanList([spouseLeariningCharacterModifier]);
+  const childTraits = useMemo(() => cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]), [childBastardTrait, childInbredTrait, childIntellectTrait, childWisdomTrait]);
+  const educatorTraits = useMemo(() => cleanList([educatorIntellectTrait, educatorWisdomTrait]), [educatorIntellectTrait, educatorWisdomTrait]);
+  const spouseTraits = useMemo(() => cleanList([spouseScholarTrait]), [spouseScholarTrait]);
+  const spouseCharacterModifiers = useMemo(() => cleanList([spouseLeariningCharacterModifier]), [spouseLeariningCharacterModifier]);
 
   function EducatorSettings(): React.ReactNode {
     return <div className="SettingsSection">
@@ -173,21 +173,21 @@ function App(): React.ReactNode {
       <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
       <Checkbox value={hasCulturalTraditionStoryTeller} setter={setHasCulturalTraditionStoryTeller}>
         Educator culture has the "Storytellers" tradition
-        <Checkbox.ContentOutsideLabel>
+        <CheckboxContentOutsideLabel>
           <Tooltip>
             <div>Does the educators culture have the "Storytellers" tradition?</div>
             <a href="https://ck3.paradoxwikis.com/Traditions#Storytellers" target="_blank">Wiki</a>
           </Tooltip>
-        </Checkbox.ContentOutsideLabel>
+        </CheckboxContentOutsideLabel>
       </Checkbox>
       <Checkbox value={hasCultureTraditionBeaconOfLearning} setter={setHasCultureTraditionBeaconOfLearning}>
         Guardian culture has the "Beacon of Learning" tradition
-        <Checkbox.ContentOutsideLabel>
+        <CheckboxContentOutsideLabel>
           <Tooltip>
             <div>Does the guardians culture have the "Beacon of Learning" tradition?</div>
             <a href="https://ck3.paradoxwikis.com/Traditions#Beacon_of_Learning" target="_blank">Wiki</a>
           </Tooltip>
-        </Checkbox.ContentOutsideLabel>
+        </CheckboxContentOutsideLabel>
       </Checkbox>
     </div>;
   }
@@ -237,38 +237,47 @@ function App(): React.ReactNode {
     </div>;
   }
 
-  // FIXME: This should be wrapped in a useEffect, I think
-  const probabilities = [
-    wardEducation(
-      childTraits,
-      childAffinity,
-      hasEducator,
-      educatorTraits,
-      educatorTrainingSkill,
-      educatorLearningSkill,
-      hasCulturalTraditionStoryTeller,
-    ),
-    // FIXME: results_of_patronage_spouse_education_points_effect
-    visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
-    hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
-    hasEducator && hasCultureTraditionBeaconOfLearning ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
-    hasCultureTraditionCharismatic ? culturalTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
-    hasCultureTraditionAgrarian ? culturalTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
-    hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
-    hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY
-  ].reduce(merge, PROBABILITY_MAP_IDENTITY);
+  const spousePatrongeResult = useMemo(() => {
+    return hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY;
+  }, [childTraits, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseCharacterModifiers, spouseIsPerformingPatronageTask, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseTraits]);
 
-  const quantizedProbabilities = sumEducationPointsProbabilitiesByLevel(probabilities);
+  const [probabilities, quantizedProbabilities] = useMemo(() => {
+    const probabilities = [
+      wardEducation(
+        childTraits,
+        childAffinity,
+        hasEducator,
+        educatorTraits,
+        educatorTrainingSkill,
+        educatorLearningSkill,
+        hasCulturalTraditionStoryTeller,
+      ),
+      // FIXME: results_of_patronage_spouse_education_points_effect
+      visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
+      hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
+      hasEducator && hasCultureTraditionBeaconOfLearning ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
+      hasCultureTraditionCharismatic ? culturalTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+      hasCultureTraditionAgrarian ? culturalTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+      hasCourtTutor ? courtTutor(courtTutorAptitude) : PROBABILITY_MAP_IDENTITY,
+      spousePatrongeResult
+    ].reduce(merge, PROBABILITY_MAP_IDENTITY);
 
-  // FIXME: This should probably be a function in its own file
-  if (estateHasEducationHall || hasLegitimacyLegacyDieuEtMonDroit) {
-    // FIXME: Maybe it makes more sense to number the levels starting at 1
-    const level3Probability = quantizedProbabilities.get(3);
-    if (level3Probability) {
-      quantizedProbabilities.set(3, level3Probability / 2);
-      quantizedProbabilities.set(4, level3Probability / 2);
+    const quantizedProbabilities = sumEducationPointsProbabilitiesByLevel(probabilities);
+
+    // FIXME: This should probably be a function in its own file
+    if (estateHasEducationHall || hasLegitimacyLegacyDieuEtMonDroit) {
+      // FIXME: Maybe it makes more sense to number the levels starting at 1
+      // FIXME: This should not modify quantizedProbabilities in-place
+      const level3Probability = quantizedProbabilities.get(3);
+      if (level3Probability) {
+        quantizedProbabilities.set(3, level3Probability / 2);
+        quantizedProbabilities.set(4, level3Probability / 2);
+      }
     }
-  }
+
+    return [probabilities, quantizedProbabilities];
+  }, [childAffinity, childEducationFocusSkill, childTraits, courtTutorAptitude, educatorLearningSkill, educatorTrainingSkill, educatorTraits, estateHasEducationHall, hasCourtTutor, hasCulturalTraditionStoryTeller, hasCultureTraditionAgrarian, hasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, spousePatrongeResult, visitsUniversity]);
+
 
   return (
     <Row>
