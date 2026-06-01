@@ -1,6 +1,6 @@
 import './App.css';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { wardEducation } from './education/wardEducation';
 import { courtTutor } from './education/courtTutor';
@@ -14,6 +14,7 @@ import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian
 import { Trait, Skill, Modifier } from './lib/ck3Info';
 import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
 import { loadSettingsFromFragment, debouncedSaveSettingsToFragment } from './lib/settings';
+import { useToggleState } from './lib/useToggleState';
 
 import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
 import EducationPointsBarChart from './components/EducationPointsBarChart';
@@ -27,17 +28,6 @@ import { EducatorSettings } from './components/EducatorSettings';
 import { CourtTutorSettings } from './components/CourtTutorSettings';
 import { HostSpouseSettings } from './components/HostSpouseSettings';
 
-type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
-
-function useToggleState<T>(initialValue: T | undefined = undefined): readonly [T | undefined, (newValue: T) => void, ReactSetter<T | undefined>] {
-  const [value, setter] = useState<T | undefined>(initialValue);
-  const toggle = useCallback(
-    (newValue: T): void => setter(value === newValue ? undefined : newValue),
-    [value]
-  );
-
-  return [value, toggle, setter] as const;
-}
 
 function cleanList<T>(list: (T | undefined)[]): T[] {
   return list.filter((entry): entry is T => !!entry);
