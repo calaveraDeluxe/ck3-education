@@ -3,7 +3,7 @@ import SkillRadio from '../SkillRadio';
 import TraitRadio from '../TraitRadio';
 import Tooltip from '../Tooltip';
 import { Trait, Affinity, Skill } from '../../lib/ck3Info';
-import { memo, useMemo, ReactNode } from 'react';
+import { memo, useMemo } from 'react';
 
 const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
 const childIntellectTraitOptions = [Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3];
