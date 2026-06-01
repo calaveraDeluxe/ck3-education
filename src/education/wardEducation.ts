@@ -6,6 +6,8 @@ import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from '../li
   only 9.
   https://ck3.paradoxwikis.com/Talk:Attributes#Odds_of_recieving_each_education_level
 */
+const NUMBER_OF_ROLLS = 9;
+
 function wardEducation(
   childTraits: Trait[],
   childAffinity: Affinity,
@@ -33,7 +35,7 @@ function wardEducation(
 
   const successChance = success / total;
 
-  const result = probabilityMapOfGettingExactlyAfterNTries(9, successChance, i => i * 2);
+  const result = probabilityMapOfGettingExactlyAfterNTries(NUMBER_OF_ROLLS, successChance, i => i * 2);
 
   return result;
 }
