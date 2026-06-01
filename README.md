@@ -64,3 +64,50 @@ on_birthday // in birthday.txt
         childhood_education_patronage
           childhood_education.9003
             add_patronage_spouse_education_points_effect
+
+
+
+
+mermaid chart
+---
+config:
+  layout: elk
+  markdownAutoWrap: false
+---
+flowchart LR
+subgraph character_interactions/00_education_interactions.txt
+X1["`
+**educate_child_interaction**
+_Designate guardian and ward in your own court_
+actor = guardian.liege - can be same as guardian
+secondary_actor = guardian
+recipient = ward.liege - can be same as ward
+secondary_recipient = ward
+`"]
+X2["`
+**offer_ward_interaction**
+_Offer a ward to a landed character_
+actor = ward.liege - can be same as ward
+secondary_actor = ward
+recipient = guardian.liege - can be same as guardian
+secondary_recipient = guardian
+`"]
+X3["`
+**offer_guardianship_interaction**
+_Request guardianship_
+actor = guardian.liege - can be same as guardian
+secondary_actor = guardian
+recipient = ward.liege - can be same as ward
+secondary_recipient = ward
+`"]
+end
+
+subgraph scripted_effects/00_interaction_effects.txt
+R0["educate_child_interaction_effect"]
+R1["education_flags_tooltips_effect"]
+end
+
+X1 --> R0
+X2 --> R0
+X3 --> R0
+R0 --> R1
