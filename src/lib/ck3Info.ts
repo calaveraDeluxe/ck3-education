@@ -113,13 +113,13 @@ type TraitIconBaseName =
   | 'Trait_education_learning';
 
 type TraitLevelMin = 1;
-type TraitLevelMax = 4;
+type TraitLevelMax = 5;
 type TraitLevel = TraitLevelMin | 2 | 3 | TraitLevelMax;
 
 type EducationTraitIconName = `${TraitIconBaseName}_${TraitLevel}`;
 
 const traitLevelMin: TraitLevelMin = 1;
-const traitLevelMax: TraitLevelMax = 4;
+const traitLevelMax: TraitLevelMax = 5;
 
 function assertValidLevel(level: number): asserts level is TraitLevel {
   if (level < traitLevelMin || level > traitLevelMax) { throw new Error(`invalid level ${level}`); }
