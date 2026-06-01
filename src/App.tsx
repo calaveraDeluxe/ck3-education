@@ -1,8 +1,6 @@
 import './App.css';
 
 import { useCallback, useMemo, useState } from 'react';
-import _ from 'lodash';
-import LZUTF8 from 'lzutf8';
 
 import { wardEducation } from './education/wardEducation';
 import { courtTutor } from './education/courtTutor';
@@ -13,8 +11,9 @@ import { sumEducationPointsProbabilitiesByLevel } from './education/education';
 import { culturalTraditionCharismatic } from './education/culturalTraditionCharismatic';
 import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian';
 
-import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
+import { Trait, Skill, Modifier } from './lib/ck3Info';
 import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
+import { loadSettingsFromFragment, debouncedSaveSettingsToFragment } from './lib/settings';
 
 import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
 import EducationPointsBarChart from './components/EducationPointsBarChart';
@@ -43,81 +42,6 @@ function useToggleState<T>(initialValue: T | undefined = undefined): readonly [T
 function cleanList<T>(list: (T | undefined)[]): T[] {
   return list.filter((entry): entry is T => !!entry);
 }
-
-type Settings = {
-  childEducationFocusSkill: Skill;
-  childIntellectTrait: Trait | undefined;
-  childWisdomTrait: Trait | undefined;
-  childInbredTrait: Trait | undefined;
-  childBastardTrait: Trait | undefined;
-  hasCultureTraditionCharismatic: boolean;
-  hasCultureTraditionAgrarian: boolean;
-  hasKinLegacyStudiousYouth: boolean;
-  childAffinity: Affinity;
-  visitsUniversity: boolean;
-  estateHasEducationHall: boolean;
-  hasLegitimacyLegacyDieuEtMonDroit: boolean;
-  hasEducator: boolean;
-  educatorIntellectTrait: Trait | undefined;
-  educatorWisdomTrait: Trait | undefined;
-  educatorTrainingSkill: number;
-  educatorLearningSkill: number;
-  hasCulturalTraditionStoryTeller: boolean;
-  hasCultureTraditionBeaconOfLearning: boolean;
-  hasCourtTutor: boolean;
-  courtTutorAptitude: Aptitude;
-};
-
-const defaultSettings: Readonly<Settings> = {
-  childEducationFocusSkill: Skill.Diplomacy,
-  childIntellectTrait: undefined,
-  childWisdomTrait: undefined,
-  childInbredTrait: undefined,
-  childBastardTrait: undefined,
-  hasCultureTraditionCharismatic: false,
-  hasCultureTraditionAgrarian: false,
-  hasKinLegacyStudiousYouth: false,
-  childAffinity: Affinity.Neutral,
-  visitsUniversity: false,
-  estateHasEducationHall: false,
-  hasLegitimacyLegacyDieuEtMonDroit: false,
-  hasEducator: false,
-  educatorIntellectTrait: undefined,
-  educatorWisdomTrait: undefined,
-  educatorTrainingSkill: 0,
-  educatorLearningSkill: 0,
-  hasCulturalTraditionStoryTeller: false,
-  hasCultureTraditionBeaconOfLearning: false,
-  hasCourtTutor: false,
-  courtTutorAptitude: Aptitude.Terrible,
-};
-
-function loadSettingsFromFragment(): Readonly<Settings> {
-  const fragment = window.location.hash.substring(1);
-  if (fragment.length === 0) {
-    return defaultSettings;
-  }
-  try {
-    const json = LZUTF8.decompress(fragment, { inputEncoding: 'Base64' });
-    const settings = JSON.parse(json) as Settings;
-    return { ...defaultSettings, ...settings };
-  } catch (e) {
-    if (e instanceof DOMException) {
-      console.error('error in loadSettingsFromFragment', e);
-      return defaultSettings;
-    } else {
-      throw e;
-    }
-  }
-}
-
-function saveSettingsToFragment(settings: Settings): void {
-  const json = JSON.stringify(settings);
-  const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
-  window.location.hash = base64;
-}
-
-const debouncedSaveSettingsToFragment = _.debounce(saveSettingsToFragment, 50);
 
 const loadedSettings = loadSettingsFromFragment();
 

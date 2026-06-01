@@ -1,0 +1,78 @@
+import LZUTF8 from 'lzutf8';
+import { Skill, Trait, Affinity, Aptitude } from './ck3Info';
+import _ from 'lodash';
+
+type Settings = {
+  childEducationFocusSkill: Skill;
+  childIntellectTrait: Trait | undefined;
+  childWisdomTrait: Trait | undefined;
+  childInbredTrait: Trait | undefined;
+  childBastardTrait: Trait | undefined;
+  hasCultureTraditionCharismatic: boolean;
+  hasCultureTraditionAgrarian: boolean;
+  hasKinLegacyStudiousYouth: boolean;
+  childAffinity: Affinity;
+  visitsUniversity: boolean;
+  estateHasEducationHall: boolean;
+  hasLegitimacyLegacyDieuEtMonDroit: boolean;
+  hasEducator: boolean;
+  educatorIntellectTrait: Trait | undefined;
+  educatorWisdomTrait: Trait | undefined;
+  educatorTrainingSkill: number;
+  educatorLearningSkill: number;
+  hasCulturalTraditionStoryTeller: boolean;
+  hasCultureTraditionBeaconOfLearning: boolean;
+  hasCourtTutor: boolean;
+  courtTutorAptitude: Aptitude;
+};
+
+const defaultSettings: Readonly<Settings> = {
+  childEducationFocusSkill: Skill.Diplomacy,
+  childIntellectTrait: undefined,
+  childWisdomTrait: undefined,
+  childInbredTrait: undefined,
+  childBastardTrait: undefined,
+  hasCultureTraditionCharismatic: false,
+  hasCultureTraditionAgrarian: false,
+  hasKinLegacyStudiousYouth: false,
+  childAffinity: Affinity.Neutral,
+  visitsUniversity: false,
+  estateHasEducationHall: false,
+  hasLegitimacyLegacyDieuEtMonDroit: false,
+  hasEducator: false,
+  educatorIntellectTrait: undefined,
+  educatorWisdomTrait: undefined,
+  educatorTrainingSkill: 0,
+  educatorLearningSkill: 0,
+  hasCulturalTraditionStoryTeller: false,
+  hasCultureTraditionBeaconOfLearning: false,
+  hasCourtTutor: false,
+  courtTutorAptitude: Aptitude.Terrible,
+};
+
+export function loadSettingsFromFragment(): Readonly<Settings> {
+  const fragment = window.location.hash.substring(1);
+  if (fragment.length === 0) {
+    return defaultSettings;
+  }
+  try {
+    const json = LZUTF8.decompress(fragment, { inputEncoding: 'Base64' });
+    const settings = JSON.parse(json) as Settings;
+    return { ...defaultSettings, ...settings };
+  } catch (e) {
+    if (e instanceof DOMException) {
+      console.error('error in loadSettingsFromFragment', e);
+      return defaultSettings;
+    } else {
+      throw e;
+    }
+  }
+}
+
+function saveSettingsToFragment(settings: Settings): void {
+  const json = JSON.stringify(settings);
+  const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
+  window.location.hash = base64;
+}
+
+export const debouncedSaveSettingsToFragment = _.debounce(saveSettingsToFragment, 50);
