@@ -204,3 +204,8 @@
 .Icon--xl {
   width: 64px;
 }
+
+.EducationLevelTable-LevelValue {
+  text-align: right;
+  color: var(--EducationLevel-color);
+}

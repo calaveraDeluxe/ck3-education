@@ -27,6 +27,7 @@ import ChildSettings from './components/Settings/ChildSettings';
 import { EducatorSettings } from './components/EducatorSettings';
 import { CourtTutorSettings } from './components/CourtTutorSettings';
 import { HostSpouseSettings } from './components/HostSpouseSettings';
+import EducationLevelTable from './components/EducationLevelTable';
 
 
 function cleanList<T>(list: (T | undefined)[]): T[] {
@@ -168,6 +169,11 @@ function App(): React.ReactNode {
         <Row>
           <Column>
             <EducationLevelSegmentChart probabilityMap={quantizedProbabilities}></EducationLevelSegmentChart>
+          </Column>
+        </Row>
+        <Row>
+          <Column>
+            <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill}></EducationLevelTable>
           </Column>
         </Row>
       </Column>
