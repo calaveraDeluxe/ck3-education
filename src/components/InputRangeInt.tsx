@@ -9,5 +9,8 @@ type InputRangeIntParams = {
 };
 
 export default function InputRangeInt({ value, setter, min, max, children }: InputRangeIntParams): React.ReactNode {
-  return <label className='InputRange'><input type="range" min={min} max={max} value={value} onChange={(event) => setter(parseInt(event.target.value))} /> {children} </label>;
+  return <label className='InputRange'>
+    <input type="range" min={min} max={max} value={value} onChange={(event) => setter(parseInt(event.target.value))} />
+    {children}
+  </label>;
 }
