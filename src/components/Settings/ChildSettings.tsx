@@ -4,6 +4,7 @@ import TraitRadio from '../TraitRadio';
 import Tooltip from '../Tooltip';
 import { Trait, Affinity, Skill } from '../../lib/ck3Info';
 import { memo, useMemo } from 'react';
+import { ValueAndSetter, ValueAndToggle } from '../common-types';
 
 const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
 const childIntellectTraitOptions = [Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3];
@@ -29,32 +30,19 @@ const AffinityRadio = memo(function ({ childAffinity, setChildAffinity }: Affini
 });
 
 
-type ChildSettingsProps = {
-  childEducationFocusSkill: Skill;
-  setChildEducationFocusSkill: (skill: Skill) => void;
-  childIntellectTrait: Trait | undefined;
-  toggleChildIntellectTrait: (trait: Trait) => void;
-  childWisdomTrait: Trait | undefined;
-  toggleChildWisdomTrait: (trait: Trait) => void;
-  childInbredTrait: Trait | undefined;
-  toggleChildInbredTrait: (trait: Trait) => void;
-  childBastardTrait: Trait | undefined;
-  toggleChildBastardTrait: (trait: Trait) => void;
-  hasCultureTraditionCharismatic: boolean;
-  setHasCultureTraditionCharismatic: (value: boolean) => void;
-  hasCultureTraditionAgrarian: boolean;
-  setHasCultureTraditionAgrarian: (value: boolean) => void;
-  hasKinLegacyStudiousYouth: boolean;
-  setHasKinLegacyStudiousYouth: (value: boolean) => void;
-  childAffinity: Affinity;
-  setChildAffinity: (affinity: Affinity) => void;
-  visitsUniversity: boolean;
-  setVisitsUniversity: (value: boolean) => void;
-  estateHasEducationHall: boolean;
-  setEstateHasEducationHall: (value: boolean) => void;
-  hasLegitimacyLegacyDieuEtMonDroit: boolean;
-  setLegitimacyLegacyDieuEtMonDroit: (value: boolean) => void;
-};
+type ChildSettingsProps =
+  & ValueAndSetter<'childEducationFocusSkill', Skill>
+  & ValueAndToggle<'childIntellectTrait', Trait | undefined, Trait>
+  & ValueAndToggle<'childWisdomTrait', Trait | undefined, Trait>
+  & ValueAndToggle<'childInbredTrait', Trait | undefined, Trait>
+  & ValueAndToggle<'childBastardTrait', Trait | undefined, Trait>
+  & ValueAndSetter<'hasCultureTraditionCharismatic', boolean>
+  & ValueAndSetter<'hasCultureTraditionAgrarian', boolean>
+  & ValueAndSetter<'hasKinLegacyStudiousYouth', boolean>
+  & ValueAndSetter<'childAffinity', Affinity>
+  & ValueAndSetter<'visitsUniversity', boolean>
+  & ValueAndSetter<'estateHasEducationHall', boolean>
+  & ValueAndSetter<'hasLegitimacyLegacyDieuEtMonDroit', boolean>;
 
 function ChildSettings({
   childEducationFocusSkill,
@@ -80,7 +68,7 @@ function ChildSettings({
   estateHasEducationHall,
   setEstateHasEducationHall,
   hasLegitimacyLegacyDieuEtMonDroit,
-  setLegitimacyLegacyDieuEtMonDroit,
+  setHasLegitimacyLegacyDieuEtMonDroit,
 }: ChildSettingsProps): React.ReactNode {
   const checkboxVisitsUniversityContent = useMemo(() => <>
     Visits University
@@ -146,7 +134,7 @@ function ChildSettings({
       </Tooltip>
     </Checkbox>
 
-    <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setLegitimacyLegacyDieuEtMonDroit}>
+    <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setHasLegitimacyLegacyDieuEtMonDroit}>
       Has dynasty legacy "Dieu et Mon Droit" (God and my right)
       <Tooltip>
         <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>

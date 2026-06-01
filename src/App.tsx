@@ -133,7 +133,7 @@ function App(): React.ReactNode {
   const [childAffinity, setChildAffinity] = useState(loadedSettings.childAffinity);
   const [visitsUniversity, setVisitsUniversity] = useState(loadedSettings.visitsUniversity);
   const [estateHasEducationHall, setEstateHasEducationHall] = useState(loadedSettings.estateHasEducationHall);
-  const [hasLegitimacyLegacyDieuEtMonDroit, setLegitimacyLegacyDieuEtMonDroit] = useState(loadedSettings.hasLegitimacyLegacyDieuEtMonDroit);
+  const [hasLegitimacyLegacyDieuEtMonDroit, setHasLegitimacyLegacyDieuEtMonDroit] = useState(loadedSettings.hasLegitimacyLegacyDieuEtMonDroit);
 
   const [hasEducator, setHasEducator] = useState(loadedSettings.hasEducator);
   const [educatorIntellectTrait, toggleEducatorIntellectTrait, _setEducatorIntellectTrait] = useToggleState<Trait>(loadedSettings.educatorIntellectTrait);
@@ -250,7 +250,7 @@ function App(): React.ReactNode {
           estateHasEducationHall={estateHasEducationHall}
           setEstateHasEducationHall={setEstateHasEducationHall}
           hasLegitimacyLegacyDieuEtMonDroit={hasLegitimacyLegacyDieuEtMonDroit}
-          setLegitimacyLegacyDieuEtMonDroit={setLegitimacyLegacyDieuEtMonDroit}
+          setHasLegitimacyLegacyDieuEtMonDroit={setHasLegitimacyLegacyDieuEtMonDroit}
         />
 
         <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
