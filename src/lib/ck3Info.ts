@@ -105,17 +105,38 @@ skilltoName.set(Skill.Intrigue, 'Intrigue');
 skilltoName.set(Skill.Learning, 'Learning');
 skilltoName.set(Skill.Prowess, 'Prowess');
 
-const skillToEducationTraitIconBaseName = new Map<Skill, string>();
-skilltoName.set(Skill.Diplomacy, 'Trait_education_diplomacy_');
-skilltoName.set(Skill.Martial, 'Trait_education_martial_');
-skilltoName.set(Skill.Stewardship, 'Trait_education_stewardship_');
-skilltoName.set(Skill.Intrigue, 'Trait_education_intrigue_');
-skilltoName.set(Skill.Learning, 'Trait_education_learning_');
+type TraitIconBaseName =
+  | 'Trait_education_diplomacy'
+  | 'Trait_education_martial'
+  | 'Trait_education_stewardship'
+  | 'Trait_education_intrigue'
+  | 'Trait_education_learning';
 
-export function skillToEducationTraitIcon(skill: Skill, level: number): string {
-  if (level < 0 || level > 4) { throw new Error(`invalid level ${level}`); }
+type TraitLevelMin = 1;
+type TraitLevelMax = 4;
+type TraitLevel = TraitLevelMin | 2 | 3 | TraitLevelMax;
+
+type EducationTraitIconName = `${TraitIconBaseName}_${TraitLevel}`;
+
+const traitLevelMin: TraitLevelMin = 1;
+const traitLevelMax: TraitLevelMax = 4;
+
+function assertValidLevel(level: number): asserts level is TraitLevel {
+  if (level < traitLevelMin || level > traitLevelMax) { throw new Error(`invalid level ${level}`); }
+}
+
+const skillToEducationTraitIconBaseName = new Map<Skill, TraitIconBaseName>();
+skillToEducationTraitIconBaseName.set(Skill.Diplomacy, 'Trait_education_diplomacy');
+skillToEducationTraitIconBaseName.set(Skill.Martial, 'Trait_education_martial');
+skillToEducationTraitIconBaseName.set(Skill.Stewardship, 'Trait_education_stewardship');
+skillToEducationTraitIconBaseName.set(Skill.Intrigue, 'Trait_education_intrigue');
+skillToEducationTraitIconBaseName.set(Skill.Learning, 'Trait_education_learning');
+
+
+export function skillToEducationTraitIcon(skill: Skill, level: number): EducationTraitIconName {
+  assertValidLevel(level);
   const baseName = skillToEducationTraitIconBaseName.get(skill);
-  if (!baseName) { throw new Error(`no education trait base name for skil '${skill}'`); }
+  if (!baseName) { throw new Error(`no education trait base name for skill '${skill}'`); }
 
   return `${baseName}_${level}`;
 }
