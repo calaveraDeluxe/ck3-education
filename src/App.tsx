@@ -1,24 +1,28 @@
 import './App.css';
-import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
+
+import { useCallback, useMemo, useState } from 'react';
+import _ from 'lodash';
+import LZUTF8 from 'lzutf8';
+
 import { wardEducation } from './education/wardEducation';
 import { courtTutor } from './education/courtTutor';
 import { university } from './education/university';
 import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
+import { culturalTraditionBeaconOfLearning } from './education/culturalTraditionBeaconOfLearning';
 import { sumEducationPointsProbabilitiesByLevel } from './education/education';
-import { useCallback, useMemo, useState } from 'react';
-import _ from 'lodash';
+import { culturalTraditionCharismatic } from './education/culturalTraditionCharismatic';
+import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian';
+
 import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
+import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
 
 import Tooltip from './components/Tooltip';
 import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
 import EducationPointsBarChart from './components/EducationPointsBarChart';
 import EducationLevelBarChart from './components/EducationLevelBarChart';
-import { culturalTraditionCharismatic } from './education/culturalTraditionCharismatic';
-import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian';
-import LZUTF8 from 'lzutf8';
 import { spousePatronage } from './education/spousePatronage';
 import InputRangeInt from './components/InputRangeInt';
-import { Checkbox, CheckboxContentOutsideLabel } from './components/Checkbox';
+import { Checkbox } from './components/Checkbox';
 import OpinionText from './components/OpinionText';
 import InputRangeSkill from './components/InputRangeSkill';
 import TraitRadio from './components/TraitRadio';
@@ -26,7 +30,7 @@ import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
 import ChildSettings from './components/Settings/ChildSettings';
-import { culturalTraditionBeaconOfLearning } from './education/culturalTraditionBeaconOfLearning';
+import { EducatorSettings } from './components/EducatorSettings';
 
 type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
@@ -164,34 +168,6 @@ function App(): React.ReactNode {
   const spouseTraits = useMemo(() => cleanList([spouseScholarTrait]), [spouseScholarTrait]);
   const spouseCharacterModifiers = useMemo(() => cleanList([spouseLeariningCharacterModifier]), [spouseLeariningCharacterModifier]);
 
-  function EducatorSettings(): React.ReactNode {
-    return <div className="SettingsSection">
-      <div className='SettingsSection-Header'>Educator</div>
-      <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
-      <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
-      <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
-      <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
-      <Checkbox value={hasCulturalTraditionStoryTeller} setter={setHasCulturalTraditionStoryTeller}>
-        Educator culture has the "Storytellers" tradition
-        <CheckboxContentOutsideLabel>
-          <Tooltip>
-            <div>Does the educators culture have the "Storytellers" tradition?</div>
-            <a href="https://ck3.paradoxwikis.com/Traditions#Storytellers" target="_blank">Wiki</a>
-          </Tooltip>
-        </CheckboxContentOutsideLabel>
-      </Checkbox>
-      <Checkbox value={hasCultureTraditionBeaconOfLearning} setter={setHasCultureTraditionBeaconOfLearning}>
-        Guardian culture has the "Beacon of Learning" tradition
-        <CheckboxContentOutsideLabel>
-          <Tooltip>
-            <div>Does the guardians culture have the "Beacon of Learning" tradition?</div>
-            <a href="https://ck3.paradoxwikis.com/Traditions#Beacon_of_Learning" target="_blank">Wiki</a>
-          </Tooltip>
-        </CheckboxContentOutsideLabel>
-      </Checkbox>
-    </div>;
-  }
-
   function CourtTutorSettings(): React.ReactNode {
     return <div className="SettingsSection">
       <div className='SettingsSection-Header'>
@@ -327,7 +303,21 @@ function App(): React.ReactNode {
         />
 
         <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
-        {hasEducator && <EducatorSettings />}
+        {hasEducator && <EducatorSettings
+          educatorIntellectTrait={educatorIntellectTrait}
+          toggleEducatorIntellectTrait={toggleEducatorIntellectTrait}
+          educatorWisdomTrait={educatorWisdomTrait}
+          toggleEducatorWisdomTrait={toggleEducatorWisdomTrait}
+          childEducationFocusSkill={childEducationFocusSkill}
+          educatorTrainingSkill={educatorTrainingSkill}
+          setEducatorTrainingSkill={setEducatorTrainingSkill}
+          educatorLearningSkill={educatorLearningSkill}
+          setEducatorLearningSkill={setEducatorLearningSkill}
+          hasCulturalTraditionStoryTeller={hasCulturalTraditionStoryTeller}
+          setHasCulturalTraditionStoryTeller={setHasCulturalTraditionStoryTeller}
+          hasCultureTraditionBeaconOfLearning={hasCultureTraditionBeaconOfLearning}
+          setHasCultureTraditionBeaconOfLearning={setHasCultureTraditionBeaconOfLearning}
+        />}
 
         <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>Has Court Tutor</Checkbox>
         {hasCourtTutor && <CourtTutorSettings />}
