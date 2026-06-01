@@ -1,24 +1,18 @@
 import { Trait, Skill } from '../lib/ck3Info';
 import { Checkbox, CheckboxContentOutsideLabel } from './Checkbox';
+import { ValueAndToggle, ValueAndSetter } from './common-types';
 import InputRangeSkill from './InputRangeSkill';
 import Tooltip from './Tooltip';
 import TraitRadio from './TraitRadio';
 
 type EducatorSettingsProps = {
-  educatorIntellectTrait: Trait | undefined;
-  toggleEducatorIntellectTrait: (trait: Trait) => void;
-  educatorWisdomTrait: Trait | undefined;
-  toggleEducatorWisdomTrait: (trait: Trait) => void;
   childEducationFocusSkill: Skill;
-  educatorTrainingSkill: Skill;
-  setEducatorTrainingSkill: (trait: Skill) => void;
-  educatorLearningSkill: Skill;
-  setEducatorLearningSkill: (trait: Skill) => void;
-  hasCulturalTraditionStoryTeller: boolean;
-  setHasCulturalTraditionStoryTeller: (value: boolean) => void;
-  hasCultureTraditionBeaconOfLearning: boolean;
-  setHasCultureTraditionBeaconOfLearning: (value: boolean) => void;
-};
+} & ValueAndToggle<'educatorIntellectTrait', Trait | undefined, Trait>
+  & ValueAndToggle<'educatorWisdomTrait', Trait | undefined, Trait>
+  & ValueAndSetter<'educatorTrainingSkill', Skill>
+  & ValueAndSetter<'educatorLearningSkill', Skill>
+  & ValueAndSetter<'hasCulturalTraditionStoryTeller', boolean>
+  & ValueAndSetter<'hasCultureTraditionBeaconOfLearning', boolean>;
 
 export function EducatorSettings({
   educatorIntellectTrait,
