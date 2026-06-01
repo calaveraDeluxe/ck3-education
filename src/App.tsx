@@ -70,18 +70,49 @@ function App(): React.ReactNode {
   const [hasCourtTutor, setHasCourtTutor] = useState(loadedSettings.hasCourtTutor);
   const [courtTutorAptitude, setCourtTutorAptitude] = useState(loadedSettings.courtTutorAptitude);
 
-  const [hostHasSpouse, setHostHasSpouse] = useState(true);
-  const [isChildOfSpouse, setIsChildOfSpouse] = useState(true);
-  const [spouseOpinionOfChild, setSpouseOpinionOfChild] = useState(0);
-  const [spouseOpinionOfLiege, setSpouseOpinionOfLiege] = useState(0);
-  const [playerCharacterIsParentOfChild, setPlayerCharacterIsParentOfChild] = useState(true);
-  const [spouseScholarTrait, toggleSpouseScholarTrait, _setSpouseScholarTrait] = useToggleState<Trait>();
-  const [spouseLearningCharacterModifier, toggleSpouseLearningCharacterModifier, _setSpouseLearningCharacterModifier] = useToggleState<Modifier>();
-  const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
-  const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
+  const [hostHasSpouse, setHostHasSpouse] = useState(loadedSettings.hostHasSpouse);
+  const [isChildOfSpouse, setIsChildOfSpouse] = useState(loadedSettings.isChildOfSpouse);
+  const [spouseOpinionOfChild, setSpouseOpinionOfChild] = useState(loadedSettings.spouseOpinionOfChild);
+  const [spouseOpinionOfLiege, setSpouseOpinionOfLiege] = useState(loadedSettings.spouseOpinionOfLiege);
+  const [playerCharacterIsParentOfChild, setPlayerCharacterIsParentOfChild] = useState(loadedSettings.playerCharacterIsParentOfChild);
+  const [spouseScholarTrait, toggleSpouseScholarTrait, _setSpouseScholarTrait] = useToggleState<Trait>(loadedSettings.spouseScholarTrait);
+  const [spouseLearningCharacterModifier, toggleSpouseLearningCharacterModifier, _setSpouseLearningCharacterModifier] = useToggleState<Modifier>(loadedSettings.spouseLearningCharacterModifier);
+  const [spouseLearningSkill, setSpouseLearningSkill] = useState(loadedSettings.spouseLearningSkill);
+  const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(loadedSettings.spouseIsPerformingPatronageTask);
 
   // FIXME: This should be wrapped in a useEffect
-  debouncedSaveSettingsToFragment({ childEducationFocusSkill, childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasKinLegacyStudiousYouth: hasKinLegacyStudiousYouth, childAffinity, visitsUniversity, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit, hasEducator, educatorIntellectTrait, educatorWisdomTrait, educatorTrainingSkill, educatorLearningSkill, hasCulturalTraditionStoryTeller, hasCultureTraditionBeaconOfLearning, hasCourtTutor, courtTutorAptitude });
+  debouncedSaveSettingsToFragment({
+    childEducationFocusSkill,
+    childIntellectTrait,
+    childWisdomTrait,
+    childInbredTrait,
+    childBastardTrait,
+    hasCultureTraditionCharismatic,
+    hasCultureTraditionAgrarian,
+    hasKinLegacyStudiousYouth,
+    childAffinity,
+    visitsUniversity,
+    estateHasEducationHall,
+    hasLegitimacyLegacyDieuEtMonDroit,
+    hasEducator,
+    educatorIntellectTrait,
+    educatorWisdomTrait,
+    educatorTrainingSkill,
+    educatorLearningSkill,
+    hasCulturalTraditionStoryTeller,
+    hasCultureTraditionBeaconOfLearning,
+    hasCourtTutor,
+    courtTutorAptitude,
+    hostHasSpouse,
+    isChildOfSpouse,
+    spouseOpinionOfChild,
+    spouseOpinionOfLiege,
+    playerCharacterIsParentOfChild,
+    spouseScholarTrait,
+    spouseLearningCharacterModifier,
+    spouseLearningSkill,
+    spouseIsPerformingPatronageTask,
+  });
 
   const childTraits = useMemo(() => cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]), [childBastardTrait, childInbredTrait, childIntellectTrait, childWisdomTrait]);
   const educatorTraits = useMemo(() => cleanList([educatorIntellectTrait, educatorWisdomTrait]), [educatorIntellectTrait, educatorWisdomTrait]);

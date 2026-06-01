@@ -1,5 +1,5 @@
 import LZUTF8 from 'lzutf8';
-import { Skill, Trait, Affinity, Aptitude } from './ck3Info';
+import { Skill, Trait, Affinity, Aptitude, Modifier } from './ck3Info';
 import _ from 'lodash';
 
 type Settings = {
@@ -24,6 +24,15 @@ type Settings = {
   hasCultureTraditionBeaconOfLearning: boolean;
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
+  hostHasSpouse: boolean;
+  isChildOfSpouse: boolean;
+  spouseOpinionOfChild: number;
+  spouseOpinionOfLiege: number;
+  playerCharacterIsParentOfChild: boolean;
+  spouseScholarTrait: Trait | undefined;
+  spouseLearningCharacterModifier: Modifier | undefined;
+  spouseLearningSkill: number;
+  spouseIsPerformingPatronageTask: boolean;
 };
 
 const defaultSettings: Readonly<Settings> = {
@@ -48,6 +57,15 @@ const defaultSettings: Readonly<Settings> = {
   hasCultureTraditionBeaconOfLearning: false,
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
+  hostHasSpouse: false,
+  isChildOfSpouse: false,
+  spouseOpinionOfChild: 0,
+  spouseOpinionOfLiege: 0,
+  playerCharacterIsParentOfChild: false,
+  spouseScholarTrait: undefined,
+  spouseLearningCharacterModifier: undefined,
+  spouseLearningSkill: 0,
+  spouseIsPerformingPatronageTask: false,
 };
 
 export function loadSettingsFromFragment(): Readonly<Settings> {
@@ -69,7 +87,7 @@ export function loadSettingsFromFragment(): Readonly<Settings> {
   }
 }
 
-function saveSettingsToFragment(settings: Settings): void {
+export function saveSettingsToFragment(settings: Settings): void {
   const json = JSON.stringify(settings);
   const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
   window.location.hash = base64;
