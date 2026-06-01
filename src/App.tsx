@@ -10,6 +10,7 @@ import { culturalTraditionBeaconOfLearning } from './education/culturalTradition
 import { sumEducationPointsProbabilitiesByLevel } from './education/education';
 import { culturalTraditionCharismatic } from './education/culturalTraditionCharismatic';
 import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian';
+import { educationLevel5 } from './education/educationLevel5';
 
 import { Trait, Skill, Modifier } from './lib/ck3Info';
 import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
@@ -136,18 +137,8 @@ function App(): React.ReactNode {
       spousePatrongeResult
     ].reduce(merge, PROBABILITY_MAP_IDENTITY);
 
-    const quantizedProbabilities = sumEducationPointsProbabilitiesByLevel(probabilities);
-
-    // FIXME: This should probably be a function in its own file
-    if (estateHasEducationHall || hasLegitimacyLegacyDieuEtMonDroit) {
-      // FIXME: Maybe it makes more sense to number the levels starting at 1
-      // FIXME: This should not modify quantizedProbabilities in-place
-      const level3Probability = quantizedProbabilities.get(3);
-      if (level3Probability) {
-        quantizedProbabilities.set(3, level3Probability / 2);
-        quantizedProbabilities.set(4, level3Probability / 2);
-      }
-    }
+    let quantizedProbabilities = sumEducationPointsProbabilitiesByLevel(probabilities);
+    quantizedProbabilities = educationLevel5(quantizedProbabilities, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit);
 
     return [probabilities, quantizedProbabilities];
   }, [childAffinity, childEducationFocusSkill, childTraits, courtTutorAptitude, educatorLearningSkill, educatorTrainingSkill, educatorTraits, estateHasEducationHall, hasCourtTutor, hasCulturalTraditionStoryTeller, hasCultureTraditionAgrarian, hasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, spousePatrongeResult, visitsUniversity]);
