@@ -16,22 +16,17 @@ import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian
 import { Trait, Affinity, Aptitude, Skill, Modifier } from './lib/ck3Info';
 import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
 
-import Tooltip from './components/Tooltip';
 import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
 import EducationPointsBarChart from './components/EducationPointsBarChart';
 import EducationLevelBarChart from './components/EducationLevelBarChart';
 import { spousePatronage } from './education/spousePatronage';
-import InputRangeInt from './components/InputRangeInt';
 import { Checkbox } from './components/Checkbox';
-import OpinionText from './components/OpinionText';
-import InputRangeSkill from './components/InputRangeSkill';
-import TraitRadio from './components/TraitRadio';
-import ModifierRadio from './components/ModifierRadio';
 import Row from './components/Row';
 import Column from './components/Column';
 import ChildSettings from './components/Settings/ChildSettings';
 import { EducatorSettings } from './components/EducatorSettings';
 import { CourtTutorSettings } from './components/CourtTutorSettings';
+import { HostSpouseSettings } from './components/HostSpouseSettings';
 
 type ReactSetter<T> = React.Dispatch<React.SetStateAction<T>>;
 
@@ -157,7 +152,7 @@ function App(): React.ReactNode {
   const [spouseOpinionOfLiege, setSpouseOpinionOfLiege] = useState(0);
   const [playerCharacterIsParentOfChild, setPlayerCharacterIsParentOfChild] = useState(true);
   const [spouseScholarTrait, toggleSpouseScholarTrait, _setSpouseScholarTrait] = useToggleState<Trait>();
-  const [spouseLeariningCharacterModifier, toggleSpouseLearningCharacterModifier, _setSpouseLearningCharacterModifier] = useToggleState<Modifier>();
+  const [spouseLearningCharacterModifier, toggleSpouseLearningCharacterModifier, _setSpouseLearningCharacterModifier] = useToggleState<Modifier>();
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(0);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(false);
 
@@ -167,28 +162,7 @@ function App(): React.ReactNode {
   const childTraits = useMemo(() => cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]), [childBastardTrait, childInbredTrait, childIntellectTrait, childWisdomTrait]);
   const educatorTraits = useMemo(() => cleanList([educatorIntellectTrait, educatorWisdomTrait]), [educatorIntellectTrait, educatorWisdomTrait]);
   const spouseTraits = useMemo(() => cleanList([spouseScholarTrait]), [spouseScholarTrait]);
-  const spouseCharacterModifiers = useMemo(() => cleanList([spouseLeariningCharacterModifier]), [spouseLeariningCharacterModifier]);
-
-  function HostSpouseSettings(): React.ReactNode {
-    return <div className="SettingsSection">
-      <div className='SettingsSection-Header'>
-        Host Spouse
-        <Tooltip>
-          The Spouse of the host of the court the child is at
-        </Tooltip>
-      </div>
-      <Checkbox value={isChildOfSpouse} setter={setIsChildOfSpouse}>Child is of Spouse</Checkbox>
-      <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
-      <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
-      <Checkbox value={playerCharacterIsParentOfChild} setter={setPlayerCharacterIsParentOfChild}>Player character is parent of child</Checkbox>
-      Traits:
-      <TraitRadio options={[Trait.Scholar]} value={spouseScholarTrait} toggle={toggleSpouseScholarTrait}></TraitRadio>
-      Character Modifiers:
-      <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={spouseLeariningCharacterModifier} toggle={toggleSpouseLearningCharacterModifier}></ModifierRadio>
-      <InputRangeSkill skill={Skill.Learning} setSkillValue={setSpouseLearningSkill} skillValue={spouseLearningSkill}>Spouse learning skill</InputRangeSkill>
-      <Checkbox value={spouseIsPerformingPatronageTask} setter={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
-    </div>;
-  }
+  const spouseCharacterModifiers = useMemo(() => cleanList([spouseLearningCharacterModifier]), [spouseLearningCharacterModifier]);
 
   const spousePatrongeResult = useMemo(() => {
     return hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY;
@@ -300,7 +274,24 @@ function App(): React.ReactNode {
         {hasCourtTutor && <CourtTutorSettings courtTutorAptitude={courtTutorAptitude} setCourtTutorAptitude={setCourtTutorAptitude} />}
 
         <Checkbox value={hostHasSpouse} setter={setHostHasSpouse}>Host has Spouse</Checkbox>
-        {hostHasSpouse && <HostSpouseSettings />}
+        {hostHasSpouse && <HostSpouseSettings
+          isChildOfSpouse={isChildOfSpouse}
+          setIsChildOfSpouse={setIsChildOfSpouse}
+          spouseOpinionOfChild={spouseOpinionOfChild}
+          setSpouseOpinionOfChild={setSpouseOpinionOfChild}
+          spouseOpinionOfLiege={spouseOpinionOfLiege}
+          setSpouseOpinionOfLiege={setSpouseOpinionOfLiege}
+          playerCharacterIsParentOfChild={playerCharacterIsParentOfChild}
+          setPlayerCharacterIsParentOfChild={setPlayerCharacterIsParentOfChild}
+          spouseScholarTrait={spouseScholarTrait}
+          toggleSpouseScholarTrait={toggleSpouseScholarTrait}
+          spouseLearningCharacterModifier={spouseLearningCharacterModifier}
+          toggleSpouseLearningCharacterModifier={toggleSpouseLearningCharacterModifier}
+          spouseLearningSkill={spouseLearningSkill}
+          setSpouseLearningSkill={setSpouseLearningSkill}
+          spouseIsPerformingPatronageTask={spouseIsPerformingPatronageTask}
+          setSpouseIsPerformingPatronageTask={setSpouseIsPerformingPatronageTask}
+        />}
       </Column>
     </Row>
   );
