@@ -1,6 +1,6 @@
 import './App.css';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { wardEducation } from './education/wardEducation';
 import { courtTutor } from './education/courtTutor';
@@ -80,39 +80,40 @@ function App(): React.ReactNode {
   const [spouseLearningSkill, setSpouseLearningSkill] = useState(loadedSettings.spouseLearningSkill);
   const [spouseIsPerformingPatronageTask, setSpouseIsPerformingPatronageTask] = useState(loadedSettings.spouseIsPerformingPatronageTask);
 
-  // FIXME: This should be wrapped in a useEffect
-  debouncedSaveSettingsToFragment({
-    childEducationFocusSkill,
-    childIntellectTrait,
-    childWisdomTrait,
-    childInbredTrait,
-    childBastardTrait,
-    hasCultureTraditionCharismatic,
-    hasCultureTraditionAgrarian,
-    hasKinLegacyStudiousYouth,
-    childAffinity,
-    visitsUniversity,
-    estateHasEducationHall,
-    hasLegitimacyLegacyDieuEtMonDroit,
-    hasEducator,
-    educatorIntellectTrait,
-    educatorWisdomTrait,
-    educatorTrainingSkill,
-    educatorLearningSkill,
-    hasCulturalTraditionStoryTeller,
-    hasCultureTraditionBeaconOfLearning,
-    hasCourtTutor,
-    courtTutorAptitude,
-    hostHasSpouse,
-    isChildOfSpouse,
-    spouseOpinionOfChild,
-    spouseOpinionOfLiege,
-    playerCharacterIsParentOfChild,
-    spouseScholarTrait,
-    spouseLearningCharacterModifier,
-    spouseLearningSkill,
-    spouseIsPerformingPatronageTask,
-  });
+  useEffect(() => {
+    debouncedSaveSettingsToFragment({
+      childEducationFocusSkill,
+      childIntellectTrait,
+      childWisdomTrait,
+      childInbredTrait,
+      childBastardTrait,
+      hasCultureTraditionCharismatic,
+      hasCultureTraditionAgrarian,
+      hasKinLegacyStudiousYouth,
+      childAffinity,
+      visitsUniversity,
+      estateHasEducationHall,
+      hasLegitimacyLegacyDieuEtMonDroit,
+      hasEducator,
+      educatorIntellectTrait,
+      educatorWisdomTrait,
+      educatorTrainingSkill,
+      educatorLearningSkill,
+      hasCulturalTraditionStoryTeller,
+      hasCultureTraditionBeaconOfLearning,
+      hasCourtTutor,
+      courtTutorAptitude,
+      hostHasSpouse,
+      isChildOfSpouse,
+      spouseOpinionOfChild,
+      spouseOpinionOfLiege,
+      playerCharacterIsParentOfChild,
+      spouseScholarTrait,
+      spouseLearningCharacterModifier,
+      spouseLearningSkill,
+      spouseIsPerformingPatronageTask,
+    });
+  }, [childAffinity, childBastardTrait, childEducationFocusSkill, childInbredTrait, childIntellectTrait, childWisdomTrait, courtTutorAptitude, educatorIntellectTrait, educatorLearningSkill, educatorTrainingSkill, educatorWisdomTrait, estateHasEducationHall, hasCourtTutor, hasCulturalTraditionStoryTeller, hasCultureTraditionAgrarian, hasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseIsPerformingPatronageTask, spouseLearningCharacterModifier, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseScholarTrait, visitsUniversity]);
 
   const childTraits = useMemo(() => cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]), [childBastardTrait, childInbredTrait, childIntellectTrait, childWisdomTrait]);
   const educatorTraits = useMemo(() => cleanList([educatorIntellectTrait, educatorWisdomTrait]), [educatorIntellectTrait, educatorWisdomTrait]);
