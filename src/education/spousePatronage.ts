@@ -155,8 +155,13 @@ function spousePatronage(
     success -= 20;
   }
 
+  // FIXME: Ensure success/failure chance >= 0 everywhere
+  success = Math.max(0, success);
+
+  // FIXME: Why divide by 100? How does the game handle random rolls with a single weight?
   const successChance = success / 100;
 
+  // FIXME: There is a constant defined somewhere for the number of tries
   const result = probabilityMapOfGettingExactlyAfterNTries(9, successChance, i => i);
 
   return result;
