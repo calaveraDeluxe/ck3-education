@@ -15,7 +15,7 @@ function wardEducation(
   educatorTraits: Trait[],
   educatorTrainingSkill: number,
   educatorLearningSkill: number,
-  hasStorytellerTradition: boolean
+  educatorCultureHasFlagBetterWardEducation: boolean
 ): ProbabilityMap {
   const success =
     60 +
@@ -26,7 +26,7 @@ function wardEducation(
       educatorTraits,
       educatorTrainingSkill,
       educatorLearningSkill,
-      hasStorytellerTradition
+      educatorCultureHasFlagBetterWardEducation
     );
   const failure =
     40 + failureModifications(childTraits, hasEducator, educatorTraits);
@@ -47,7 +47,7 @@ function successModifications(
   educatorTraits: Trait[],
   educatorTrainingSkill: number,
   educatorLearningSkill: number,
-  hasStorytellerTradition: boolean
+  educatorCultureHasFlagBetterWardEducation: boolean
 ): number {
   let successModification = 0;
 
@@ -81,7 +81,7 @@ function successModifications(
     successModification += educatorTrainingSkill * 0.4; // educator_skill_modifier_factor
     successModification += educatorLearningSkill * 0.2; // educator_learning_skill_modifier_factor
 
-    if (hasStorytellerTradition) {
+    if (educatorCultureHasFlagBetterWardEducation) {
       successModification += 10;
     }
   }

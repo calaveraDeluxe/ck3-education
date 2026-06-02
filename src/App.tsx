@@ -116,6 +116,8 @@ function App(): React.ReactNode {
     return hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY;
   }, [childTraits, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseCharacterModifiers, spouseIsPerformingPatronageTask, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseTraits]);
 
+  const educatorCultureHasFlagBetterWardEducation = educatorHasCulturalTraditionStoryteller;
+
   const [probabilities, quantizedProbabilities] = useMemo(() => {
     const probabilities = [
       wardEducation(
@@ -125,7 +127,7 @@ function App(): React.ReactNode {
         educatorTraits,
         educatorTrainingSkill,
         educatorLearningSkill,
-        educatorHasCulturalTraditionStoryteller,
+        educatorCultureHasFlagBetterWardEducation,
       ),
       // FIXME: results_of_patronage_spouse_education_points_effect
       visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
@@ -141,7 +143,7 @@ function App(): React.ReactNode {
     quantizedProbabilities = educationLevel5(quantizedProbabilities, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit);
 
     return [probabilities, quantizedProbabilities];
-  }, [childAffinity, childEducationFocusSkill, childTraits, courtTutorAptitude, educatorLearningSkill, educatorTrainingSkill, educatorTraits, estateHasEducationHall, hasCourtTutor, educatorHasCulturalTraditionStoryteller, hasCultureTraditionAgrarian, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, spousePatrongeResult, visitsUniversity]);
+  }, [childTraits, childAffinity, hasEducator, educatorTraits, educatorTrainingSkill, educatorLearningSkill, educatorCultureHasFlagBetterWardEducation, visitsUniversity, hasKinLegacyStudiousYouth, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, childEducationFocusSkill, hasCultureTraditionAgrarian, hasCourtTutor, courtTutorAptitude, spousePatrongeResult, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit]);
 
 
   return (
