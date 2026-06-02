@@ -20,7 +20,7 @@ type Settings = {
   educatorWisdomTrait: Trait | undefined;
   educatorTrainingSkill: number;
   educatorLearningSkill: number;
-  educatorHasCulturalTraditionStoryTeller: boolean;
+  educatorHasCulturalTraditionStoryteller: boolean;
   educatorHasCultureTraditionBeaconOfLearning: boolean;
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
@@ -53,7 +53,7 @@ const defaultSettings: Readonly<Settings> = {
   educatorWisdomTrait: undefined,
   educatorTrainingSkill: 0,
   educatorLearningSkill: 0,
-  educatorHasCulturalTraditionStoryTeller: false,
+  educatorHasCulturalTraditionStoryteller: false,
   educatorHasCultureTraditionBeaconOfLearning: false,
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
