@@ -11,8 +11,8 @@ type EducatorSettingsProps = {
   & ValueAndToggle<'educatorWisdomTrait', Trait | undefined, Trait>
   & ValueAndSetter<'educatorTrainingSkill', Skill>
   & ValueAndSetter<'educatorLearningSkill', Skill>
-  & ValueAndSetter<'hasCulturalTraditionStoryTeller', boolean>
-  & ValueAndSetter<'hasCultureTraditionBeaconOfLearning', boolean>;
+  & ValueAndSetter<'educatorHasCulturalTraditionStoryTeller', boolean>
+  & ValueAndSetter<'educatorHasCultureTraditionBeaconOfLearning', boolean>;
 
 export function EducatorSettings({
   educatorIntellectTrait,
@@ -24,10 +24,10 @@ export function EducatorSettings({
   setEducatorTrainingSkill,
   educatorLearningSkill,
   setEducatorLearningSkill,
-  hasCulturalTraditionStoryTeller,
-  setHasCulturalTraditionStoryTeller,
-  hasCultureTraditionBeaconOfLearning,
-  setHasCultureTraditionBeaconOfLearning
+  educatorHasCulturalTraditionStoryTeller,
+  setEducatorHasCulturalTraditionStoryTeller,
+  educatorHasCultureTraditionBeaconOfLearning,
+  setEducatorHasCultureTraditionBeaconOfLearning
 }: EducatorSettingsProps): React.ReactNode {
   return <div className="SettingsSection">
     <div className='SettingsSection-Header'>Educator</div>
@@ -35,7 +35,7 @@ export function EducatorSettings({
     <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
     <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
     <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
-    <Checkbox value={hasCulturalTraditionStoryTeller} setter={setHasCulturalTraditionStoryTeller}>
+    <Checkbox value={educatorHasCulturalTraditionStoryTeller} setter={setEducatorHasCulturalTraditionStoryTeller}>
       Educator culture has the "Storytellers" tradition
       <CheckboxContentOutsideLabel>
         <Tooltip>
@@ -44,7 +44,7 @@ export function EducatorSettings({
         </Tooltip>
       </CheckboxContentOutsideLabel>
     </Checkbox>
-    <Checkbox value={hasCultureTraditionBeaconOfLearning} setter={setHasCultureTraditionBeaconOfLearning}>
+    <Checkbox value={educatorHasCultureTraditionBeaconOfLearning} setter={setEducatorHasCultureTraditionBeaconOfLearning}>
       Guardian culture has the "Beacon of Learning" tradition
       <CheckboxContentOutsideLabel>
         <Tooltip>
