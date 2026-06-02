@@ -186,6 +186,14 @@
 }
 
 .Icon {
+  --active-boder-width: 0.9px;
+  --active-border-color: #b5b5b550;
+  --filter-outline: grayscale(0) drop-shadow(var(--active-boder-width) 0 0 var(--active-border-color))
+    drop-shadow(0 var(--active-boder-width) 0 var(--active-border-color)) drop-shadow(calc(var(--active-boder-width) * -1) 0 0 var(--active-border-color))
+    drop-shadow(0 calc(var(--active-boder-width) * -1) 0 var(--active-border-color));
+}
+
+.Icon {
   width: 32px;
 }
 
@@ -203,6 +211,15 @@
 
 .Icon--xl {
   width: 64px;
+}
+
+.Icon--tradition {
+  alignment-baseline: text-bottom;
+}
+
+.Icon--legacyTrack {
+  alignment-baseline: text-bottom;
+  filter: var(--filter-outline);
 }
 
 .EducationLevelTable-LevelValue {
