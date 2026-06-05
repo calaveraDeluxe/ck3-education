@@ -57,6 +57,9 @@ function App(): React.ReactNode {
   const [educatorTrainingSkill, setEducatorTrainingSkill] = useState(loadedSettings.educatorTrainingSkill);
   const [educatorLearningSkill, setEducatorLearningSkill] = useState(loadedSettings.educatorLearningSkill);
   const [educatorHasCulturalTraditionStoryteller, setEducatorHasCulturalTraditionStoryteller] = useState(loadedSettings.educatorHasCulturalTraditionStoryteller);
+  const [educatorHasCulturalTraditionNobleAdoption, setEducatorHasCulturalTraditionNobleAdoption] = useState(loadedSettings.educatorHasCulturalTraditionNobleAdoption);
+  const [educatorHasCulturalTraditionDynasticPragmatism, setEducatorHasCulturalTraditionDynasticPragmatism] = useState(loadedSettings.educatorHasCulturalTraditionDynasticPragmatism);
+  const [educatorHasCulturalTraditionNorthernStories, setEducatorHasCulturalTraditionNorthernStories] = useState(loadedSettings.educatorHasCulturalTraditionNorthernStories);
   const [educatorHasCultureTraditionBeaconOfLearning, setEducatorHasCultureTraditionBeaconOfLearning] = useState(loadedSettings.educatorHasCultureTraditionBeaconOfLearning);
 
   const [hasCourtTutor, setHasCourtTutor] = useState(loadedSettings.hasCourtTutor);
@@ -91,8 +94,11 @@ function App(): React.ReactNode {
       educatorWisdomTrait,
       educatorTrainingSkill,
       educatorLearningSkill,
-      educatorHasCulturalTraditionStoryteller: educatorHasCulturalTraditionStoryteller,
-      educatorHasCultureTraditionBeaconOfLearning: educatorHasCultureTraditionBeaconOfLearning,
+      educatorHasCulturalTraditionStoryteller,
+      educatorHasCulturalTraditionNobleAdoption,
+      educatorHasCulturalTraditionDynasticPragmatism,
+      educatorHasCulturalTraditionNorthernStories,
+      educatorHasCultureTraditionBeaconOfLearning,
       hasCourtTutor,
       courtTutorAptitude,
       hostHasSpouse,
@@ -105,7 +111,7 @@ function App(): React.ReactNode {
       spouseLearningSkill,
       spouseIsPerformingPatronageTask,
     });
-  }, [childAffinity, childBastardTrait, childEducationFocusSkill, childInbredTrait, childIntellectTrait, childWisdomTrait, courtTutorAptitude, educatorIntellectTrait, educatorLearningSkill, educatorTrainingSkill, educatorWisdomTrait, estateHasEducationHall, hasCourtTutor, educatorHasCulturalTraditionStoryteller, hasCultureTraditionAgrarian, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseIsPerformingPatronageTask, spouseLearningCharacterModifier, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseScholarTrait, visitsUniversity]);
+  }, [childAffinity, childBastardTrait, childEducationFocusSkill, childInbredTrait, childIntellectTrait, childWisdomTrait, courtTutorAptitude, educatorIntellectTrait, educatorLearningSkill, educatorTrainingSkill, educatorWisdomTrait, estateHasEducationHall, hasCourtTutor, educatorHasCulturalTraditionStoryteller, hasCultureTraditionAgrarian, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseIsPerformingPatronageTask, spouseLearningCharacterModifier, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseScholarTrait, visitsUniversity, educatorHasCulturalTraditionNobleAdoption, educatorHasCulturalTraditionDynasticPragmatism, educatorHasCulturalTraditionNorthernStories]);
 
   const childTraits = useMemo(() => cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]), [childBastardTrait, childInbredTrait, childIntellectTrait, childWisdomTrait]);
   const educatorTraits = useMemo(() => cleanList([educatorIntellectTrait, educatorWisdomTrait]), [educatorIntellectTrait, educatorWisdomTrait]);
@@ -116,7 +122,7 @@ function App(): React.ReactNode {
     return hostHasSpouse ? spousePatronage(isChildOfSpouse, spouseOpinionOfChild, spouseOpinionOfLiege, playerCharacterIsParentOfChild, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY;
   }, [childTraits, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseCharacterModifiers, spouseIsPerformingPatronageTask, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseTraits]);
 
-  const educatorCultureHasFlagBetterWardEducation = educatorHasCulturalTraditionStoryteller;
+  const educatorCultureHasFlagBetterWardEducation = educatorHasCulturalTraditionStoryteller || educatorHasCulturalTraditionNobleAdoption || educatorHasCulturalTraditionDynasticPragmatism || educatorHasCulturalTraditionNorthernStories;
 
   const [probabilities, quantizedProbabilities] = useMemo(() => {
     const probabilities = [
@@ -211,6 +217,12 @@ function App(): React.ReactNode {
           setEducatorLearningSkill={setEducatorLearningSkill}
           educatorHasCulturalTraditionStoryteller={educatorHasCulturalTraditionStoryteller}
           setEducatorHasCulturalTraditionStoryteller={setEducatorHasCulturalTraditionStoryteller}
+          educatorHasCulturalTraditionNobleAdoption={educatorHasCulturalTraditionNobleAdoption}
+          setEducatorHasCulturalTraditionNobleAdoption={setEducatorHasCulturalTraditionNobleAdoption}
+          educatorHasCulturalTraditionDynasticPragmatism={educatorHasCulturalTraditionDynasticPragmatism}
+          setEducatorHasCulturalTraditionDynasticPragmatism={setEducatorHasCulturalTraditionDynasticPragmatism}
+          educatorHasCulturalTraditionNorthernStories={educatorHasCulturalTraditionNorthernStories}
+          setEducatorHasCulturalTraditionNorthernStories={setEducatorHasCulturalTraditionNorthernStories}
           educatorHasCultureTraditionBeaconOfLearning={educatorHasCultureTraditionBeaconOfLearning}
           setEducatorHasCultureTraditionBeaconOfLearning={setEducatorHasCultureTraditionBeaconOfLearning}
         />}
