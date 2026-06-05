@@ -8,6 +8,7 @@ import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from '../li
 */
 const NUMBER_OF_ROLLS = 9;
 
+// From scripted_effects/00_education_effects.txt education_point_acquisition_support_effect
 function wardEducation(
   childTraits: Trait[],
   childAffinity: Affinity,
