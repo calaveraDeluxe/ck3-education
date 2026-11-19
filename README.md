@@ -168,3 +168,121 @@ X2 --> R0
 X3 --> R0
 R0 --> R1
 ```
+
+```
+---
+config:
+  layout: elk
+  markdownAutoWrap: false
+---
+
+flowchart LR
+
+subgraph common/on_action/birthday.txt
+
+on_birthday["`
+**on_birthday**
+`"]
+
+on_specific_birthday["`
+**on_specific_birthday**
+`"]
+
+on_birthday_childhood["`
+**on_birthday_childhood**
+`"]
+
+end
+
+subgraph common/on_action/childhood_on_actions.txt
+
+on_6th_birthday["`
+**on_6th_birthday**
+`"]
+
+on_16th_birthday["`
+**on_16th_birthday**
+`"]
+
+end
+
+subgraph events/education_and_childhood/childhood_education_events.txt
+
+childhood_education.9001["`
+**childhood_education.9001**
+add_character_flag = natural_education_progression
+set_default_education = yes
+`"]
+
+childhood_education.9103["`
+**childhood_education.9103**
+`"]
+
+childhood_education.0005["`
+**childhood_education.0005**
+`"]
+
+childhood_education.0007["`
+**childhood_education.0007**
+`"]
+
+end
+
+subgraph events/education_and_childhood/coming_of_age_events.txt
+
+coming_of_age.0001["`
+**coming_of_age.0001 (Learning)**
+`"]
+
+coming_of_age.0002["`
+**coming_of_age.0002 (Stewardship)**
+`"]
+
+coming_of_age.0003["`
+**coming_of_age.0003 (Martial)**
+`"]
+
+coming_of_age.0004["`
+**coming_of_age.0004 (Intrigue)**
+`"]
+
+coming_of_age.0005["`
+**coming_of_age.0005 (Diplomacy)**
+`"]
+
+end
+
+subgraph common/scripted_effects/00_education_effects.txt
+
+education_point_acquisition_effect["`
+**education_point_acquisition_effect**
+`"]
+
+education_point_acquisition_support_effect["`
+**education_point_acquisition_support_effect**
+scope educator = guardian | court_tutor | court_guru
+
+`"]
+
+end
+
+on_birthday -->|1| on_specific_birthday
+on_birthday -->|2| on_birthday_childhood
+on_specific_birthday -->|1| on_6th_birthday
+on_specific_birthday -->|2| on_16th_birthday
+
+on_6th_birthday -->|1| childhood_education.9001
+
+on_16th_birthday -->|1| childhood_education.9103
+on_16th_birthday -->|2| coming_of_age.0001
+on_16th_birthday -->|3| coming_of_age.0002
+on_16th_birthday -->|4| coming_of_age.0003
+on_16th_birthday -->|5| coming_of_age.0004
+on_16th_birthday -->|6| coming_of_age.0005
+on_16th_birthday -->|7| childhood_education.0005
+on_16th_birthday -->|8| childhood_education.0007
+
+childhood_education.9103 -->|1| education_point_acquisition_effect
+
+education_point_acquisition_effect -->|1| education_point_acquisition_support_effect
+```
