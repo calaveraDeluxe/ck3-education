@@ -25,6 +25,7 @@ type Settings = {
   educatorHasCulturalTraditionDynasticPragmatism: boolean; // called tradition_tgp_japanese_houses
   educatorHasCulturalTraditionNorthernStories: boolean;
   educatorHasCultureTraditionBeaconOfLearning: boolean;
+  educatorHouseHasAttributeService: boolean;
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
   hostHasSpouse: boolean;
@@ -61,6 +62,7 @@ const defaultSettings: Readonly<Settings> = {
   educatorHasCulturalTraditionDynasticPragmatism: false,
   educatorHasCulturalTraditionNorthernStories: false,
   educatorHasCultureTraditionBeaconOfLearning: false,
+  educatorHouseHasAttributeService: false,
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
   hostHasSpouse: false,

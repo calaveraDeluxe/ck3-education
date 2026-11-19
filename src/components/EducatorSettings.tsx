@@ -17,7 +17,8 @@ type EducatorSettingsProps = {
   & ValueAndSetter<'educatorHasCultureTraditionBeaconOfLearning', boolean>
   & ValueAndSetter<'educatorHasCulturalTraditionNobleAdoption', boolean>
   & ValueAndSetter<'educatorHasCulturalTraditionDynasticPragmatism', boolean>
-  & ValueAndSetter<'educatorHasCulturalTraditionNorthernStories', boolean>;
+  & ValueAndSetter<'educatorHasCulturalTraditionNorthernStories', boolean>
+  & ValueAndSetter<'educatorHouseHasAttributeService', boolean>;
 
 export function EducatorSettings({
   educatorIntellectTrait,
@@ -38,7 +39,9 @@ export function EducatorSettings({
   educatorHasCulturalTraditionNorthernStories,
   setEducatorHasCulturalTraditionNorthernStories,
   educatorHasCultureTraditionBeaconOfLearning,
-  setEducatorHasCultureTraditionBeaconOfLearning
+  setEducatorHasCultureTraditionBeaconOfLearning,
+  educatorHouseHasAttributeService,
+  setEducatorHouseHasAttributeService
 }: EducatorSettingsProps): React.ReactNode {
   return <div className="SettingsSection">
     <div className='SettingsSection-Header'>Educator</div>
@@ -79,6 +82,15 @@ export function EducatorSettings({
       <CheckboxContentOutsideLabel>
         <SettingsTooltip wikiPath='Traditions#Northern_Stories' requiresDlc='NorthernLords'>
           <div>Does the educators culture have the "Northern Stories" tradition?</div>
+        </SettingsTooltip>
+      </CheckboxContentOutsideLabel>
+    </Checkbox>
+
+    <Checkbox value={educatorHouseHasAttributeService} setter={setEducatorHouseHasAttributeService}>
+      Educator house has the "Service" attribute <Icon icon='Family_attribute_Service' size='sm' type='tradition' />
+      <CheckboxContentOutsideLabel>
+        <SettingsTooltip wikiPath='Sōryō#Service' requiresDlc='AllUnderHeaven'>
+          <div>Does the Educator house have the "Service" attribute?</div>
         </SettingsTooltip>
       </CheckboxContentOutsideLabel>
     </Checkbox>

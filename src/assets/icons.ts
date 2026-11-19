@@ -791,6 +791,15 @@ export const domicileBuildingIcons = {
   'East_asian_estate_archive': 'https://ck3.paradoxwikis.com/images/5/57/East_asian_estate_archive.png'
 };
 
+export const familyAttributeIcons = {
+  'Family_attribute_Ceremony': 'https://ck3.paradoxwikis.com/images/b/b0/Family_attribute_ceremony_small.png',
+  'Family_attribute_Determination': 'https://ck3.paradoxwikis.com/images/a/ad/Family_attribute_determination_small.png',
+  'Family_attribute_Humility': 'https://ck3.paradoxwikis.com/images/8/8e/Family_attribute_humility_small.png',
+  'Family_attribute_Prosperity': 'https://ck3.paradoxwikis.com/images/1/1a/Family_attribute_prosperity_small.png',
+  'Family_attribute_Service': 'https://ck3.paradoxwikis.com/images/e/e4/Family_attribute_service_small.png',
+  'Family_attribute_Strength': 'https://ck3.paradoxwikis.com/images/7/71/Family_attribute_strength_small.png',
+};
+
 export const allIcons = {
   ...traitIcons,
   ...miscIcons,
@@ -798,7 +807,8 @@ export const allIcons = {
   ...traditionIcons,
   ...modifierIcons,
   ...legacyTrackIcons,
-  ...domicileBuildingIcons
+  ...domicileBuildingIcons,
+  ...familyAttributeIcons
 };
 
 export type IconName = keyof typeof allIcons;

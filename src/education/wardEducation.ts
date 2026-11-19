@@ -9,14 +9,15 @@ import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from '../li
 const NUMBER_OF_ROLLS = 9;
 
 // From scripted_effects/00_education_effects.txt education_point_acquisition_support_effect
-function wardEducation(
+export function wardEducation(
   childTraits: Trait[],
   childAffinity: Affinity,
   hasEducator: boolean,
   educatorTraits: Trait[],
   educatorTrainingSkill: number,
   educatorLearningSkill: number,
-  educatorCultureHasFlagBetterWardEducation: boolean
+  educatorCultureHasFlagBetterWardEducation: boolean,
+  educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance: boolean
 ): ProbabilityMap {
   const success =
     60 +
@@ -27,7 +28,8 @@ function wardEducation(
       educatorTraits,
       educatorTrainingSkill,
       educatorLearningSkill,
-      educatorCultureHasFlagBetterWardEducation
+      educatorCultureHasFlagBetterWardEducation,
+      educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance
     );
   const failure =
     40 + failureModifications(childTraits, hasEducator, educatorTraits);
@@ -48,7 +50,8 @@ function successModifications(
   educatorTraits: Trait[],
   educatorTrainingSkill: number,
   educatorLearningSkill: number,
-  educatorCultureHasFlagBetterWardEducation: boolean
+  educatorCultureHasFlagBetterWardEducation: boolean,
+  educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance: boolean
 ): number {
   let successModification = 0;
 
@@ -84,6 +87,10 @@ function successModifications(
 
     if (educatorCultureHasFlagBetterWardEducation) {
       successModification += 10;
+    }
+
+    if (educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance) {
+      successModification += 5;
     }
   }
 
@@ -138,5 +145,3 @@ function failureModifications(
 
   return failure;
 }
-
-export { wardEducation };
