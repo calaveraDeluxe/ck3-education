@@ -4,37 +4,37 @@
 
 # TODO
 
+- ward education: `scope:educator.house ?= { has_house_aspiration_parameter = service_house_improved_educator_outcome_chance }`
 - What is a reasonable max. learning/training skill
 - Add tooltips with explanations and caveats to each section
-- Move Trait etc. into own file
-- Dynasty Legitimacy lvl. 5 effect
-  - icon
 - Tooltips sometimes overflows page
 - Describe Affinity better, include that it can be changed once and how
 - Maybe: change UI to tabs?
-- App: The Affinity should be a Radio component (not raw radio inputs), and why are SkillRadio and TraitRadio dedicated components?
-- Visit University changed significantly, implement new logic
+- App: The Affinity should be a Radio component (not raw radio inputs)
+- Why are SkillRadio and TraitRadio dedicated components?
 - What are Northern Stories and Noble Adoption tradition?
-
-- Educator (Court Tutor vs Guardian): in some cases, e.g. when adding education points in education_point_acquisition_support_effect, the game
-  checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of the 2 (e.g. Beacon of Learning).
+- Educator (Court Tutor vs Guardian vs Guru): in some cases, e.g. when adding education points in education_point_acquisition_support_effect, the game
+  checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of them (e.g. Beacon of Learning).
   - We could ask for all relvant info (Learning skill, taught Skill, Traits, traditions) from the court tutor only if no Guardian is set and then use that info.
 
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
 - When does "Player character is parent of child" have an effect? -> Tooltip if needed
 
 - In bar graphs with many entries (30+), numbers dont align with the bars
-  - maybe put numbers and bars into the same container?
+  - Put numbers and bars into the same container?
+  - Consolidate runs of very low numbers at start/end into one entry?
 - Use a high number precision lib?
-- In the Education Level Probability Section, show the level Icon with the Probability Percentage next to it
-  - maybe this replaces the bar chart
-  - OR flip the barchart sideways, put level Icons on one side and Probability Percentages on the other
 - Checkboxes have an ContentOutsideLabel slot(?), use that for all tooltips
-- App: some states are named in away that does not make it clear what character they belong to, e.g. `hasCulturalTraditionStoryTeller`
 - Use Zod when loading from fragment
-- When setting fragment, use setState (or whatever the "new" history api is called) instead of `window.location.hash` to prevent spamming the history
+- When setting fragment, use pushState (or whatever the "new" history api is called) instead of `window.location.hash` to prevent spamming the history
   - currently you can go back, but we dont react to the fragment change (do we want to?)
+- Educator: when the child focus is learning, the educator settings have 2 independent learning sliders
+- have a compare function that locks in the current settings and compares them to whatever is selected later
+- check that the order of effects is the same as in game; this is relevant for e.g. Beacon of Learning
+- In some places variables/fields have a type of Skill/Trait where we know more precisly what Skills/Traits can be selected
+
 ---------------------------------
+
 
 https://ck3.paradoxwikis.com/Event_modding
 https://ck3.paradoxwikis.com/Effects
@@ -43,14 +43,19 @@ https://forum.paradoxplaza.com/forum/threads/basic-scripting-in-imperator.128866
 
 https://vitejs.dev/guide/static-deploy
 
-on_birthday // in birthday.txt
-  on_specific_birthday // in birthday.txt
-    on_16th_birthday // in childhood_on_actions.txt
+on_birthday // in common/on_action/birthday.txt
+  on_specific_birthday // in common/on_action/birthday.txt
+    on_6th_birthday // events/education_and_childhood/childhood_education_events.txt
+      
+    on_16th_birthday // in common/on_action/childhood_on_actions.txt
       coming_of_age.000X // in coming_of_age_events.txt, where X is: 1 = Learning, 2 = Stewardship, 3 = Martial, 4 = Intrigue, 5 = Diplomacy
         results_of_patronage_spouse_education_points_effect
         results_of_university_education_points_effect
-        dynasty_legacy_education_boost_effect -> 
+        dynasty_legacy_education_boost_effect
         cultural_traditions_education_boost_effect
+          guardian_education_better_outcomes (set by tradition: Beacon of learning)
+          diplomacy_education_better_outcomes (set by tradition: Charismatic)
+          martial_education_worse_outcomes (set by tradition: Intensive Farming, Agrarian)
         court_tutor_education_boost_effect
         // Check of education_[education_type]_variable to determine Skill level
   on_birthday_childhood
@@ -59,6 +64,7 @@ on_birthday // in birthday.txt
         childhood_education.9002 // in childhood_education_events.txt
           education_point_acquisition_effect // in 00_education_effects.txt
             education_point_acquisition_support_effect // in 00_education_effects.txt
+              better_ward_education (set by tradition: Storytellers, Noble Adoption, Dynastic Pragmatism, Northern Stories)
         childhood_education.1001
         childhood_education.9004 // in childhood_education_events.txt, Pedagogy effect (adds skillpoints)
         childhood_education_patronage
@@ -66,9 +72,59 @@ on_birthday // in birthday.txt
             add_patronage_spouse_education_points_effect
 
 
+guardian_education_better_outcomes
+  set by
+    common/culture/traditions/03_fp3_traditions.txt
+      tradition_fp3_beacon_of_learning (Beacon of Learning)
+  used by
+    common/scripted_effects/00_education_effects.txt
+      cultural_traditions_education_boost_effect
+        checked on
+          child.guardian
 
+diplomacy_education_better_outcomes
+  set by
+    common/culture/traditions/00_societal_traditions.txt
+      tradition_welcoming (Charismatic)
+  used by
+    common/scripted_effects/00_education_effects.txt
+      cultural_traditions_education_boost_effect
+
+martial_education_worse_outcomes
+  set by
+    common/culture/traditions/tgp_traditions.txt
+      tradition_intensive_farming (Intensive Farming) (requires All Under Heaven DLC)
+    common/culture/traditions/00_realm_traditions.txt
+      tradition_agrarian (Agrarian)
+  used by
+    common/scripted_effects/00_education_effects.txt
+      cultural_traditions_education_boost_effect
+
+better_ward_education
+  set by
+    common/culture/traditions/00_societal_traditions.txt
+      tradition_storytellers (Storytellers)
+      tradition_noble_adoption (Noble Adoption)
+    common/culture/traditions/tgp_traditions.txt
+      tradition_tgp_japanese_houses (Dynastic Pragmatism) (requires All Under Heaven DLC)
+    common/culture/traditions/01_fp1_traditions.txt
+      tradition_fp1_northern_stories (Northern Stories) (Requires Northern Lords DLC)
+  used by
+    common/scripted_effects/00_education_effects.txt
+      education_point_acquisition_support_effect
+        checked on
+          child.guardian
+          OR court_owner.court_tutor_court_position
+          OR court_owner.court_guru_court_position
+
+
+---
+
+`rg -g '!*.yml' foo`
+`rg -i -g '*engl*.yml' foo`
 
 mermaid chart
+```
 ---
 config:
   layout: elk
@@ -111,3 +167,4 @@ X1 --> R0
 X2 --> R0
 X3 --> R0
 R0 --> R1
+```
