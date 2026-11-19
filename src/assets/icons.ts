@@ -374,7 +374,7 @@ export const traditionIcons = {
   'Tradition_Warfare_Warriors_of_the_Dry': 'https://ck3.paradoxwikis.com/images/f/f1/Tradition_desert.png',
   'Tradition_Warfare_Winter_Warriors': 'https://ck3.paradoxwikis.com/images/4/45/Tradition_fight.png',
   'Tradition_Social_Avid_Falconers': 'https://ck3.paradoxwikis.com/images/6/65/Tradition_hunter.png',
-  'Tradition_Social_Beacon_of_Learning': 'https://ck3.paradoxwikis.com/images/f/f4/Beacon_of_learning.png',
+  'Tradition_Social_Beacon_of_Learning': 'https://ck3.paradoxwikis.com/images/1/17/Tradition_Beacon_of_Learning.png',
   'Tradition_Social_Charismatic_(Welcoming)': 'https://ck3.paradoxwikis.com/images/2/28/Tradition_diplomat.png',
   'Tradition_Social_Charitable': 'https://ck3.paradoxwikis.com/images/e/e0/Tradition_ceremony.png',
   'Tradition_Social_Chivalry': 'https://ck3.paradoxwikis.com/images/a/a6/Tradition_knight.png',
