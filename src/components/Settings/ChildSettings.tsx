@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 
 import { Checkbox, CheckboxContentOutsideLabel } from '../Checkbox';
 import SkillRadio from '../SkillRadio';
@@ -73,15 +73,6 @@ function ChildSettings({
   hasLegitimacyLegacyDieuEtMonDroit,
   setHasLegitimacyLegacyDieuEtMonDroit,
 }: ChildSettingsProps): React.ReactNode {
-  const checkboxVisitsUniversityContent = useMemo(() => <>
-    Visits University
-    <CheckboxContentOutsideLabel>
-      <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
-        <div>Does the Guardian have a University building in their realm?</div>
-      </SettingsTooltip>
-    </CheckboxContentOutsideLabel>
-  </>, []);
-
   return <div className="SettingsSection">
     <div className='SettingsSection-Header'>Child</div>
 
@@ -96,16 +87,19 @@ function ChildSettings({
     <TraitRadio options={childInbredTraitOptions} value={childInbredTrait} toggle={toggleChildInbredTrait}></TraitRadio>
     <TraitRadio options={childBastardTraitOptions} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
     <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
-      {checkboxVisitsUniversityContent}
+      Visits University
+      <CheckboxContentOutsideLabel>
+        <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
+          <div>Does the Guardian have a University building in their realm?</div>
+        </SettingsTooltip>
+      </CheckboxContentOutsideLabel>
     </Checkbox>
 
     <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>
-      {useMemo(() => <>
-        Has dynasty legacy "Studious Youth" <Icon icon='Kin_legacy_track' type='legacyTrack' />
-        <SettingsTooltip wikiPath='Dynasty#Kin'>
-          <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
-        </SettingsTooltip>
-      </>, [])}
+      Has dynasty legacy "Studious Youth" <Icon icon='Kin_legacy_track' type='legacyTrack' />
+      <SettingsTooltip wikiPath='Dynasty#Kin'>
+        <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
+      </SettingsTooltip>
     </Checkbox>
 
     <Checkbox value={hasCultureTraditionCharismatic} setter={setHasCultureTraditionCharismatic}>
