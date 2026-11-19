@@ -11,6 +11,7 @@ const dlcs = {
   NorthernLords: 'Northern Lords',
   FateOfIberia: 'Fate of Iberia',
   LegacyOfPersia: 'Legacy of Persia',
+  SilkAndSilver: 'Silk & Silver',
 };
 
 type SettingsTooltipProps = {
