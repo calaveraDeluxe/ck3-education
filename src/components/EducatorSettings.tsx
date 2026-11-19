@@ -4,7 +4,6 @@ import { ValueAndToggle, ValueAndSetter } from './common-types';
 import Icon from './Icon';
 import InputRangeSkill from './InputRangeSkill';
 import { SettingsTooltip } from './SettingsTooltip';
-import Tooltip from './Tooltip';
 import TraitRadio from './TraitRadio';
 
 type EducatorSettingsProps = {
