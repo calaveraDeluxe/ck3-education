@@ -1,39 +1,32 @@
 import _ from "lodash";
-import { ProbabilityMap } from "../lib/probability";
-import { type StyleFn, KeyFn } from "./common-types";
-import { memo } from "react";
+
+export type BarChartEnty = [label: string, value: number, style?: Record<string, string>];
 
 type BarChartVerticalParams = {
-  probabilityMap: ProbabilityMap;
+  entries: BarChartEnty[];
   title: string;
-  styleFn?: StyleFn;
-  keyFn?: KeyFn;
 };
 
-const emptyStylFn: StyleFn = () => ({});
-const emptyKeyFn: KeyFn = (k) => k;
+function roundedValue(value: number): number {
+  return _.round(value * 100, 2);
+}
 
-function BarVerticalChart({ probabilityMap, title, styleFn, keyFn }: BarChartVerticalParams): React.ReactNode {
-  const max = Math.max(...probabilityMap.values());
-  styleFn = styleFn ?? emptyStylFn;
-  keyFn = keyFn ?? emptyKeyFn;
-  const entries = _.sortBy(Array.from(probabilityMap.entries()), ([k, _v]) => k);
+export function BarVerticalChart({ entries, title }: BarChartVerticalParams): React.ReactNode {
+  const max = Math.max(...entries.map(e => e[1]));
   return <div className='BarChartVertical'>
     <div className="BarChartVertical-Title">{title}</div>
     <div className="BarChartVertical-Bars">
-      {entries.map(([k, v], i) => {
-        const style = { ...{ "--BarChartVertical-height": v / max }, ...styleFn(k, v) } as React.CSSProperties;
-        const key = `${k}-${i}`;
-        return <div className='BarChartVertical-Bar' style={style} key={key} title={`${keyFn(k)} - ${(_.round(v * 100, 2))}%`}></div>;
+      {entries.map(([label, value, style], i) => {
+        const divStyle = { ...{ "--BarChartVertical-height": value / max }, ...(style ?? {}) } as React.CSSProperties;
+        const key = `${label}-${i}`;
+        return <div className='BarChartVertical-Bar' style={divStyle} key={key} title={`${label} - ${roundedValue(value)}%`}></div>;
       })}
     </div>
     <div className="BarChartVertical-Legends">
-      {entries.map(([k, v], i) => {
-        const key = `${k}-${v}-${i}`;
-        return <div className='BarChartVertical-Legend' key={key} title={`${keyFn(k)} - ${(_.round(v * 100, 2))}%`}>{keyFn(k)}</div>;
+      {entries.map(([label, value], i) => {
+        const key = `${label}-${value}-${i}`;
+        return <div className='BarChartVertical-Legend' key={key} title={`${label} - ${roundedValue(value)}%`}>{label}</div>;
       })}
     </div>
   </div>;
 }
-
-export default memo(BarVerticalChart);

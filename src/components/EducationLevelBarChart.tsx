@@ -1,10 +1,20 @@
+import { useMemo } from "react";
 import { educationLevelColors } from "../lib/ck3Info";
 import { ProbabilityMap } from "../lib/probability";
-import BarVerticalChart from "./BarChartVertical";
-import { type StyleFn } from "./common-types";
+import { BarVerticalChart, BarChartEnty } from "./BarChartVertical";
+import _ from "lodash";
+
+
+function probabilityMapToEntries(probabilityMap: ProbabilityMap): BarChartEnty[] {
+  const sortedEntries = _.sortBy([...probabilityMap.entries()], ([k]) => k);
+
+  return sortedEntries.map(([level, probability]) => {
+    return [String(level + 1), probability, educationLevelColors.get(level) || {}];
+  });
+}
 
 export default function EducationLevelBarChart({ probabilityMap }: { probabilityMap: ProbabilityMap; }): React.ReactNode {
-  const styleFn: StyleFn = (level: number) => educationLevelColors.get(level) || {};
-  const keyFn = (k: number): number => k + 1;
-  return <BarVerticalChart probabilityMap={probabilityMap} title="Education level probability" styleFn={styleFn} keyFn={keyFn}></BarVerticalChart>;
+  const entries: BarChartEnty[] = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
+
+  return <BarVerticalChart entries={entries} title="Education level probability"></BarVerticalChart>;
 }
