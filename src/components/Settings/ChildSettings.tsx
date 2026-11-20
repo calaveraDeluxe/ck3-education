@@ -41,6 +41,8 @@ type ChildSettingsProps =
   & ValueAndToggle<"childBastardTrait", Trait | undefined, Trait>
   & ValueAndSetter<"hasCultureTraditionCharismatic", boolean>
   & ValueAndSetter<"hasCultureTraditionAgrarian", boolean>
+  & ValueAndSetter<"childHasCultureTraditionFamilyEntrepreneurship", boolean>
+  & ValueAndSetter<"childReligionHasSpecialDoctrineAhimsa", boolean>
   & ValueAndSetter<"hasKinLegacyStudiousYouth", boolean>
   & ValueAndSetter<"childAffinity", Affinity>
   & ValueAndSetter<"visitsUniversity", boolean>
@@ -62,6 +64,10 @@ function ChildSettings({
   setHasCultureTraditionCharismatic,
   hasCultureTraditionAgrarian,
   setHasCultureTraditionAgrarian,
+  childHasCultureTraditionFamilyEntrepreneurship,
+  setChildHasCultureTraditionFamilyEntrepreneurship,
+  childReligionHasSpecialDoctrineAhimsa,
+  setChildReligionHasSpecialDoctrineAhimsa,
   hasKinLegacyStudiousYouth,
   setHasKinLegacyStudiousYouth,
   childAffinity,
@@ -117,6 +123,22 @@ function ChildSettings({
       <SettingsTooltip wikiPath='Traditions#Agrarian'>
         <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
         <div><em>(Only has an effect when the education focus is "Martial")</em></div>
+      </SettingsTooltip>
+    </Checkbox>
+
+    <Checkbox value={childHasCultureTraditionFamilyEntrepreneurship} setter={setChildHasCultureTraditionFamilyEntrepreneurship}>
+      Child culture has the "Family Business" tradition <Icon icon='Tradition_Realm_Family_Business' size='lg' type='tradition' />
+      <SettingsTooltip wikiPath='Traditions#Family_Business'>
+        <div>Does the childs culture have the cultural tradition "Family Business"?</div>
+        <div><em>(Only has an effect when the education focus is "Stewardship")</em></div>
+      </SettingsTooltip>
+    </Checkbox>
+
+    <Checkbox value={childReligionHasSpecialDoctrineAhimsa} setter={setChildReligionHasSpecialDoctrineAhimsa}>
+      Child religion has the special doctrine "Ahimsa" <Icon icon='Special_doctrine_holy_blessing' size='sm' type='legacyTrack' />
+      <SettingsTooltip wikiPath='Dharmic_religions#Jainism'>
+        <div>Does the childs religion have the special tradition "Ahimsa"?</div>
+        <div><em>(Only has an effect when the education focus is "Stewardship")</em></div>
       </SettingsTooltip>
     </Checkbox>
 

@@ -44,8 +44,12 @@ function App(): React.ReactNode {
   const [childWisdomTrait, toggleChildWisdomTrait, _setChildWisdomTrait] = useToggleState<Trait>(loadedSettings.childWisdomTrait);
   const [childInbredTrait, toggleChildInbredTrait, _setChildInbredTrait] = useToggleState<Trait>(loadedSettings.childInbredTrait);
   const [childBastardTrait, toggleChildBastardTrait, _setChildBastardTrait] = useToggleState<Trait>(loadedSettings.childBastardTrait);
+  // TODO: Rename all to pattern: ChildTraditionHas*
   const [hasCultureTraditionCharismatic, setHasCultureTraditionCharismatic] = useState(loadedSettings.hasCultureTraditionCharismatic);
   const [hasCultureTraditionAgrarian, setHasCultureTraditionAgrarian] = useState(loadedSettings.hasCultureTraditionAgrarian);
+  // TODO: Should this be called Realm Tradition instead of culture tradition?
+  const [childHasCultureTraditionFamilyEntrepreneurship, setChildHasCultureTraditionFamilyEntrepreneurship] = useState(loadedSettings.childHasCultureTraditionFamilyEntrepreneurship);
+  const [childReligionHasSpecialDoctrineAhimsa, setChildReligionHasSpecialDoctrineAhimsa] = useState(loadedSettings.childReligionHasSpecialDoctrineAhimsa);
   const [hasKinLegacyStudiousYouth, setHasKinLegacyStudiousYouth] = useState(loadedSettings.hasKinLegacyStudiousYouth);
   const [childAffinity, setChildAffinity] = useState(loadedSettings.childAffinity);
   const [visitsUniversity, setVisitsUniversity] = useState(loadedSettings.visitsUniversity);
@@ -86,6 +90,8 @@ function App(): React.ReactNode {
       childBastardTrait,
       hasCultureTraditionCharismatic,
       hasCultureTraditionAgrarian,
+      childHasCultureTraditionFamilyEntrepreneurship,
+      childReligionHasSpecialDoctrineAhimsa,
       hasKinLegacyStudiousYouth,
       childAffinity,
       visitsUniversity,
@@ -114,7 +120,7 @@ function App(): React.ReactNode {
       spouseLearningSkill,
       spouseIsPerformingPatronageTask,
     });
-  }, [childAffinity, childBastardTrait, childEducationFocusSkill, childInbredTrait, childIntellectTrait, childWisdomTrait, courtTutorAptitude, educatorIntellectTrait, educatorLearningSkill, educatorTrainingSkill, educatorWisdomTrait, estateHasEducationHall, hasCourtTutor, educatorHasCulturalTraditionStoryteller, hasCultureTraditionAgrarian, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseIsPerformingPatronageTask, spouseLearningCharacterModifier, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseScholarTrait, visitsUniversity, educatorHasCulturalTraditionNobleAdoption, educatorHasCulturalTraditionDynasticPragmatism, educatorHasCulturalTraditionNorthernStories, educatorHouseHasAttributeService]);
+  }, [childAffinity, childBastardTrait, childEducationFocusSkill, childInbredTrait, childIntellectTrait, childWisdomTrait, courtTutorAptitude, educatorIntellectTrait, educatorLearningSkill, educatorTrainingSkill, educatorWisdomTrait, estateHasEducationHall, hasCourtTutor, educatorHasCulturalTraditionStoryteller, hasCultureTraditionAgrarian, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasEducator, hasKinLegacyStudiousYouth, hasLegitimacyLegacyDieuEtMonDroit, hostHasSpouse, isChildOfSpouse, playerCharacterIsParentOfChild, spouseIsPerformingPatronageTask, spouseLearningCharacterModifier, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseScholarTrait, visitsUniversity, educatorHasCulturalTraditionNobleAdoption, educatorHasCulturalTraditionDynasticPragmatism, educatorHasCulturalTraditionNorthernStories, educatorHouseHasAttributeService, childHasCultureTraditionFamilyEntrepreneurship, childReligionHasSpecialDoctrineAhimsa]);
 
   const childTraits = useMemo(() => cleanList([childIntellectTrait, childWisdomTrait, childInbredTrait, childBastardTrait]), [childBastardTrait, childInbredTrait, childIntellectTrait, childWisdomTrait]);
   const educatorTraits = useMemo(() => cleanList([educatorIntellectTrait, educatorWisdomTrait]), [educatorIntellectTrait, educatorWisdomTrait]);
@@ -131,11 +137,17 @@ function App(): React.ReactNode {
     || educatorHasCulturalTraditionDynasticPragmatism
     || educatorHasCulturalTraditionNorthernStories;
 
+  const childCultureHasFlagBetterStewardshipEducation =
+    childHasCultureTraditionFamilyEntrepreneurship
+    || childReligionHasSpecialDoctrineAhimsa;
+
   const [probabilities, quantizedProbabilities] = useMemo(() => {
     const probabilities = [
       wardEducation(
+        childEducationFocusSkill,
         childTraits,
         childAffinity,
+        childCultureHasFlagBetterStewardshipEducation,
         hasEducator,
         educatorTraits,
         educatorTrainingSkill,
@@ -157,7 +169,7 @@ function App(): React.ReactNode {
     quantizedProbabilities = educationLevel5(quantizedProbabilities, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit);
 
     return [probabilities, quantizedProbabilities];
-  }, [childTraits, childAffinity, hasEducator, educatorTraits, educatorTrainingSkill, educatorLearningSkill, educatorCultureHasFlagBetterWardEducation, educatorHouseHasAttributeService, visitsUniversity, hasKinLegacyStudiousYouth, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, childEducationFocusSkill, hasCultureTraditionAgrarian, hasCourtTutor, courtTutorAptitude, spousePatrongeResult, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit]);
+  }, [childEducationFocusSkill, childTraits, childAffinity, childCultureHasFlagBetterStewardshipEducation, hasEducator, educatorTraits, educatorTrainingSkill, educatorLearningSkill, educatorCultureHasFlagBetterWardEducation, educatorHouseHasAttributeService, visitsUniversity, hasKinLegacyStudiousYouth, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasCourtTutor, courtTutorAptitude, spousePatrongeResult, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit]);
 
 
   return (
@@ -200,6 +212,10 @@ function App(): React.ReactNode {
           setHasCultureTraditionCharismatic={setHasCultureTraditionCharismatic}
           hasCultureTraditionAgrarian={hasCultureTraditionAgrarian}
           setHasCultureTraditionAgrarian={setHasCultureTraditionAgrarian}
+          childHasCultureTraditionFamilyEntrepreneurship={childHasCultureTraditionFamilyEntrepreneurship}
+          setChildHasCultureTraditionFamilyEntrepreneurship={setChildHasCultureTraditionFamilyEntrepreneurship}
+          childReligionHasSpecialDoctrineAhimsa={childReligionHasSpecialDoctrineAhimsa}
+          setChildReligionHasSpecialDoctrineAhimsa={setChildReligionHasSpecialDoctrineAhimsa}
           hasKinLegacyStudiousYouth={hasKinLegacyStudiousYouth}
           setHasKinLegacyStudiousYouth={setHasKinLegacyStudiousYouth}
           childAffinity={childAffinity}

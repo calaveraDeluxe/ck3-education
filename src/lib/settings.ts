@@ -10,6 +10,8 @@ type Settings = {
   childBastardTrait: Trait | undefined;
   hasCultureTraditionCharismatic: boolean;
   hasCultureTraditionAgrarian: boolean;
+  childHasCultureTraditionFamilyEntrepreneurship: boolean;
+  childReligionHasSpecialDoctrineAhimsa: boolean;
   hasKinLegacyStudiousYouth: boolean;
   childAffinity: Affinity;
   visitsUniversity: boolean;
@@ -47,6 +49,8 @@ const defaultSettings: Readonly<Settings> = {
   childBastardTrait: undefined,
   hasCultureTraditionCharismatic: false,
   hasCultureTraditionAgrarian: false,
+  childHasCultureTraditionFamilyEntrepreneurship: false,
+  childReligionHasSpecialDoctrineAhimsa: false,
   hasKinLegacyStudiousYouth: false,
   childAffinity: Affinity.Neutral,
   visitsUniversity: false,

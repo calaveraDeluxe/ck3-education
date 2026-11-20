@@ -1,4 +1,4 @@
-import { Trait, Affinity } from "../lib/ck3Info";
+import { Trait, Affinity, Skill } from "../lib/ck3Info";
 import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from "../lib/probability";
 
 /* Its not clear if the number of times the education is applied is 9 or 10.
@@ -10,20 +10,25 @@ const NUMBER_OF_ROLLS = 9;
 
 // From scripted_effects/00_education_effects.txt education_point_acquisition_support_effect
 export function wardEducation(
+  childEducationFocusSkill: Skill,
   childTraits: Trait[],
   childAffinity: Affinity,
+  childCultureHasFlagBetterStewardshipEducation: boolean,
   hasEducator: boolean,
   educatorTraits: Trait[],
   educatorTrainingSkill: number,
   educatorLearningSkill: number,
   educatorCultureHasFlagBetterWardEducation: boolean,
-  educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance: boolean
+  educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance: boolean,
+
 ): ProbabilityMap {
   const success =
     60 +
     successModifications(
+      childEducationFocusSkill,
       childTraits,
       childAffinity,
+      childCultureHasFlagBetterStewardshipEducation,
       hasEducator,
       educatorTraits,
       educatorTrainingSkill,
@@ -44,8 +49,10 @@ export function wardEducation(
 }
 
 function successModifications(
+  childEducationFocusSkill: Skill,
   childTraits: Trait[],
   childAffinity: Affinity,
+  childCultureHasFlagBetterStewardshipEducation: boolean,
   hasEducator: boolean,
   educatorTraits: Trait[],
   educatorTrainingSkill: number,
@@ -98,6 +105,10 @@ function successModifications(
     successModification += 20; // matching_childhood_trait_modifier_value
   } else if (childAffinity === Affinity.Negative) {
     successModification -= 20; // mismatching_childhood_trait_modifier_value
+  }
+
+  if (childEducationFocusSkill === Skill.Stewardship && childCultureHasFlagBetterStewardshipEducation) {
+    successModification += 10; // 
   }
 
   return successModification;
