@@ -10,7 +10,7 @@ export function CourtTutorSettings({
 }: CourtTutorSettingsProps): React.ReactNode {
   return <div className="SettingsSection">
     <div className='SettingsSection-Header'>
-      Court Tutor
+      <span>Court Tutor</span>
       <Tooltip>
         <div>Does the court the child is at have a tutor?</div>
         <div><em>(Requires the "Royal Court" DLC)</em></div>

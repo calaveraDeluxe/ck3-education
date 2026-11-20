@@ -107,18 +107,19 @@
 }
 
 .SettingsSection-Header {
+  display: flex;
+  align-items: center;
   margin-bottom: 0.8rem;
   font-size: 1.2rem;
 }
 
 .Tooltip {
+  display: inline-flex;
   --active-boder-width: 1.5px;
   --active-border-color: #b5b5b5;
-  display: inline-block;
   position: relative;
   margin-left: 0.25rem;
   cursor: pointer;
-  vertical-align: middle;
   font-size: 1rem;
 }
 
@@ -225,4 +226,17 @@
 .EducationLevelTable-LevelValue {
   text-align: right;
   color: var(--EducationLevel-color);
+}
+
+.Checkbox {
+  display: flex;
+}
+
+.Checkbox-Label {
+  display: flex;
+  align-items: center;
+}
+
+.Checkbox-Input {
+  margin: 0 0.2rem 3px 0;
 }

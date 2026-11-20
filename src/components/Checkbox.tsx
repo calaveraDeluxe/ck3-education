@@ -28,8 +28,9 @@ const Checkbox = memo(function ({ value, setter, children }: CheckboxParams): Re
     }
   });
 
-  return <div>
-    <label><input type="checkbox" checked={value} onChange={() => setter(!value)} />
+  return <div className='Checkbox'>
+    <label className='Checkbox-Label'>
+      <input type="checkbox" className='Checkbox-Input' checked={value} onChange={() => setter(!value)} />
       {content}
     </label>
     {contentOutsideLabel}

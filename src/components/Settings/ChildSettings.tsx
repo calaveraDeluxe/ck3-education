@@ -74,7 +74,9 @@ function ChildSettings({
   setHasLegitimacyLegacyDieuEtMonDroit,
 }: ChildSettingsProps): React.ReactNode {
   return <div className="SettingsSection">
-    <div className='SettingsSection-Header'>Child</div>
+    <div className='SettingsSection-Header'>
+      <span>Child</span>
+    </div>
 
     Education Focus:
     <SkillRadio options={childEducationFocusSkillOptions} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>

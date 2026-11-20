@@ -29,6 +29,7 @@ import { EducatorSettings } from './components/EducatorSettings';
 import { CourtTutorSettings } from './components/CourtTutorSettings';
 import { HostSpouseSettings } from './components/HostSpouseSettings';
 import EducationLevelTable from './components/EducationLevelTable';
+import Tooltip from './components/Tooltip';
 
 
 function cleanList<T>(list: (T | undefined)[]): T[] {
@@ -236,7 +237,14 @@ function App(): React.ReactNode {
           setEducatorHouseHasAttributeService={setEducatorHouseHasAttributeService}
         />}
 
-        <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>Has Court Tutor</Checkbox>
+        <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>
+          <span>Has Court Tutor</span>
+          <Tooltip>
+            <div>Does the court the child is at have a tutor?</div>
+            <div><em>(Requires the "Royal Court" DLC)</em></div>
+            <a href="https://ck3.paradoxwikis.com/Court#Tutor" target="_blank">Wiki</a>
+          </Tooltip>
+        </Checkbox>
         {hasCourtTutor && <CourtTutorSettings courtTutorAptitude={courtTutorAptitude} setCourtTutorAptitude={setCourtTutorAptitude} />}
 
         <Checkbox value={hostHasSpouse} setter={setHostHasSpouse}>Host has Spouse</Checkbox>

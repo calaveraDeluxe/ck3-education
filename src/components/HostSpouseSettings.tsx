@@ -39,7 +39,7 @@ export function HostSpouseSettings({
 }: HostSpouseSettingsProps): React.ReactNode {
   return <div className="SettingsSection">
     <div className='SettingsSection-Header'>
-      Host Spouse
+      <span>Host Spouse</span>
       <Tooltip>
         The Spouse of the host of the court the child is at
       </Tooltip>

@@ -43,7 +43,9 @@ export function EducatorSettings({
   setEducatorHouseHasAttributeService
 }: EducatorSettingsProps): React.ReactNode {
   return <div className="SettingsSection">
-    <div className='SettingsSection-Header'>Educator</div>
+    <div className='SettingsSection-Header'>
+      <span>Educator</span>
+    </div>
     <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
     <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
     <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
