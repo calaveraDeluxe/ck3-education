@@ -1,6 +1,6 @@
 import { memo } from "react";
 
-import { Checkbox, CheckboxContentOutsideLabel } from "../Checkbox";
+import { Checkbox } from "../Checkbox";
 import SkillRadio from "../SkillRadio";
 import TraitRadio from "../TraitRadio";
 import Tooltip from "../Tooltip";
@@ -96,11 +96,11 @@ function ChildSettings({
     <TraitRadio options={childBastardTraitOptions} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
     <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
       Visits University
-      <CheckboxContentOutsideLabel>
+      <Checkbox.ContentOutsideLabel>
         <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
           <div>Does the Guardian have a University building in their realm?</div>
         </SettingsTooltip>
-      </CheckboxContentOutsideLabel>
+      </Checkbox.ContentOutsideLabel>
     </Checkbox>
 
     <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>

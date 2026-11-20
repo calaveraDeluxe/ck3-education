@@ -1,5 +1,5 @@
 import React from "react";
-import { ReactNode, memo } from "react";
+import { ReactNode } from "react";
 
 
 type ContentOutsideLabelParams = {
@@ -16,7 +16,7 @@ type CheckboxParams = {
   children?: ReactNode;
 };
 
-const Checkbox = memo(function ({ value, setter, children }: CheckboxParams): React.ReactNode {
+export function Checkbox({ value, setter, children }: CheckboxParams): React.ReactNode {
   const content: React.ReactNode[] = [];
   const contentOutsideLabel: React.ReactNode[] = [];
 
@@ -35,8 +35,6 @@ const Checkbox = memo(function ({ value, setter, children }: CheckboxParams): Re
     </label>
     {contentOutsideLabel}
   </div>;
-});
+}
 
-const CheckboxContentOutsideLabel = memo(ContentOutsideLabel);
-
-export { Checkbox, CheckboxContentOutsideLabel };
+Checkbox.ContentOutsideLabel = ContentOutsideLabel;
