@@ -177,7 +177,7 @@ function App(): React.ReactNode {
       <Column sticky>
         <Row>
           <Column>
-            <EducationPointsBarChart probabilityMap={probabilities}></EducationPointsBarChart>
+            <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill}></EducationLevelTable>
           </Column>
         </Row>
         <Row>
@@ -192,7 +192,7 @@ function App(): React.ReactNode {
         </Row>
         <Row>
           <Column>
-            <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill}></EducationLevelTable>
+            <EducationPointsBarChart probabilityMap={probabilities}></EducationPointsBarChart>
           </Column>
         </Row>
       </Column>
