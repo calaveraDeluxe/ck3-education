@@ -95,7 +95,7 @@ function ChildSettings({
     <TraitRadio options={childInbredTraitOptions} value={childInbredTrait} toggle={toggleChildInbredTrait}></TraitRadio>
     <TraitRadio options={childBastardTraitOptions} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
     <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
-      Visits University
+      Child visits University
       <Checkbox.ContentOutsideLabel>
         <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
           <div>Does the Guardian have a University building in their realm?</div>
@@ -104,14 +104,22 @@ function ChildSettings({
     </Checkbox>
 
     <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>
-      Child dynasty has the "Studious Youth" legacy <Icon icon='Kin_legacy_track' type='legacyTrack' />
+      Child's dynasty has the "Studious Youth" legacy <Icon icon='Kin_legacy_track' size="sm" type='legacyTrack' />
       <SettingsTooltip wikiPath='Dynasty#Kin'>
         <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
       </SettingsTooltip>
     </Checkbox>
 
+    <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setHasLegitimacyLegacyDieuEtMonDroit}>
+      Child's dynasty has the "Dieu et Mon Droit" (God and my right) legacy <Icon icon='Legitimacy_legacy_track' size="sm" type='legacyTrack' />
+      <SettingsTooltip wikiPath='Dynasty#Legitimacy' requiresDlc='LegendsOfTheDead'>
+        <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>
+        <div><em>Note that the legacy only works for one Skill type (selected when selecting the legacy) and has to match the childs education focus</em></div>
+      </SettingsTooltip>
+    </Checkbox>
+
     <Checkbox value={hasCultureTraditionCharismatic} setter={setHasCultureTraditionCharismatic}>
-      Child culture has the "Charismatic" tradition <Icon icon='Tradition_Social_Charismatic_(Welcoming)' size='lg' type='tradition' />
+      Child's culture has the "Charismatic" tradition <Icon icon='Tradition_Social_Charismatic_(Welcoming)' size='lg' type='tradition' />
       <SettingsTooltip wikiPath='Traditions#Charismatic'>
         <div>Does the childs culture have the cultural tradition "Charismatic"?</div>
         <div><em>(Only has an effect when the education focus is "Diplomacy")</em></div>
@@ -119,7 +127,7 @@ function ChildSettings({
     </Checkbox>
 
     <Checkbox value={hasCultureTraditionAgrarian} setter={setHasCultureTraditionAgrarian}>
-      Child culture has the "Agrarian" tradition <Icon icon='Tradition_Realm_Agrarian' size='lg' type='tradition' />
+      Child's culture has the "Agrarian" tradition <Icon icon='Tradition_Realm_Agrarian' size='lg' type='tradition' />
       <SettingsTooltip wikiPath='Traditions#Agrarian'>
         <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
         <div><em>(Only has an effect when the education focus is "Martial")</em></div>
@@ -127,7 +135,7 @@ function ChildSettings({
     </Checkbox>
 
     <Checkbox value={childHasCultureTraditionFamilyEntrepreneurship} setter={setChildHasCultureTraditionFamilyEntrepreneurship}>
-      Child culture has the "Family Business" tradition <Icon icon='Tradition_Realm_Family_Business' size='lg' type='tradition' />
+      Child's culture has the "Family Business" tradition <Icon icon='Tradition_Realm_Family_Business' size='lg' type='tradition' />
       <SettingsTooltip wikiPath='Traditions#Family_Business'>
         <div>Does the childs culture have the cultural tradition "Family Business"?</div>
         <div><em>(Only has an effect when the education focus is "Stewardship")</em></div>
@@ -135,7 +143,7 @@ function ChildSettings({
     </Checkbox>
 
     <Checkbox value={childReligionHasSpecialDoctrineAhimsa} setter={setChildReligionHasSpecialDoctrineAhimsa}>
-      Child religion has the special doctrine "Ahimsa" <Icon icon='Special_doctrine_holy_blessing' size='sm' type='legacyTrack' />
+      Child's religion has the special doctrine "Ahimsa" <Icon icon='Special_doctrine_holy_blessing' size='sm' type='legacyTrack' />
       <SettingsTooltip wikiPath='Dharmic_religions#Jainism'>
         <div>Does the childs religion have the special tradition "Ahimsa"?</div>
         <div><em>(Only has an effect when the education focus is "Stewardship")</em></div>
@@ -143,17 +151,9 @@ function ChildSettings({
     </Checkbox>
 
     <Checkbox value={estateHasEducationHall} setter={setEstateHasEducationHall}>
-      Child's Parent/Liege Estate has the "Education Hall" upgrade <Icon icon='Domicile_building_library' type='legacyTrack' />
+      Child's Parent/Liege Estate has the "Education Hall" upgrade <Icon icon='Domicile_building_library' size='sm' type='legacyTrack' />
       <SettingsTooltip wikiPath='Estate#Villa' requiresDlc='RoadsToPower'>
         <div>Does the parents estate have the "Education Hall" upgrade?</div>
-      </SettingsTooltip>
-    </Checkbox>
-
-    <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setHasLegitimacyLegacyDieuEtMonDroit}>
-      Child dynasty has the "Dieu et Mon Droit" (God and my right) legacy <Icon icon='Legitimacy_legacy_track' type='legacyTrack' />
-      <SettingsTooltip wikiPath='Dynasty#Legitimacy' requiresDlc='LegendsOfTheDead'>
-        <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>
-        <div><em>Note that the legacy only works for one Skill type (selected when selecting the legacy) and has to match the childs education focus</em></div>
       </SettingsTooltip>
     </Checkbox>
   </div>;
