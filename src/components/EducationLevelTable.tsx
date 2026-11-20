@@ -1,8 +1,8 @@
-import { ProbabilityMap } from '../lib/probability';
-import { educationLevelColors, Skill, skillToEducationTraitIcon } from '../lib/ck3Info';
-import { type StyleFn } from './common-types';
-import _ from 'lodash';
-import { traitIcons } from '../assets/icons';
+import { ProbabilityMap } from "../lib/probability";
+import { educationLevelColors, Skill, skillToEducationTraitIcon } from "../lib/ck3Info";
+import { type StyleFn } from "./common-types";
+import _ from "lodash";
+import { traitIcons } from "../assets/icons";
 
 type EducationLevelTableProps = {
   probabilityMap: ProbabilityMap;

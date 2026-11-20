@@ -1,4 +1,4 @@
-import { ProbabilityMap } from '../lib/probability';
+import { ProbabilityMap } from "../lib/probability";
 
 export function sumEducationPointsProbabilitiesByLevel(probabilities: ProbabilityMap): ProbabilityMap {
   const result: ProbabilityMap = new Map();

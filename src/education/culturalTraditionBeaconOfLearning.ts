@@ -1,6 +1,6 @@
 // From 00_education_effects.txt cultural_traditions_education_boost_effect (Search for: guardian_education_better_outcomes)
 
-import { ProbabilityMapPointsFn } from '../lib/probability';
+import { ProbabilityMapPointsFn } from "../lib/probability";
 
 function culturalTraditionBeaconOfLearning(): ProbabilityMapPointsFn {
   const result: ProbabilityMapPointsFn = new Map();

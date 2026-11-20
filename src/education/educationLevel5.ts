@@ -1,4 +1,4 @@
-import { ProbabilityMap } from '../lib/probability';
+import { ProbabilityMap } from "../lib/probability";
 
 // From events/education_and_childhood/coming_of_age_events.txt
 // trigger = {

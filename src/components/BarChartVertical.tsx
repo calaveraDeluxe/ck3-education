@@ -1,7 +1,7 @@
-import _ from 'lodash';
-import { ProbabilityMap } from '../lib/probability';
-import { type StyleFn, KeyFn } from './common-types';
-import { memo } from 'react';
+import _ from "lodash";
+import { ProbabilityMap } from "../lib/probability";
+import { type StyleFn, KeyFn } from "./common-types";
+import { memo } from "react";
 
 type BarChartVerticalParams = {
   probabilityMap: ProbabilityMap;
@@ -22,7 +22,7 @@ function BarVerticalChart({ probabilityMap, title, styleFn, keyFn }: BarChartVer
     <div className="BarChartVertical-Title">{title}</div>
     <div className="BarChartVertical-Bars">
       {entries.map(([k, v], i) => {
-        const style = { ...{ '--BarChartVertical-height': v / max }, ...styleFn(k, v) } as React.CSSProperties;
+        const style = { ...{ "--BarChartVertical-height": v / max }, ...styleFn(k, v) } as React.CSSProperties;
         const key = `${k}-${i}`;
         return <div className='BarChartVertical-Bar' style={style} key={key} title={`${keyFn(k)} - ${(_.round(v * 100, 2))}%`}></div>;
       })}

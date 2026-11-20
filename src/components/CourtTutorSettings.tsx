@@ -1,8 +1,8 @@
-import { Aptitude } from '../lib/ck3Info';
-import { ValueAndSetter } from './common-types';
-import Tooltip from './Tooltip';
+import { Aptitude } from "../lib/ck3Info";
+import { ValueAndSetter } from "./common-types";
+import Tooltip from "./Tooltip";
 
-type CourtTutorSettingsProps = ValueAndSetter<'courtTutorAptitude', Aptitude>;
+type CourtTutorSettingsProps = ValueAndSetter<"courtTutorAptitude", Aptitude>;
 
 export function CourtTutorSettings({
   courtTutorAptitude,

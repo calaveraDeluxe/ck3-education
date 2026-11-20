@@ -1,5 +1,5 @@
-import React from 'react';
-import { ReactNode, memo } from 'react';
+import React from "react";
+import { ReactNode, memo } from "react";
 
 
 type ContentOutsideLabelParams = {

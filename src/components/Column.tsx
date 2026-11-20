@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import cl from 'classnames';
+import { ReactNode } from "react";
+import cl from "classnames";
 
 type ColumnParams = {
   children?: ReactNode;
@@ -7,7 +7,7 @@ type ColumnParams = {
 };
 
 export default function Column({ children, sticky }: ColumnParams): React.ReactNode {
-  return <div className={cl('Column', { 'Column--sticky': !!sticky })}>
+  return <div className={cl("Column", { "Column--sticky": !!sticky })}>
     {children}
   </div>;
 }

@@ -1,7 +1,7 @@
-import { Skill } from '../lib/ck3Info';
-import InputRangeInt from './InputRangeInt';
-import { skillToIcon } from '../lib/ck3Info';
-import { ReactNode } from 'react';
+import { Skill } from "../lib/ck3Info";
+import InputRangeInt from "./InputRangeInt";
+import { skillToIcon } from "../lib/ck3Info";
+import { ReactNode } from "react";
 
 type InputRangeSkillParams = {
   skillValue: number;

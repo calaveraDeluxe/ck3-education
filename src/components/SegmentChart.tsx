@@ -1,6 +1,6 @@
-import _ from 'lodash';
-import { ProbabilityMap } from '../lib/probability';
-import { type StyleFn, KeyFn } from './common-types';
+import _ from "lodash";
+import { ProbabilityMap } from "../lib/probability";
+import { type StyleFn, KeyFn } from "./common-types";
 
 
 type SegmentChartParams = {
@@ -19,7 +19,7 @@ export default function SegmentChart({ probabilityMap, keyFn, styleFn }: Segment
   return <div className="SegmentChart">
     <div className="SegmentChart-Segments">
       {entries.map(([k, v], i) => {
-        const style = { ...{ '--SegmentChart-width': `${v * 100}%` }, ...styleFn(k, v) } as React.CSSProperties;
+        const style = { ...{ "--SegmentChart-width": `${v * 100}%` }, ...styleFn(k, v) } as React.CSSProperties;
         const key = `${k}-${i}`;
         return <div className='SegmentChart-Segment' style={style} key={key} title={`${keyFn(k)} - ${(_.round(v * 100, 2))}%`}></div>;
       })}

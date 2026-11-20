@@ -1,6 +1,6 @@
-import { memo } from 'react';
-import { Trait, traitToIcon, traitToName } from '../lib/ck3Info';
-import IconRadio from './IconRadio';
+import { memo } from "react";
+import { Trait, traitToIcon, traitToName } from "../lib/ck3Info";
+import IconRadio from "./IconRadio";
 
 type TraitRadioParams = {
   options: Trait[];

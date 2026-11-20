@@ -1,23 +1,23 @@
-import { Trait, Skill } from '../lib/ck3Info';
-import { Checkbox, CheckboxContentOutsideLabel } from './Checkbox';
-import { ValueAndToggle, ValueAndSetter } from './common-types';
-import Icon from './Icon';
-import InputRangeSkill from './InputRangeSkill';
-import { SettingsTooltip } from './SettingsTooltip';
-import TraitRadio from './TraitRadio';
+import { Trait, Skill } from "../lib/ck3Info";
+import { Checkbox, CheckboxContentOutsideLabel } from "./Checkbox";
+import { ValueAndToggle, ValueAndSetter } from "./common-types";
+import Icon from "./Icon";
+import InputRangeSkill from "./InputRangeSkill";
+import { SettingsTooltip } from "./SettingsTooltip";
+import TraitRadio from "./TraitRadio";
 
 type EducatorSettingsProps = {
   childEducationFocusSkill: Skill;
-} & ValueAndToggle<'educatorIntellectTrait', Trait | undefined, Trait>
-  & ValueAndToggle<'educatorWisdomTrait', Trait | undefined, Trait>
-  & ValueAndSetter<'educatorTrainingSkill', Skill>
-  & ValueAndSetter<'educatorLearningSkill', Skill>
-  & ValueAndSetter<'educatorHasCulturalTraditionStoryteller', boolean>
-  & ValueAndSetter<'educatorHasCultureTraditionBeaconOfLearning', boolean>
-  & ValueAndSetter<'educatorHasCulturalTraditionNobleAdoption', boolean>
-  & ValueAndSetter<'educatorHasCulturalTraditionDynasticPragmatism', boolean>
-  & ValueAndSetter<'educatorHasCulturalTraditionNorthernStories', boolean>
-  & ValueAndSetter<'educatorHouseHasAttributeService', boolean>;
+} & ValueAndToggle<"educatorIntellectTrait", Trait | undefined, Trait>
+  & ValueAndToggle<"educatorWisdomTrait", Trait | undefined, Trait>
+  & ValueAndSetter<"educatorTrainingSkill", Skill>
+  & ValueAndSetter<"educatorLearningSkill", Skill>
+  & ValueAndSetter<"educatorHasCulturalTraditionStoryteller", boolean>
+  & ValueAndSetter<"educatorHasCultureTraditionBeaconOfLearning", boolean>
+  & ValueAndSetter<"educatorHasCulturalTraditionNobleAdoption", boolean>
+  & ValueAndSetter<"educatorHasCulturalTraditionDynasticPragmatism", boolean>
+  & ValueAndSetter<"educatorHasCulturalTraditionNorthernStories", boolean>
+  & ValueAndSetter<"educatorHouseHasAttributeService", boolean>;
 
 export function EducatorSettings({
   educatorIntellectTrait,

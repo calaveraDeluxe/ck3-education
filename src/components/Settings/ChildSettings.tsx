@@ -1,13 +1,13 @@
-import { memo } from 'react';
+import { memo } from "react";
 
-import { Checkbox, CheckboxContentOutsideLabel } from '../Checkbox';
-import SkillRadio from '../SkillRadio';
-import TraitRadio from '../TraitRadio';
-import Tooltip from '../Tooltip';
-import Icon from '../Icon';
-import { Trait, Affinity, Skill } from '../../lib/ck3Info';
-import { ValueAndSetter, ValueAndToggle } from '../common-types';
-import { SettingsTooltip } from '../SettingsTooltip';
+import { Checkbox, CheckboxContentOutsideLabel } from "../Checkbox";
+import SkillRadio from "../SkillRadio";
+import TraitRadio from "../TraitRadio";
+import Tooltip from "../Tooltip";
+import Icon from "../Icon";
+import { Trait, Affinity, Skill } from "../../lib/ck3Info";
+import { ValueAndSetter, ValueAndToggle } from "../common-types";
+import { SettingsTooltip } from "../SettingsTooltip";
 
 const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
 const childIntellectTraitOptions = [Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3];
@@ -34,18 +34,18 @@ const AffinityRadio = memo(function ({ childAffinity, setChildAffinity }: Affini
 
 
 type ChildSettingsProps =
-  & ValueAndSetter<'childEducationFocusSkill', Skill>
-  & ValueAndToggle<'childIntellectTrait', Trait | undefined, Trait>
-  & ValueAndToggle<'childWisdomTrait', Trait | undefined, Trait>
-  & ValueAndToggle<'childInbredTrait', Trait | undefined, Trait>
-  & ValueAndToggle<'childBastardTrait', Trait | undefined, Trait>
-  & ValueAndSetter<'hasCultureTraditionCharismatic', boolean>
-  & ValueAndSetter<'hasCultureTraditionAgrarian', boolean>
-  & ValueAndSetter<'hasKinLegacyStudiousYouth', boolean>
-  & ValueAndSetter<'childAffinity', Affinity>
-  & ValueAndSetter<'visitsUniversity', boolean>
-  & ValueAndSetter<'estateHasEducationHall', boolean>
-  & ValueAndSetter<'hasLegitimacyLegacyDieuEtMonDroit', boolean>;
+  & ValueAndSetter<"childEducationFocusSkill", Skill>
+  & ValueAndToggle<"childIntellectTrait", Trait | undefined, Trait>
+  & ValueAndToggle<"childWisdomTrait", Trait | undefined, Trait>
+  & ValueAndToggle<"childInbredTrait", Trait | undefined, Trait>
+  & ValueAndToggle<"childBastardTrait", Trait | undefined, Trait>
+  & ValueAndSetter<"hasCultureTraditionCharismatic", boolean>
+  & ValueAndSetter<"hasCultureTraditionAgrarian", boolean>
+  & ValueAndSetter<"hasKinLegacyStudiousYouth", boolean>
+  & ValueAndSetter<"childAffinity", Affinity>
+  & ValueAndSetter<"visitsUniversity", boolean>
+  & ValueAndSetter<"estateHasEducationHall", boolean>
+  & ValueAndSetter<"hasLegitimacyLegacyDieuEtMonDroit", boolean>;
 
 function ChildSettings({
   childEducationFocusSkill,

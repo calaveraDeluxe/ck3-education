@@ -1,5 +1,5 @@
-import { traitIcons } from '../assets/icons';
-import cl from 'classnames';
+import { traitIcons } from "../assets/icons";
+import cl from "classnames";
 
 
 type IconRadioParams<T extends number> = {
@@ -13,7 +13,7 @@ type IconRadioParams<T extends number> = {
 export default function IconRadio<T extends number>({ options, value, toggle, translations, icons }: IconRadioParams<T>): React.ReactNode {
   return <div className='IconRadio'>
     {options.map(trait => {
-      const classes = cl({ 'IconRadio-Button': true, 'IconRadio-Button--active': value === trait });
+      const classes = cl({ "IconRadio-Button": true, "IconRadio-Button--active": value === trait });
       const title = translations.get(trait);
       return <img key={trait} title={title} className={classes} onClick={() => toggle(trait)} src={icons.get(trait) || traitIcons.Trait_fickle} />;
     })}

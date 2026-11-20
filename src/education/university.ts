@@ -1,4 +1,4 @@
-import { ProbabilityMap } from '../lib/probability';
+import { ProbabilityMap } from "../lib/probability";
 
 // From 00_education_effects.txt results_of_university_education_points_effect
 

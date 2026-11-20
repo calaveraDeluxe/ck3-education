@@ -1,23 +1,23 @@
-import { Trait, Modifier, Skill } from '../lib/ck3Info';
-import { Checkbox } from './Checkbox';
-import { ValueAndSetter, ValueAndToggle } from './common-types';
-import InputRangeInt from './InputRangeInt';
-import InputRangeSkill from './InputRangeSkill';
-import ModifierRadio from './ModifierRadio';
-import OpinionText from './OpinionText';
-import Tooltip from './Tooltip';
-import TraitRadio from './TraitRadio';
+import { Trait, Modifier, Skill } from "../lib/ck3Info";
+import { Checkbox } from "./Checkbox";
+import { ValueAndSetter, ValueAndToggle } from "./common-types";
+import InputRangeInt from "./InputRangeInt";
+import InputRangeSkill from "./InputRangeSkill";
+import ModifierRadio from "./ModifierRadio";
+import OpinionText from "./OpinionText";
+import Tooltip from "./Tooltip";
+import TraitRadio from "./TraitRadio";
 
 type HostSpouseSettingsProps =
-  ValueAndSetter<'isChildOfSpouse', boolean> &
-  ValueAndSetter<'spouseOpinionOfChild', number> &
-  ValueAndSetter<'spouseOpinionOfLiege', number> &
-  ValueAndSetter<'spouseOpinionOfLiege', number> &
-  ValueAndSetter<'playerCharacterIsParentOfChild', boolean> &
-  ValueAndToggle<'spouseScholarTrait', Trait | undefined, Trait> &
-  ValueAndToggle<'spouseLearningCharacterModifier', Modifier | undefined, Modifier> &
-  ValueAndSetter<'spouseLearningSkill', number> &
-  ValueAndSetter<'spouseIsPerformingPatronageTask', boolean>;
+  ValueAndSetter<"isChildOfSpouse", boolean> &
+  ValueAndSetter<"spouseOpinionOfChild", number> &
+  ValueAndSetter<"spouseOpinionOfLiege", number> &
+  ValueAndSetter<"spouseOpinionOfLiege", number> &
+  ValueAndSetter<"playerCharacterIsParentOfChild", boolean> &
+  ValueAndToggle<"spouseScholarTrait", Trait | undefined, Trait> &
+  ValueAndToggle<"spouseLearningCharacterModifier", Modifier | undefined, Modifier> &
+  ValueAndSetter<"spouseLearningSkill", number> &
+  ValueAndSetter<"spouseIsPerformingPatronageTask", boolean>;
 
 export function HostSpouseSettings({
   isChildOfSpouse,

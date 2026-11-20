@@ -1,17 +1,17 @@
-import { ReactNode } from 'react';
-import Tooltip from './Tooltip';
+import { ReactNode } from "react";
+import Tooltip from "./Tooltip";
 
 const dlcs = {
-  RoyalCourt: 'Royal Court',
-  ToursandTournaments: 'Tours and Tournaments',
-  RoadsToPower: 'Roads to Power',
-  AllUnderHeaven: 'All Under Heaven',
-  LegendsOfTheDead: 'Legends of the Dead',
-  KhansOfTheSteppe: 'Khans of the Steppe',
-  NorthernLords: 'Northern Lords',
-  FateOfIberia: 'Fate of Iberia',
-  LegacyOfPersia: 'Legacy of Persia',
-  SilkAndSilver: 'Silk & Silver',
+  RoyalCourt: "Royal Court",
+  ToursandTournaments: "Tours and Tournaments",
+  RoadsToPower: "Roads to Power",
+  AllUnderHeaven: "All Under Heaven",
+  LegendsOfTheDead: "Legends of the Dead",
+  KhansOfTheSteppe: "Khans of the Steppe",
+  NorthernLords: "Northern Lords",
+  FateOfIberia: "Fate of Iberia",
+  LegacyOfPersia: "Legacy of Persia",
+  SilkAndSilver: "Silk & Silver",
 };
 
 type SettingsTooltipProps = {

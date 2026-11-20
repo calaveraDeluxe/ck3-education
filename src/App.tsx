@@ -1,35 +1,35 @@
-import './App.css';
+import "./App.css";
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from "react";
 
-import { wardEducation } from './education/wardEducation';
-import { courtTutor } from './education/courtTutor';
-import { university } from './education/university';
-import { dynastyLegacyStudiousYouth } from './education/dynastyLegacyStudiousYouth';
-import { culturalTraditionBeaconOfLearning } from './education/culturalTraditionBeaconOfLearning';
-import { sumEducationPointsProbabilitiesByLevel } from './education/education';
-import { culturalTraditionCharismatic } from './education/culturalTraditionCharismatic';
-import { culturalTraditionAgrarian } from './education/culturalTraditionAgrarian';
-import { educationLevel5 } from './education/educationLevel5';
+import { wardEducation } from "./education/wardEducation";
+import { courtTutor } from "./education/courtTutor";
+import { university } from "./education/university";
+import { dynastyLegacyStudiousYouth } from "./education/dynastyLegacyStudiousYouth";
+import { culturalTraditionBeaconOfLearning } from "./education/culturalTraditionBeaconOfLearning";
+import { sumEducationPointsProbabilitiesByLevel } from "./education/education";
+import { culturalTraditionCharismatic } from "./education/culturalTraditionCharismatic";
+import { culturalTraditionAgrarian } from "./education/culturalTraditionAgrarian";
+import { educationLevel5 } from "./education/educationLevel5";
 
-import { Trait, Skill, Modifier } from './lib/ck3Info';
-import { PROBABILITY_MAP_IDENTITY, merge } from './lib/probability';
-import { loadSettingsFromFragment, debouncedSaveSettingsToFragment } from './lib/settings';
-import { useToggleState } from './lib/useToggleState';
+import { Trait, Skill, Modifier } from "./lib/ck3Info";
+import { PROBABILITY_MAP_IDENTITY, merge } from "./lib/probability";
+import { loadSettingsFromFragment, debouncedSaveSettingsToFragment } from "./lib/settings";
+import { useToggleState } from "./lib/useToggleState";
 
-import EducationLevelSegmentChart from './components/EducationLevelSegmentChart';
-import EducationPointsBarChart from './components/EducationPointsBarChart';
-import EducationLevelBarChart from './components/EducationLevelBarChart';
-import { spousePatronage } from './education/spousePatronage';
-import { Checkbox } from './components/Checkbox';
-import Row from './components/Row';
-import Column from './components/Column';
-import ChildSettings from './components/Settings/ChildSettings';
-import { EducatorSettings } from './components/EducatorSettings';
-import { CourtTutorSettings } from './components/CourtTutorSettings';
-import { HostSpouseSettings } from './components/HostSpouseSettings';
-import EducationLevelTable from './components/EducationLevelTable';
-import Tooltip from './components/Tooltip';
+import EducationLevelSegmentChart from "./components/EducationLevelSegmentChart";
+import EducationPointsBarChart from "./components/EducationPointsBarChart";
+import EducationLevelBarChart from "./components/EducationLevelBarChart";
+import { spousePatronage } from "./education/spousePatronage";
+import { Checkbox } from "./components/Checkbox";
+import Row from "./components/Row";
+import Column from "./components/Column";
+import ChildSettings from "./components/Settings/ChildSettings";
+import { EducatorSettings } from "./components/EducatorSettings";
+import { CourtTutorSettings } from "./components/CourtTutorSettings";
+import { HostSpouseSettings } from "./components/HostSpouseSettings";
+import EducationLevelTable from "./components/EducationLevelTable";
+import Tooltip from "./components/Tooltip";
 
 
 function cleanList<T>(list: (T | undefined)[]): T[] {

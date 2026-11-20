@@ -1,6 +1,6 @@
-import classNames from 'classnames';
-import { MouseEventHandler, ReactNode, useState } from 'react';
-import { miscIcons } from '../assets/icons';
+import classNames from "classnames";
+import { MouseEventHandler, ReactNode, useState } from "react";
+import { miscIcons } from "../assets/icons";
 
 type TooltipParams = {
   children?: ReactNode;
@@ -16,7 +16,7 @@ export default function Tooltip({ children }: TooltipParams): React.ReactNode {
   };
 
   const open = hover || stuck;
-  return <div className={classNames('Tooltip', { 'Tooltip--open': open, 'Tooltip--stuck': stuck })}>
+  return <div className={classNames("Tooltip", { "Tooltip--open": open, "Tooltip--stuck": stuck })}>
     <img className='Tooltip-Image' src={miscIcons.Unknown} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onClick={onClick}></img>
     <div className='Tooltip-Content'>
       {children}

@@ -1,4 +1,4 @@
-import { ProbabilityMap } from '../lib/probability';
+import { ProbabilityMap } from "../lib/probability";
 
 // From 00_education_effects.txt dynasty_legacy_education_boost_effect
 

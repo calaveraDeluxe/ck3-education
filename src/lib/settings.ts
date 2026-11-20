@@ -1,6 +1,6 @@
-import LZUTF8 from 'lzutf8';
-import { Skill, Trait, Affinity, Aptitude, Modifier } from './ck3Info';
-import _ from 'lodash';
+import LZUTF8 from "lzutf8";
+import { Skill, Trait, Affinity, Aptitude, Modifier } from "./ck3Info";
+import _ from "lodash";
 
 type Settings = {
   childEducationFocusSkill: Skill;
@@ -82,12 +82,12 @@ export function loadSettingsFromFragment(): Readonly<Settings> {
     return defaultSettings;
   }
   try {
-    const json = LZUTF8.decompress(fragment, { inputEncoding: 'Base64' });
+    const json = LZUTF8.decompress(fragment, { inputEncoding: "Base64" });
     const settings = JSON.parse(json) as Settings;
     return { ...defaultSettings, ...settings };
   } catch (e) {
     if (e instanceof DOMException) {
-      console.error('error in loadSettingsFromFragment', e);
+      console.error("error in loadSettingsFromFragment", e);
       return defaultSettings;
     } else {
       throw e;
@@ -97,7 +97,7 @@ export function loadSettingsFromFragment(): Readonly<Settings> {
 
 export function saveSettingsToFragment(settings: Settings): void {
   const json = JSON.stringify(settings);
-  const base64 = LZUTF8.compress(json, { outputEncoding: 'Base64' });
+  const base64 = LZUTF8.compress(json, { outputEncoding: "Base64" });
   window.location.hash = base64;
 }
 
