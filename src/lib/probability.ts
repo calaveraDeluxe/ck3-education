@@ -1,3 +1,5 @@
+import _ from "lodash";
+
 export const PROBABILITY_MAP_IDENTITY: ProbabilityMap = new Map([[0, 1]]);
 
 function probabilityOfGettingExactly(
@@ -13,7 +15,7 @@ function probabilityOfGettingExactly(
   return probability;
 }
 
-function probabilityMapOfGettingExactlyAfterNTries(tries: number, successChance: number, pointTransform: (i: number) => number): ProbabilityMap {
+export function probabilityMapOfGettingExactlyAfterNTries(tries: number, successChance: number, pointTransform: (i: number) => number): ProbabilityMap {
   const result: ProbabilityMap = new Map();
   const numberOfOutcomes = tries + 1;
   for (let i = 0; i < numberOfOutcomes; i++) {
@@ -53,7 +55,7 @@ export type ProbabilityMapFn = (p: ProbabilityMap) => ProbabilityMap;
 export type ProbabilityMapPointsFn = Map<(v: number, p: number) => number, number>;
 export type ProbabilityMapLike = ProbabilityMap | ProbabilityMapFn | ProbabilityMapPointsFn;
 
-function merge(
+export function merge(
   probabilities1: ProbabilityMap,
   probabilities2: ProbabilityMapLike
 ): ProbabilityMap {
@@ -77,4 +79,7 @@ function merge(
   return result;
 }
 
-export { probabilityMapOfGettingExactlyAfterNTries, merge };
+export function probabilityMapFromWeights(weights: Map<number, number>): ProbabilityMap {
+  const total = _.sum([...weights.values()]);
+  return new Map([...weights.entries()].map(([points, weight]) => [points, weight / total]));
+}

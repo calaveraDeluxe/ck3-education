@@ -21,7 +21,8 @@ export enum Trait {
   Inbred,
   Bastard,
   LegitimizedBastard,
-  Scholar
+  Scholar,
+  ConfucianEducation,
 }
 
 export enum Affinity {
@@ -49,16 +50,19 @@ export enum Skill {
 
 export enum Modifier {
   Learning1 = 1,
-  Learning2
+  Learning2,
+  SpecialTutelage,
 }
 
 export const modifierToIcon = new Map<Modifier, string>();
 modifierToIcon.set(Modifier.Learning1, modifierIcons.learning_positive);
 modifierToIcon.set(Modifier.Learning2, modifierIcons.learning_positive);
+modifierToIcon.set(Modifier.SpecialTutelage, modifierIcons.learning_positive);
 
 export const modifierToName = new Map<Modifier, string>();
 modifierToName.set(Modifier.Learning1, "Learning 1");
 modifierToName.set(Modifier.Learning2, "Learning 2");
+modifierToName.set(Modifier.SpecialTutelage, "Special Tutelage");
 
 
 export const traitToIcon = new Map<Trait, string>();
@@ -74,6 +78,7 @@ traitToIcon.set(Trait.Inbred, traitIcons.Trait_inbred);
 traitToIcon.set(Trait.Bastard, traitIcons.Trait_bastard);
 traitToIcon.set(Trait.LegitimizedBastard, traitIcons.Trait_legitimized_bastard);
 traitToIcon.set(Trait.Scholar, traitIcons.Trait_scholar);
+traitToIcon.set(Trait.ConfucianEducation, traitIcons.Trait_confucian_education);
 
 export const traitToName = new Map<Trait, string>();
 traitToName.set(Trait.BadIntellect1, "Slow");
@@ -88,6 +93,7 @@ traitToName.set(Trait.Inbred, "Inbred");
 traitToName.set(Trait.Bastard, "Bastard");
 traitToName.set(Trait.LegitimizedBastard, "Legitimized Bastard");
 traitToName.set(Trait.Scholar, "Scholar");
+traitToName.set(Trait.ConfucianEducation, "Confucian Education");
 
 export const skillToIcon = new Map<Skill, string>();
 skillToIcon.set(Skill.Diplomacy, skillIcons.Diplomacy);

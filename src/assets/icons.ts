@@ -291,6 +291,7 @@ export const traitIcons = {
   Trait_track_foot: "https://ck3.paradoxwikis.com/images/d/d2/Trait_track_foot.png",
   Trait_track_horse: "https://ck3.paradoxwikis.com/images/1/14/Trait_track_horse.png",
   Trait_track_wit: "https://ck3.paradoxwikis.com/images/a/ac/Trait_track_wit.png",
+  Trait_confucian_education: "https://ck3.paradoxwikis.com/images/8/87/Trait_confucian_education.png",
 };
 
 export const miscIcons = {

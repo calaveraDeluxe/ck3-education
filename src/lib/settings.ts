@@ -17,6 +17,7 @@ type Settings = {
   visitsUniversity: boolean;
   estateHasEducationHall: boolean;
   hasLegitimacyLegacyDieuEtMonDroit: boolean;
+
   hasEducator: boolean;
   educatorIntellectTrait: Trait | undefined;
   educatorWisdomTrait: Trait | undefined;
@@ -28,8 +29,12 @@ type Settings = {
   educatorHasCulturalTraditionNorthernStories: boolean;
   educatorHasCultureTraditionBeaconOfLearning: boolean;
   educatorHouseHasAttributeService: boolean;
+
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
+  courtTutorConfucianEducationTrait: Trait | undefined;
+  childHasSpecialTutelageModifier: Modifier | undefined;
+
   hostHasSpouse: boolean;
   isChildOfSpouse: boolean;
   spouseOpinionOfChild: number;
@@ -56,6 +61,7 @@ const defaultSettings: Readonly<Settings> = {
   visitsUniversity: false,
   estateHasEducationHall: false,
   hasLegitimacyLegacyDieuEtMonDroit: false,
+
   hasEducator: false,
   educatorIntellectTrait: undefined,
   educatorWisdomTrait: undefined,
@@ -67,8 +73,12 @@ const defaultSettings: Readonly<Settings> = {
   educatorHasCulturalTraditionNorthernStories: false,
   educatorHasCultureTraditionBeaconOfLearning: false,
   educatorHouseHasAttributeService: false,
+
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
+  courtTutorConfucianEducationTrait: undefined,
+  childHasSpecialTutelageModifier: undefined,
+
   hostHasSpouse: false,
   isChildOfSpouse: false,
   spouseOpinionOfChild: 0,
