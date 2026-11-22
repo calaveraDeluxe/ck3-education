@@ -82,6 +82,10 @@
   gap: 0.25rem;
 }
 
+.InputRange-Input {
+  margin: 0;
+}
+
 .Row {
   display: flex;
   gap: 2rem;
