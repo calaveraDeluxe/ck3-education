@@ -53,65 +53,67 @@ export function EducatorSettings({
         <span>Educator</span>
       </Checkbox>
     </div>
-    {hasEducator && <>
-      <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
-      <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
-      <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
-      <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
+    {hasEducator &&
+      <div className="SettingsSection-Body">
+        <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
+        <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
+        <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
+        <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
 
-      <Checkbox value={educatorHasCulturalTraditionStoryteller} setter={setEducatorHasCulturalTraditionStoryteller}>
-        Educator culture has the "Storytellers" tradition <Icon icon='Tradition_Social_Storytellers' size='lg' type='tradition' />
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Traditions#Storytellers'>
-            <div>Does the educators culture have the "Storytellers" tradition?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
+        <Checkbox value={educatorHasCulturalTraditionStoryteller} setter={setEducatorHasCulturalTraditionStoryteller}>
+          Educator culture has the "Storytellers" tradition <Icon icon='Tradition_Social_Storytellers' size='lg' type='tradition' />
+          <Checkbox.ContentOutsideLabel>
+            <SettingsTooltip wikiPath='Traditions#Storytellers'>
+              <div>Does the educators culture have the "Storytellers" tradition?</div>
+            </SettingsTooltip>
+          </Checkbox.ContentOutsideLabel>
+        </Checkbox>
 
-      <Checkbox value={educatorHasCulturalTraditionNobleAdoption} setter={setEducatorHasCulturalTraditionNobleAdoption}>
-        Educator culture has the "Noble Adoption" tradition <Icon icon='Tradition_Social_Noble_Adoption' size='lg' type='tradition' />
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Traditions#Noble_Adoption'>
-            <div>Does the educators culture have the "Noble Adoption" tradition?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
+        <Checkbox value={educatorHasCulturalTraditionNobleAdoption} setter={setEducatorHasCulturalTraditionNobleAdoption}>
+          Educator culture has the "Noble Adoption" tradition <Icon icon='Tradition_Social_Noble_Adoption' size='lg' type='tradition' />
+          <Checkbox.ContentOutsideLabel>
+            <SettingsTooltip wikiPath='Traditions#Noble_Adoption'>
+              <div>Does the educators culture have the "Noble Adoption" tradition?</div>
+            </SettingsTooltip>
+          </Checkbox.ContentOutsideLabel>
+        </Checkbox>
 
-      <Checkbox value={educatorHasCulturalTraditionDynasticPragmatism} setter={setEducatorHasCulturalTraditionDynasticPragmatism}>
-        Educator culture has the "Dynastic Pragmatism" tradition
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Traditions#Dynastic_Pragmatism' requiresDlc='AllUnderHeaven'>
-            <div>Does the educators culture have the "Dynastic Pragmatism" tradition?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
+        <Checkbox value={educatorHasCulturalTraditionDynasticPragmatism} setter={setEducatorHasCulturalTraditionDynasticPragmatism}>
+          Educator culture has the "Dynastic Pragmatism" tradition
+          <Checkbox.ContentOutsideLabel>
+            <SettingsTooltip wikiPath='Traditions#Dynastic_Pragmatism' requiresDlc='AllUnderHeaven'>
+              <div>Does the educators culture have the "Dynastic Pragmatism" tradition?</div>
+            </SettingsTooltip>
+          </Checkbox.ContentOutsideLabel>
+        </Checkbox>
 
-      <Checkbox value={educatorHasCulturalTraditionNorthernStories} setter={setEducatorHasCulturalTraditionNorthernStories}>
-        Educator culture has the "Northern Stories" tradition <Icon icon='Tradition_Social_Northern_Stories' size='lg' type='tradition' />
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Traditions#Northern_Stories' requiresDlc='NorthernLords'>
-            <div>Does the educators culture have the "Northern Stories" tradition?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
+        <Checkbox value={educatorHasCulturalTraditionNorthernStories} setter={setEducatorHasCulturalTraditionNorthernStories}>
+          Educator culture has the "Northern Stories" tradition <Icon icon='Tradition_Social_Northern_Stories' size='lg' type='tradition' />
+          <Checkbox.ContentOutsideLabel>
+            <SettingsTooltip wikiPath='Traditions#Northern_Stories' requiresDlc='NorthernLords'>
+              <div>Does the educators culture have the "Northern Stories" tradition?</div>
+            </SettingsTooltip>
+          </Checkbox.ContentOutsideLabel>
+        </Checkbox>
 
-      <Checkbox value={educatorHouseHasAttributeService} setter={setEducatorHouseHasAttributeService}>
-        Educator house has the "Service" attribute <Icon icon='Family_attribute_Service' size='sm' type='tradition' />
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Sōryō#Service' requiresDlc='AllUnderHeaven'>
-            <div>Does the Educator house have the "Service" attribute?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
+        <Checkbox value={educatorHouseHasAttributeService} setter={setEducatorHouseHasAttributeService}>
+          Educator house has the "Service" attribute <Icon icon='Family_attribute_Service' size='sm' type='tradition' />
+          <Checkbox.ContentOutsideLabel>
+            <SettingsTooltip wikiPath='Sōryō#Service' requiresDlc='AllUnderHeaven'>
+              <div>Does the Educator house have the "Service" attribute?</div>
+            </SettingsTooltip>
+          </Checkbox.ContentOutsideLabel>
+        </Checkbox>
 
-      <Checkbox value={educatorHasCultureTraditionBeaconOfLearning} setter={setEducatorHasCultureTraditionBeaconOfLearning}>
-        Guardian culture has the "Beacon of Learning" tradition <Icon icon='Tradition_Social_Beacon_of_Learning' size='lg' type='tradition' />
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Traditions#Beacon_of_Learning' requiresDlc='LegacyOfPersia'>
-            <div>Does the guardians culture have the "Beacon of Learning" tradition?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
-    </>}
+        <Checkbox value={educatorHasCultureTraditionBeaconOfLearning} setter={setEducatorHasCultureTraditionBeaconOfLearning}>
+          Guardian culture has the "Beacon of Learning" tradition <Icon icon='Tradition_Social_Beacon_of_Learning' size='lg' type='tradition' />
+          <Checkbox.ContentOutsideLabel>
+            <SettingsTooltip wikiPath='Traditions#Beacon_of_Learning' requiresDlc='LegacyOfPersia'>
+              <div>Does the guardians culture have the "Beacon of Learning" tradition?</div>
+            </SettingsTooltip>
+          </Checkbox.ContentOutsideLabel>
+        </Checkbox>
+      </div>
+    }
   </div>;
 }

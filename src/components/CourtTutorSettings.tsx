@@ -26,12 +26,15 @@ export function CourtTutorSettings({
         <a href="https://ck3.paradoxwikis.com/Court#Tutor" target="_blank">Wiki</a>
       </Tooltip>
     </div>
-    {hasCourtTutor && <>
-      <AptitudeRadioSelect name="courtTutorAptitude" aptitude={courtTutorAptitude} onChange={setCourtTutorAptitude}>
-        <Tooltip>
-          ????
-        </Tooltip>
-      </AptitudeRadioSelect>
-    </>}
+
+    {hasCourtTutor &&
+      <div className="SettingsSection-Body">
+        <AptitudeRadioSelect name="courtTutorAptitude" aptitude={courtTutorAptitude} onChange={setCourtTutorAptitude}>
+          <Tooltip>
+            ????
+          </Tooltip>
+        </AptitudeRadioSelect>
+      </div>
+    }
   </div>;
 }

@@ -52,17 +52,19 @@ export function HostSpouseSettings({
         The Spouse of the host of the court the child is at
       </Tooltip>
     </div>
-    {hostHasSpouse && <>
-      <Checkbox value={isChildOfSpouse} setter={setIsChildOfSpouse}>Child is of Spouse</Checkbox>
-      <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
-      <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
-      <Checkbox value={playerCharacterIsParentOfChild} setter={setPlayerCharacterIsParentOfChild}>Player character is parent of child</Checkbox>
-      Traits:
-      <TraitRadio options={[Trait.Scholar]} value={spouseScholarTrait} toggle={toggleSpouseScholarTrait}></TraitRadio>
-      Character Modifiers:
-      <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={spouseLearningCharacterModifier} toggle={toggleSpouseLearningCharacterModifier}></ModifierRadio>
-      <InputRangeSkill skill={Skill.Learning} setSkillValue={setSpouseLearningSkill} skillValue={spouseLearningSkill}>Spouse learning skill</InputRangeSkill>
-      <Checkbox value={spouseIsPerformingPatronageTask} setter={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
-    </>}
+    {hostHasSpouse &&
+      <div className="SettingsSection-Body">
+        <Checkbox value={isChildOfSpouse} setter={setIsChildOfSpouse}>Child is of Spouse</Checkbox>
+        <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
+        <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
+        <Checkbox value={playerCharacterIsParentOfChild} setter={setPlayerCharacterIsParentOfChild}>Player character is parent of child</Checkbox>
+        Traits:
+        <TraitRadio options={[Trait.Scholar]} value={spouseScholarTrait} toggle={toggleSpouseScholarTrait}></TraitRadio>
+        Character Modifiers:
+        <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={spouseLearningCharacterModifier} toggle={toggleSpouseLearningCharacterModifier}></ModifierRadio>
+        <InputRangeSkill skill={Skill.Learning} setSkillValue={setSpouseLearningSkill} skillValue={spouseLearningSkill}>Spouse learning skill</InputRangeSkill>
+        <Checkbox value={spouseIsPerformingPatronageTask} setter={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
+      </div>
+    }
   </div>;
 }
