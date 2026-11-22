@@ -21,7 +21,6 @@ import EducationLevelSegmentChart from "./components/EducationLevelSegmentChart"
 import EducationPointsBarChart from "./components/EducationPointsBarChart";
 import EducationLevelBarChart from "./components/EducationLevelBarChart";
 import { spousePatronage } from "./education/spousePatronage";
-import { Checkbox } from "./components/Checkbox";
 import Row from "./components/Row";
 import Column from "./components/Column";
 import ChildSettings from "./components/Settings/ChildSettings";
@@ -29,7 +28,6 @@ import { EducatorSettings } from "./components/EducatorSettings";
 import { CourtTutorSettings } from "./components/CourtTutorSettings";
 import { HostSpouseSettings } from "./components/HostSpouseSettings";
 import EducationLevelTable from "./components/EducationLevelTable";
-import Tooltip from "./components/Tooltip";
 
 
 function cleanList<T>(list: (T | undefined)[]): T[] {
@@ -228,8 +226,9 @@ function App(): React.ReactNode {
           setHasLegitimacyLegacyDieuEtMonDroit={setHasLegitimacyLegacyDieuEtMonDroit}
         />
 
-        <Checkbox value={hasEducator} setter={setHasEducator}>Has Educator</Checkbox>
-        {hasEducator && <EducatorSettings
+        <EducatorSettings
+          hasEducator={hasEducator}
+          setHasEducator={setHasEducator}
           educatorIntellectTrait={educatorIntellectTrait}
           toggleEducatorIntellectTrait={toggleEducatorIntellectTrait}
           educatorWisdomTrait={educatorWisdomTrait}
@@ -251,20 +250,18 @@ function App(): React.ReactNode {
           setEducatorHasCultureTraditionBeaconOfLearning={setEducatorHasCultureTraditionBeaconOfLearning}
           educatorHouseHasAttributeService={educatorHouseHasAttributeService}
           setEducatorHouseHasAttributeService={setEducatorHouseHasAttributeService}
-        />}
+        />
 
-        <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>
-          <span>Has Court Tutor</span>
-          <Tooltip>
-            <div>Does the court the child is at have a tutor?</div>
-            <div><em>(Requires the "Royal Court" DLC)</em></div>
-            <a href="https://ck3.paradoxwikis.com/Court#Tutor" target="_blank">Wiki</a>
-          </Tooltip>
-        </Checkbox>
-        {hasCourtTutor && <CourtTutorSettings courtTutorAptitude={courtTutorAptitude} setCourtTutorAptitude={setCourtTutorAptitude} />}
+        <CourtTutorSettings
+          hasCourtTutor={hasCourtTutor}
+          setHasCourtTutor={setHasCourtTutor}
+          courtTutorAptitude={courtTutorAptitude}
+          setCourtTutorAptitude={setCourtTutorAptitude}
+        />
 
-        <Checkbox value={hostHasSpouse} setter={setHostHasSpouse}>Host has Spouse</Checkbox>
-        {hostHasSpouse && <HostSpouseSettings
+        <HostSpouseSettings
+          hostHasSpouse={hostHasSpouse}
+          setHostHasSpouse={setHostHasSpouse}
           isChildOfSpouse={isChildOfSpouse}
           setIsChildOfSpouse={setIsChildOfSpouse}
           spouseOpinionOfChild={spouseOpinionOfChild}
@@ -281,7 +278,7 @@ function App(): React.ReactNode {
           setSpouseLearningSkill={setSpouseLearningSkill}
           spouseIsPerformingPatronageTask={spouseIsPerformingPatronageTask}
           setSpouseIsPerformingPatronageTask={setSpouseIsPerformingPatronageTask}
-        />}
+        />
       </Column>
     </Row>
   );
