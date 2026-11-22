@@ -297,6 +297,10 @@ export const miscIcons = {
   Culture: "https://ck3.paradoxwikis.com/images/a/a8/Culture.png",
   Icon_group_of_characters: "https://ck3.paradoxwikis.com/images/9/92/Icon_group_of_characters.png",
   Unknown: "https://ck3.paradoxwikis.com/images/d/dd/Unknown.png",
+  Warning: "https://ck3.paradoxwikis.com/images/c/cb/Warning.png",
+  Alert: "https://ck3.paradoxwikis.com/images/d/d6/Alert.png",
+  Yes: "https://central.paradoxwikis.com/images/7/77/Yes.png",
+  No: "https://central.paradoxwikis.com/images/0/04/No.png",
 };
 
 export const skillIcons = {
