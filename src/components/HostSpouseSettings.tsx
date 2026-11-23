@@ -12,8 +12,7 @@ import cl from "classnames";
 
 type HostSpouseSettingsProps =
   & ValueAndSetter<"hostHasSpouse", boolean>
-  & ValueAndSetter<"isChildOfSpouse", boolean>
-  & ValueAndSetter<"isChildOfSpouse", boolean>
+  & ValueAndSetter<"spouseIsParentOfChild", boolean>
   & ValueAndSetter<"spouseOpinionOfChild", number>
   & ValueAndSetter<"spouseOpinionOfLiege", number>
   & ValueAndSetter<"spouseOpinionOfLiege", number>
@@ -26,8 +25,8 @@ type HostSpouseSettingsProps =
 export function HostSpouseSettings({
   hostHasSpouse,
   setHostHasSpouse,
-  isChildOfSpouse,
-  setIsChildOfSpouse,
+  spouseIsParentOfChild,
+  setSpouseIsParentOfChild,
   spouseOpinionOfChild,
   setSpouseOpinionOfChild,
   spouseOpinionOfLiege,
@@ -54,7 +53,7 @@ export function HostSpouseSettings({
     </div>
     {hostHasSpouse &&
       <div className="SettingsSection-Body">
-        <Checkbox value={isChildOfSpouse} setter={setIsChildOfSpouse}>Spouse is parent of child</Checkbox>
+        <Checkbox value={spouseIsParentOfChild} setter={setSpouseIsParentOfChild}>Spouse is parent of child</Checkbox>
         <Checkbox value={playerCharacterIsParentOfChild} setter={setPlayerCharacterIsParentOfChild}>Spouse's spouse is parent of child</Checkbox>
         <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
         <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>

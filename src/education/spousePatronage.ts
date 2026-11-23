@@ -118,8 +118,8 @@ function childHasEducationFocusTrigger(): boolean {
   return true;
 }
 
-function spousePatronage(
-  isChildOfSpouse: boolean,
+export function spousePatronage(
+  spouseIsParentOfChild: boolean,
   spouseOpinionOfChild: number,
   spouseOpinionOfLiege: number,
   playerCharacterIsParentOfChild: boolean,
@@ -143,7 +143,7 @@ function spousePatronage(
     success += 7;
   }
 
-  if (!isChildOfSpouse && spouseOpinionOfChild < 25) {
+  if (!spouseIsParentOfChild && spouseOpinionOfChild < 25) {
     success -= 5;
   }
 
@@ -152,7 +152,7 @@ function spousePatronage(
   }
 
   const hasBastardTrait = (childTraits.includes(Trait.Bastard) || childTraits.includes(Trait.LegitimizedBastard));
-  if (!isChildOfSpouse && playerCharacterIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
+  if (!spouseIsParentOfChild && playerCharacterIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
     success -= 20;
   }
 
@@ -167,5 +167,3 @@ function spousePatronage(
 
   return result;
 }
-
-export { spousePatronage };

@@ -35,6 +35,7 @@
 - check all places where `education_point_acquisition_effect` is called in addition to `on_birthday_childhood`
 - Child visits University: Tooltip talks about the realm of the guardian - check if game checks for guardian or for ward
 
+- Checkbox: rename setter to onChange to be in line with standard inputs
 ---------------------------------
 
 

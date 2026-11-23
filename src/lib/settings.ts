@@ -37,7 +37,7 @@ type Settings = {
   childHasSpecialTutelageModifier: Modifier | undefined;
 
   hostHasSpouse: boolean;
-  isChildOfSpouse: boolean;
+  spouseIsParentOfChild: boolean;
   spouseOpinionOfChild: number;
   spouseOpinionOfLiege: number;
   playerCharacterIsParentOfChild: boolean;
@@ -82,7 +82,7 @@ const defaultSettings: Readonly<Settings> = {
   childHasSpecialTutelageModifier: undefined,
 
   hostHasSpouse: false,
-  isChildOfSpouse: false,
+  spouseIsParentOfChild: false,
   spouseOpinionOfChild: 0,
   spouseOpinionOfLiege: 0,
   playerCharacterIsParentOfChild: false,
