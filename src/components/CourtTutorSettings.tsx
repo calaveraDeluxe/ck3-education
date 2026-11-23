@@ -37,7 +37,7 @@ export function CourtTutorSettings({
       <div className="SettingsSection-Body">
         <AptitudeRadioSelect name="courtTutorAptitude" aptitude={courtTutorAptitude} onChange={setCourtTutorAptitude}>
           <Tooltip iconName="Warning">
-            Even when no court tutor is employed and the Guru is picked instead, the game still considers the aptitude as a Court Tutor, not as Guru.
+            If no court tutor is employed and the Guru is picked instead, the game still considers the aptitude as a Court Tutor, not as Guru.
           </Tooltip>
         </AptitudeRadioSelect>
         Traits:
