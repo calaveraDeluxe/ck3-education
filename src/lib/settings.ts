@@ -17,6 +17,7 @@ type Settings = {
   visitsUniversity: boolean;
   estateHasEducationHall: boolean;
   hasLegitimacyLegacyDieuEtMonDroit: boolean;
+  hasCourtGovernmentMonasticHolyOrder: boolean;
 
   hasEducator: boolean;
   educatorIntellectTrait: Trait | undefined;
@@ -61,6 +62,7 @@ const defaultSettings: Readonly<Settings> = {
   visitsUniversity: false,
   estateHasEducationHall: false,
   hasLegitimacyLegacyDieuEtMonDroit: false,
+  hasCourtGovernmentMonasticHolyOrder: false,
 
   hasEducator: false,
   educatorIntellectTrait: undefined,

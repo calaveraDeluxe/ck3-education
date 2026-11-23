@@ -49,9 +49,10 @@ type ChildSettingsProps =
   & ValueAndSetter<"childAffinity", Affinity>
   & ValueAndSetter<"visitsUniversity", boolean>
   & ValueAndSetter<"estateHasEducationHall", boolean>
-  & ValueAndSetter<"hasLegitimacyLegacyDieuEtMonDroit", boolean>;
+  & ValueAndSetter<"hasLegitimacyLegacyDieuEtMonDroit", boolean>
+  & ValueAndSetter<"hasCourtGovernmentMonasticHolyOrder", boolean>;
 
-function ChildSettings({
+export function ChildSettings({
   childEducationFocusSkill,
   setChildEducationFocusSkill,
   childIntellectTrait,
@@ -82,6 +83,8 @@ function ChildSettings({
   setEstateHasEducationHall,
   hasLegitimacyLegacyDieuEtMonDroit,
   setHasLegitimacyLegacyDieuEtMonDroit,
+  hasCourtGovernmentMonasticHolyOrder,
+  setHasCourtGovernmentMonasticHolyOrder
 }: ChildSettingsProps): React.ReactNode {
   return <div className="SettingsSection SettingsSection--open">
     <div className='SettingsSection-Header'>
@@ -105,6 +108,15 @@ function ChildSettings({
         options={[Modifier.SpecialTutelage]}
         value={childHasSpecialTutelageModifier}
         toggle={toggleChildHasSpecialTutelageModifier} />
+
+      <Checkbox value={hasCourtGovernmentMonasticHolyOrder} setter={setHasCourtGovernmentMonasticHolyOrder}>
+        The court the child is at has the government type "Monastic Holy Order"
+        <Checkbox.ContentOutsideLabel>
+          <SettingsTooltip wikiPath='Religion#Monastic_orders'>
+            <div>Does the court the child is at have the government type "Monastic Holy Order"?</div>
+          </SettingsTooltip>
+        </Checkbox.ContentOutsideLabel>
+      </Checkbox>
 
       <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
         Child visits University
@@ -171,5 +183,3 @@ function ChildSettings({
     </div>
   </div>;
 }
-
-export default memo(ChildSettings);

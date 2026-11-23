@@ -33,6 +33,9 @@
 - check that the order of effects is the same as in game; this is relevant for e.g. Beacon of Learning
 - In some places variables/fields have a type of Skill/Trait where we know more precisly what Skills/Traits can be selected
 
+- check all places where `education_point_acquisition_effect` is called in addition to `on_birthday_childhood`
+- Child visits University: Tooltip talks about the realm of the guardian - check if game checks for guardian or for ward
+
 ---------------------------------
 
 
@@ -57,6 +60,11 @@ on_birthday // in common/on_action/birthday.txt
           diplomacy_education_better_outcomes (set by tradition: Charismatic)
           martial_education_worse_outcomes (set by tradition: Intensive Farming, Agrarian)
         court_tutor_education_boost_effect
+        monastic_education_boost_effect
+          if government_has_flag = government_is_monastic_holy_order
+            if has_focus = education_stewardship
+            if has_focus = education_learning
+        if(Stewardship | Intrigue | Diplomacy) domicile_education_bonus_effect
         // Check of education_[education_type]_variable to determine Skill level
   on_birthday_childhood
     on_birthday_education_events
