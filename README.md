@@ -33,7 +33,9 @@
 - In some places variables/fields have a type of Skill/Trait where we know more precisly what Skills/Traits can be selected
 
 - check all places where `education_point_acquisition_effect` is called in addition to `on_birthday_childhood`
-- Child visits University: Tooltip talks about the realm of the guardian - check if game checks for guardian or for ward
+
+- Icons:
+  - university -> https://ck3.paradoxwikis.com/Special_districts#Universities
 
 ---------------------------------
 

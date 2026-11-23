@@ -122,7 +122,7 @@ export function ChildSettings({
         Child visits University
         <Checkbox.ContentOutsideLabel>
           <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
-            <div>Does the Guardian have a University building in their realm?</div>
+            <div>Does the child have the "Studying At University" modifier?</div>
           </SettingsTooltip>
         </Checkbox.ContentOutsideLabel>
       </Checkbox>
