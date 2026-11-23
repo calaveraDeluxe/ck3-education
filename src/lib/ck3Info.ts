@@ -52,18 +52,20 @@ export enum Modifier {
   Learning1 = 1,
   Learning2,
   SpecialTutelage,
+  StudyingAtUniversity,
 }
 
 export const modifierToIcon = new Map<Modifier, string>();
 modifierToIcon.set(Modifier.Learning1, modifierIcons.learning_positive);
 modifierToIcon.set(Modifier.Learning2, modifierIcons.learning_positive);
 modifierToIcon.set(Modifier.SpecialTutelage, modifierIcons.learning_positive);
+modifierToIcon.set(Modifier.StudyingAtUniversity, modifierIcons.learning_positive);
 
 export const modifierToName = new Map<Modifier, string>();
 modifierToName.set(Modifier.Learning1, "Learning 1");
 modifierToName.set(Modifier.Learning2, "Learning 2");
 modifierToName.set(Modifier.SpecialTutelage, "Special Tutelage");
-
+modifierToName.set(Modifier.StudyingAtUniversity, "Studying At University");
 
 export const traitToIcon = new Map<Trait, string>();
 traitToIcon.set(Trait.BadIntellect1, traitIcons.Trait_intellect_bad_1);
