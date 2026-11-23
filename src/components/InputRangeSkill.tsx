@@ -11,7 +11,7 @@ type InputRangeSkillParams = {
 };
 
 export default function InputRangeSkill({ skill, skillValue, setSkillValue, children }: InputRangeSkillParams): React.ReactNode {
-  return <InputRangeInt value={skillValue} setter={setSkillValue} min={0} max={80}>
+  return <InputRangeInt value={skillValue} onChange={setSkillValue} min={0} max={80}>
     <img className="Icon Icon--sm" src={skillToIcon.get(skill)}></img>{skillValue} {children}
   </InputRangeInt>;
 }

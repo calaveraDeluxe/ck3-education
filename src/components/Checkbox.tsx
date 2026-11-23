@@ -12,11 +12,11 @@ function ContentOutsideLabel({ children }: ContentOutsideLabelParams): React.Rea
 
 type CheckboxParams = {
   value: boolean;
-  setter: (v: boolean) => void;
+  onChange: (v: boolean) => void;
   children?: ReactNode;
 };
 
-export function Checkbox({ value, setter, children }: CheckboxParams): React.ReactNode {
+export function Checkbox({ value, onChange, children }: CheckboxParams): React.ReactNode {
   const content: React.ReactNode[] = [];
   const contentOutsideLabel: React.ReactNode[] = [];
 
@@ -30,7 +30,7 @@ export function Checkbox({ value, setter, children }: CheckboxParams): React.Rea
 
   return <div className='Checkbox'>
     <label className='Checkbox-Label'>
-      <input type="checkbox" className='Checkbox-Input' checked={value} onChange={() => setter(!value)} />
+      <input type="checkbox" className='Checkbox-Input' checked={value} onChange={() => onChange(!value)} />
       {content}
     </label>
     {contentOutsideLabel}

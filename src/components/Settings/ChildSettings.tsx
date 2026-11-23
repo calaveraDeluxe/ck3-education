@@ -109,7 +109,7 @@ export function ChildSettings({
         value={childHasSpecialTutelageModifier}
         toggle={toggleChildHasSpecialTutelageModifier} />
 
-      <Checkbox value={hasCourtGovernmentMonasticHolyOrder} setter={setHasCourtGovernmentMonasticHolyOrder}>
+      <Checkbox value={hasCourtGovernmentMonasticHolyOrder} onChange={setHasCourtGovernmentMonasticHolyOrder}>
         The court the child is at has the government type "Monastic Holy Order"
         <Checkbox.ContentOutsideLabel>
           <SettingsTooltip wikiPath='Religion#Monastic_orders'>
@@ -118,7 +118,7 @@ export function ChildSettings({
         </Checkbox.ContentOutsideLabel>
       </Checkbox>
 
-      <Checkbox value={visitsUniversity} setter={setVisitsUniversity}>
+      <Checkbox value={visitsUniversity} onChange={setVisitsUniversity}>
         Child visits University
         <Checkbox.ContentOutsideLabel>
           <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
@@ -127,14 +127,14 @@ export function ChildSettings({
         </Checkbox.ContentOutsideLabel>
       </Checkbox>
 
-      <Checkbox value={hasKinLegacyStudiousYouth} setter={setHasKinLegacyStudiousYouth}>
+      <Checkbox value={hasKinLegacyStudiousYouth} onChange={setHasKinLegacyStudiousYouth}>
         Child's dynasty has the "Studious Youth" legacy <Icon icon='Kin_legacy_track' size="sm" type='legacyTrack' />
         <SettingsTooltip wikiPath='Dynasty#Kin'>
           <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} setter={setHasLegitimacyLegacyDieuEtMonDroit}>
+      <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} onChange={setHasLegitimacyLegacyDieuEtMonDroit}>
         Child's dynasty has the "Dieu et Mon Droit" (God and my right) legacy <Icon icon='Legitimacy_legacy_track' size="sm" type='legacyTrack' />
         <SettingsTooltip wikiPath='Dynasty#Legitimacy' requiresDlc='LegendsOfTheDead'>
           <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>
@@ -142,7 +142,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={hasCultureTraditionCharismatic} setter={setHasCultureTraditionCharismatic}>
+      <Checkbox value={hasCultureTraditionCharismatic} onChange={setHasCultureTraditionCharismatic}>
         Child's culture has the "Charismatic" tradition <Icon icon='Tradition_Social_Charismatic_(Welcoming)' size='lg' type='tradition' />
         <SettingsTooltip wikiPath='Traditions#Charismatic'>
           <div>Does the childs culture have the cultural tradition "Charismatic"?</div>
@@ -150,7 +150,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={hasCultureTraditionAgrarian} setter={setHasCultureTraditionAgrarian}>
+      <Checkbox value={hasCultureTraditionAgrarian} onChange={setHasCultureTraditionAgrarian}>
         Child's culture has the "Agrarian" tradition <Icon icon='Tradition_Realm_Agrarian' size='lg' type='tradition' />
         <SettingsTooltip wikiPath='Traditions#Agrarian'>
           <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
@@ -158,7 +158,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={childHasCultureTraditionFamilyEntrepreneurship} setter={setChildHasCultureTraditionFamilyEntrepreneurship}>
+      <Checkbox value={childHasCultureTraditionFamilyEntrepreneurship} onChange={setChildHasCultureTraditionFamilyEntrepreneurship}>
         Child's culture has the "Family Business" tradition <Icon icon='Tradition_Realm_Family_Business' size='lg' type='tradition' />
         <SettingsTooltip wikiPath='Traditions#Family_Business'>
           <div>Does the childs culture have the cultural tradition "Family Business"?</div>
@@ -166,7 +166,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={childReligionHasSpecialDoctrineAhimsa} setter={setChildReligionHasSpecialDoctrineAhimsa}>
+      <Checkbox value={childReligionHasSpecialDoctrineAhimsa} onChange={setChildReligionHasSpecialDoctrineAhimsa}>
         Child's religion has the special doctrine "Ahimsa" <Icon icon='Special_doctrine_holy_blessing' size='sm' type='legacyTrack' />
         <SettingsTooltip wikiPath='Dharmic_religions#Jainism'>
           <div>Does the childs religion have the special tradition "Ahimsa"?</div>
@@ -174,7 +174,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={estateHasEducationHall} setter={setEstateHasEducationHall}>
+      <Checkbox value={estateHasEducationHall} onChange={setEstateHasEducationHall}>
         Child's Parent/Liege Estate has the "Education Hall" upgrade <Icon icon='Domicile_building_library' size='sm' type='legacyTrack' />
         <SettingsTooltip wikiPath='Estate#Villa' requiresDlc='RoadsToPower'>
           <div>Does the parents estate have the "Education Hall" upgrade?</div>

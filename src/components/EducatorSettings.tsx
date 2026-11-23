@@ -49,7 +49,7 @@ export function EducatorSettings({
 }: EducatorSettingsProps): React.ReactNode {
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasEducator })}>
     <div className='SettingsSection-Header'>
-      <Checkbox value={hasEducator} setter={setHasEducator}>
+      <Checkbox value={hasEducator} onChange={setHasEducator}>
         <span>Educator</span>
       </Checkbox>
     </div>
@@ -60,7 +60,7 @@ export function EducatorSettings({
         <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
         <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
 
-        <Checkbox value={educatorHasCulturalTraditionStoryteller} setter={setEducatorHasCulturalTraditionStoryteller}>
+        <Checkbox value={educatorHasCulturalTraditionStoryteller} onChange={setEducatorHasCulturalTraditionStoryteller}>
           Educator culture has the "Storytellers" tradition <Icon icon='Tradition_Social_Storytellers' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Storytellers'>
@@ -69,7 +69,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCulturalTraditionNobleAdoption} setter={setEducatorHasCulturalTraditionNobleAdoption}>
+        <Checkbox value={educatorHasCulturalTraditionNobleAdoption} onChange={setEducatorHasCulturalTraditionNobleAdoption}>
           Educator culture has the "Noble Adoption" tradition <Icon icon='Tradition_Social_Noble_Adoption' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Noble_Adoption'>
@@ -78,7 +78,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCulturalTraditionDynasticPragmatism} setter={setEducatorHasCulturalTraditionDynasticPragmatism}>
+        <Checkbox value={educatorHasCulturalTraditionDynasticPragmatism} onChange={setEducatorHasCulturalTraditionDynasticPragmatism}>
           Educator culture has the "Dynastic Pragmatism" tradition
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Dynastic_Pragmatism' requiresDlc='AllUnderHeaven'>
@@ -87,7 +87,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCulturalTraditionNorthernStories} setter={setEducatorHasCulturalTraditionNorthernStories}>
+        <Checkbox value={educatorHasCulturalTraditionNorthernStories} onChange={setEducatorHasCulturalTraditionNorthernStories}>
           Educator culture has the "Northern Stories" tradition <Icon icon='Tradition_Social_Northern_Stories' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Northern_Stories' requiresDlc='NorthernLords'>
@@ -96,7 +96,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHouseHasAttributeService} setter={setEducatorHouseHasAttributeService}>
+        <Checkbox value={educatorHouseHasAttributeService} onChange={setEducatorHouseHasAttributeService}>
           Educator house has the "Service" attribute <Icon icon='Family_attribute_Service' size='sm' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Sōryō#Service' requiresDlc='AllUnderHeaven'>
@@ -105,7 +105,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCultureTraditionBeaconOfLearning} setter={setEducatorHasCultureTraditionBeaconOfLearning}>
+        <Checkbox value={educatorHasCultureTraditionBeaconOfLearning} onChange={setEducatorHasCultureTraditionBeaconOfLearning}>
           Guardian culture has the "Beacon of Learning" tradition <Icon icon='Tradition_Social_Beacon_of_Learning' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Beacon_of_Learning' requiresDlc='LegacyOfPersia'>

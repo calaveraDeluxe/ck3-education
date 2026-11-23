@@ -22,7 +22,7 @@ export function CourtTutorSettings({
 }: CourtTutorSettingsProps): React.ReactNode {
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasCourtTutor })}>
     <div className='SettingsSection-Header'>
-      <Checkbox value={hasCourtTutor} setter={setHasCourtTutor}>
+      <Checkbox value={hasCourtTutor} onChange={setHasCourtTutor}>
         <span>Court Tutor / Guru</span>
       </Checkbox>
       <Tooltip>

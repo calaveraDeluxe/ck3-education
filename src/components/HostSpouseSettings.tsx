@@ -44,7 +44,7 @@ export function HostSpouseSettings({
 }: HostSpouseSettingsProps): React.ReactNode {
   return <div className={cl("SettingsSection", { "SettingsSection--open": hostHasSpouse })}>
     <div className='SettingsSection-Header'>
-      <Checkbox value={hostHasSpouse} setter={setHostHasSpouse}>
+      <Checkbox value={hostHasSpouse} onChange={setHostHasSpouse}>
         <span>Host Spouse</span>
       </Checkbox>
       <Tooltip>
@@ -53,16 +53,16 @@ export function HostSpouseSettings({
     </div>
     {hostHasSpouse &&
       <div className="SettingsSection-Body">
-        <Checkbox value={spouseIsParentOfChild} setter={setSpouseIsParentOfChild}>Spouse is parent of child</Checkbox>
-        <Checkbox value={spousesSpouseIsParentOfChild} setter={setSpousesSpouseIsParentOfChild}>Spouse's spouse is parent of child</Checkbox>
-        <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
-        <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
+        <Checkbox value={spouseIsParentOfChild} onChange={setSpouseIsParentOfChild}>Spouse is parent of child</Checkbox>
+        <Checkbox value={spousesSpouseIsParentOfChild} onChange={setSpousesSpouseIsParentOfChild}>Spouse's spouse is parent of child</Checkbox>
+        <InputRangeInt value={spouseOpinionOfChild} onChange={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
+        <InputRangeInt value={spouseOpinionOfLiege} onChange={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
         Traits:
         <TraitRadio options={[Trait.Scholar]} value={spouseScholarTrait} toggle={toggleSpouseScholarTrait}></TraitRadio>
         Character Modifiers:
         <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={spouseLearningCharacterModifier} toggle={toggleSpouseLearningCharacterModifier}></ModifierRadio>
         <InputRangeSkill skill={Skill.Learning} setSkillValue={setSpouseLearningSkill} skillValue={spouseLearningSkill}>Spouse learning skill</InputRangeSkill>
-        <Checkbox value={spouseIsPerformingPatronageTask} setter={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
+        <Checkbox value={spouseIsPerformingPatronageTask} onChange={setSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
       </div>
     }
   </div>;
