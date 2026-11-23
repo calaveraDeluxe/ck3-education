@@ -13,10 +13,10 @@ import cl from "classnames";
 type HostSpouseSettingsProps =
   & ValueAndSetter<"hostHasSpouse", boolean>
   & ValueAndSetter<"spouseIsParentOfChild", boolean>
+  & ValueAndSetter<"spousesSpouseIsParentOfChild", boolean>
   & ValueAndSetter<"spouseOpinionOfChild", number>
   & ValueAndSetter<"spouseOpinionOfLiege", number>
   & ValueAndSetter<"spouseOpinionOfLiege", number>
-  & ValueAndSetter<"playerCharacterIsParentOfChild", boolean>
   & ValueAndToggle<"spouseScholarTrait", Trait | undefined, Trait>
   & ValueAndToggle<"spouseLearningCharacterModifier", Modifier | undefined, Modifier>
   & ValueAndSetter<"spouseLearningSkill", number>
@@ -27,12 +27,12 @@ export function HostSpouseSettings({
   setHostHasSpouse,
   spouseIsParentOfChild,
   setSpouseIsParentOfChild,
+  spousesSpouseIsParentOfChild,
+  setSpousesSpouseIsParentOfChild,
   spouseOpinionOfChild,
   setSpouseOpinionOfChild,
   spouseOpinionOfLiege,
   setSpouseOpinionOfLiege,
-  playerCharacterIsParentOfChild,
-  setPlayerCharacterIsParentOfChild,
   spouseScholarTrait,
   toggleSpouseScholarTrait,
   spouseLearningCharacterModifier,
@@ -54,7 +54,7 @@ export function HostSpouseSettings({
     {hostHasSpouse &&
       <div className="SettingsSection-Body">
         <Checkbox value={spouseIsParentOfChild} setter={setSpouseIsParentOfChild}>Spouse is parent of child</Checkbox>
-        <Checkbox value={playerCharacterIsParentOfChild} setter={setPlayerCharacterIsParentOfChild}>Spouse's spouse is parent of child</Checkbox>
+        <Checkbox value={spousesSpouseIsParentOfChild} setter={setSpousesSpouseIsParentOfChild}>Spouse's spouse is parent of child</Checkbox>
         <InputRangeInt value={spouseOpinionOfChild} setter={setSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={spouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
         <InputRangeInt value={spouseOpinionOfLiege} setter={setSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={spouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
         Traits:

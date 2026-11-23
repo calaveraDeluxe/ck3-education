@@ -40,7 +40,7 @@ type Settings = {
   spouseIsParentOfChild: boolean;
   spouseOpinionOfChild: number;
   spouseOpinionOfLiege: number;
-  playerCharacterIsParentOfChild: boolean;
+  spousesSpouseIsParentOfChild: boolean;
   spouseScholarTrait: Trait | undefined;
   spouseLearningCharacterModifier: Modifier | undefined;
   spouseLearningSkill: number;
@@ -85,7 +85,7 @@ const defaultSettings: Readonly<Settings> = {
   spouseIsParentOfChild: false,
   spouseOpinionOfChild: 0,
   spouseOpinionOfLiege: 0,
-  playerCharacterIsParentOfChild: false,
+  spousesSpouseIsParentOfChild: false,
   spouseScholarTrait: undefined,
   spouseLearningCharacterModifier: undefined,
   spouseLearningSkill: 0,

@@ -120,9 +120,9 @@ function childHasEducationFocusTrigger(): boolean {
 
 export function spousePatronage(
   spouseIsParentOfChild: boolean,
+  spousesSpouseIsParentOfChild: boolean,
   spouseOpinionOfChild: number,
   spouseOpinionOfLiege: number,
-  playerCharacterIsParentOfChild: boolean,
   childTraits: Trait[],
   spouseTraits: Trait[],
   spouseCharacterModifiers: Modifier[],
@@ -152,7 +152,7 @@ export function spousePatronage(
   }
 
   const hasBastardTrait = (childTraits.includes(Trait.Bastard) || childTraits.includes(Trait.LegitimizedBastard));
-  if (!spouseIsParentOfChild && playerCharacterIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
+  if (!spouseIsParentOfChild && spousesSpouseIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
     success -= 20;
   }
 
