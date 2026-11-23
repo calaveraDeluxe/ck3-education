@@ -41,6 +41,22 @@
   text-align: center;
 }
 
+.IconRadio {
+  display: flex;
+}
+
+.IconRadio-Option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.7rem;
+  margin-right: 0.25rem;
+}
+
+.IconRadio-Option:last-child {
+  margin-right: 0;
+}
+
 .IconRadio-Button {
   filter: grayscale(1);
   --active-boder-width: 1.5px;
