@@ -150,6 +150,7 @@ function spousePatronage(
   if (spouseOpinionOfChild >= 50) {
     success += 5;
   }
+
   const hasBastardTrait = (childTraits.includes(Trait.Bastard) || childTraits.includes(Trait.LegitimizedBastard));
   if (!isChildOfSpouse && playerCharacterIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
     success -= 20;

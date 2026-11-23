@@ -18,7 +18,6 @@
   - We could ask for all relvant info (Learning skill, taught Skill, Traits, traditions) from the court tutor only if no Guardian is set and then use that info.
 
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
-- When does "Player character is parent of child" have an effect? -> Tooltip if needed
 
 - In bar graphs with many entries (30+), numbers dont align with the bars
   - Put numbers and bars into the same container?
