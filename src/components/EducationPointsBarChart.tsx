@@ -14,8 +14,13 @@ function probabilityMapToEntries(probabilityMap: ProbabilityMap): BarChartEnty[]
   });
 }
 
-export default function EducationPointsBarChart({ probabilityMap }: { probabilityMap: ProbabilityMap; }): React.ReactNode {
+type EducationPointsBarChartProps = {
+  probabilityMap: ProbabilityMap;
+  title: string;
+};
+
+export default function EducationPointsBarChart({ probabilityMap, title }: EducationPointsBarChartProps): React.ReactNode {
   const entries: BarChartEnty[] = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
 
-  return <BarVerticalChart entries={entries} title="Education points at 16th birthday"></BarVerticalChart>;
+  return <BarVerticalChart entries={entries} title={title}></BarVerticalChart>;
 }

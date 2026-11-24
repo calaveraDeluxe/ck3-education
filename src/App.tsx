@@ -137,10 +137,6 @@ function App(): React.ReactNode {
   const spouseTraits = useMemo(() => cleanList([spouseScholarTrait]), [spouseScholarTrait]);
   const spouseCharacterModifiers = useMemo(() => cleanList([spouseLearningCharacterModifier]), [spouseLearningCharacterModifier]);
 
-  const spousePatrongeResult = useMemo(() => {
-    return hostHasSpouse ? spousePatronage(spouseIsParentOfChild, spousesSpouseIsParentOfChild, spouseOpinionOfChild, spouseOpinionOfLiege, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY;
-  }, [childTraits, hostHasSpouse, spouseIsParentOfChild, spousesSpouseIsParentOfChild, spouseCharacterModifiers, spouseIsPerformingPatronageTask, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseTraits]);
-
   const educatorCultureHasFlagBetterWardEducation =
     educatorHasCulturalTraditionStoryteller
     || educatorHasCulturalTraditionNobleAdoption
@@ -151,28 +147,40 @@ function App(): React.ReactNode {
     childHasCultureTraditionFamilyEntrepreneurship
     || childReligionHasSpecialDoctrineAhimsa;
 
+  const wardEducationResult = useMemo(() => {
+    return wardEducation(
+      childEducationFocusSkill,
+      childTraits,
+      childAffinity,
+      childCultureHasFlagBetterStewardshipEducation,
+      hasEducator,
+      educatorTraits,
+      educatorTrainingSkill,
+      educatorLearningSkill,
+      educatorCultureHasFlagBetterWardEducation,
+      educatorHouseHasAttributeService,
+    );
+  }, [childAffinity, childCultureHasFlagBetterStewardshipEducation, childEducationFocusSkill, childTraits, educatorCultureHasFlagBetterWardEducation, educatorHouseHasAttributeService, educatorLearningSkill, educatorTrainingSkill, educatorTraits, hasEducator]);
+
+  const cultureTraditionBeaconOfLearningResult = useMemo(() => {
+    return hasEducator && educatorHasCultureTraditionBeaconOfLearning ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY;
+  }, [educatorHasCultureTraditionBeaconOfLearning, hasEducator]);
+
+  const spousePatrongeResult = useMemo(() => {
+    return hostHasSpouse ? spousePatronage(spouseIsParentOfChild, spousesSpouseIsParentOfChild, spouseOpinionOfChild, spouseOpinionOfLiege, childTraits, spouseTraits, spouseCharacterModifiers, spouseLearningSkill, spouseIsPerformingPatronageTask) : PROBABILITY_MAP_IDENTITY;
+  }, [childTraits, hostHasSpouse, spouseIsParentOfChild, spousesSpouseIsParentOfChild, spouseCharacterModifiers, spouseIsPerformingPatronageTask, spouseLearningSkill, spouseOpinionOfChild, spouseOpinionOfLiege, spouseTraits]);
+
   const [probabilities, quantizedProbabilities] = useMemo(() => {
     const probabilities = [
-      wardEducation(
-        childEducationFocusSkill,
-        childTraits,
-        childAffinity,
-        childCultureHasFlagBetterStewardshipEducation,
-        hasEducator,
-        educatorTraits,
-        educatorTrainingSkill,
-        educatorLearningSkill,
-        educatorCultureHasFlagBetterWardEducation,
-        educatorHouseHasAttributeService,
-      ),
-      // FIXME: results_of_patronage_spouse_education_points_effect
+      wardEducationResult,
       visitsUniversity ? university() : PROBABILITY_MAP_IDENTITY,
       hasKinLegacyStudiousYouth ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
-      hasEducator && educatorHasCultureTraditionBeaconOfLearning ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
+      cultureTraditionBeaconOfLearningResult,
       hasCultureTraditionCharismatic ? culturalTraditionCharismatic(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
       hasCultureTraditionAgrarian ? culturalTraditionAgrarian(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
       hasCourtTutor ? courtTutor(childEducationFocusSkill, courtTutorAptitude, courtTutorTraits, childCharacterModifiers) : PROBABILITY_MAP_IDENTITY,
       hasCourtGovernmentMonasticHolyOrder ? monasticEducation(childEducationFocusSkill) : PROBABILITY_MAP_IDENTITY,
+      // FIXME: results_of_patronage_spouse_education_points_effect
       spousePatrongeResult,
     ].reduce(merge, PROBABILITY_MAP_IDENTITY);
 
@@ -180,30 +188,39 @@ function App(): React.ReactNode {
     quantizedProbabilities = educationLevel5(quantizedProbabilities, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit);
 
     return [probabilities, quantizedProbabilities];
-  }, [childEducationFocusSkill, childTraits, childAffinity, childCultureHasFlagBetterStewardshipEducation, hasEducator, educatorTraits, educatorTrainingSkill, educatorLearningSkill, educatorCultureHasFlagBetterWardEducation, educatorHouseHasAttributeService, visitsUniversity, hasKinLegacyStudiousYouth, educatorHasCultureTraditionBeaconOfLearning, hasCultureTraditionCharismatic, hasCultureTraditionAgrarian, hasCourtTutor, courtTutorAptitude, courtTutorTraits, childCharacterModifiers, hasCourtGovernmentMonasticHolyOrder, spousePatrongeResult, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit]);
-
+  }, [wardEducationResult, visitsUniversity, hasKinLegacyStudiousYouth, cultureTraditionBeaconOfLearningResult, hasCultureTraditionCharismatic, childEducationFocusSkill, hasCultureTraditionAgrarian, hasCourtTutor, courtTutorAptitude, courtTutorTraits, childCharacterModifiers, hasCourtGovernmentMonasticHolyOrder, spousePatrongeResult, estateHasEducationHall, hasLegitimacyLegacyDieuEtMonDroit]);
 
   return (
     <Row>
       <Column sticky>
         <Row>
           <Column>
-            <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill}></EducationLevelTable>
+            <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill} />
           </Column>
         </Row>
         <Row>
           <Column>
-            <EducationLevelBarChart probabilityMap={quantizedProbabilities}></EducationLevelBarChart>
+            <EducationLevelBarChart probabilityMap={quantizedProbabilities} />
           </Column>
         </Row>
         <Row>
           <Column>
-            <EducationLevelSegmentChart probabilityMap={quantizedProbabilities}></EducationLevelSegmentChart>
+            <EducationLevelSegmentChart probabilityMap={quantizedProbabilities} />
           </Column>
         </Row>
         <Row>
           <Column>
-            <EducationPointsBarChart probabilityMap={probabilities}></EducationPointsBarChart>
+            <EducationPointsBarChart probabilityMap={probabilities} title="Education points at 16th birthday" />
+          </Column>
+        </Row>
+        <Row>
+          <Column>
+            <EducationPointsBarChart probabilityMap={wardEducationResult} title="Ward Education Result" />
+          </Column>
+        </Row>
+        <Row>
+          <Column>
+            <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge Result" />
           </Column>
         </Row>
       </Column>
