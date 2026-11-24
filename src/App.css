@@ -20,7 +20,7 @@
 .BarChartVertical-Bars {
   display: flex;
   align-items: end;
-  gap: 0.5rem;
+  gap: 0.25rem;
   height: 120px;
 }
 
@@ -33,12 +33,13 @@
 
 .BarChartVertical-Legends {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;
 }
 
 .BarChartVertical-Legend {
   width: 1rem;
   text-align: center;
+  font-size: 0.8rem;
 }
 
 .IconRadio {
