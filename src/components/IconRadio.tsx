@@ -15,8 +15,8 @@ export default function IconRadio<T extends number>({ options, value, toggle, tr
     {options.map(trait => {
       const classes = cl({ "IconRadio-Button": true, "IconRadio-Button--active": value === trait });
       const title = translations.get(trait);
-      return <div className="IconRadio-Option" onClick={() => toggle(trait)}>
-        <img key={trait} title={title} className={classes} src={icons.get(trait) || traitIcons.Trait_fickle} />
+      return <div key={trait} className="IconRadio-Option" onClick={() => toggle(trait)}>
+        <img title={title} className={classes} src={icons.get(trait) || traitIcons.Trait_fickle} />
         <div className="IconRadio-Label">{title}</div>
       </div>;
     })}
