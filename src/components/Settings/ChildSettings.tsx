@@ -48,7 +48,7 @@ export function ChildSettings(): React.ReactNode {
   const [childReligionHasSpecialDoctrineAhimsa, setChildReligionHasSpecialDoctrineAhimsa] = useAtom($childReligionHasSpecialDoctrineAhimsa);
   const [childDynastyHasKinLegacyStudiousYouth, setChildDynastyHasKinLegacyStudiousYouth] = useAtom($childDynastyHasKinLegacyStudiousYouth);
   const [childEducationAffinity, setChildEducationAffinity] = useAtom($childEducationAffinity);
-  const [childModifierStudyingAtUniversity, setChildModifierStudyingAtUniversity] = useAtom($childModifierStudyingAtUniversity);
+  const [childModifierStudyingAtUniversity, setChildModifierStudyingAtUniversity] = useToggleAtom($childModifierStudyingAtUniversity);
   const [estateHasEducationHall, setEstateHasEducationHall] = useAtom($childEstateHasEducationHall);
   const [childDynastyHasLegitimacyLegacyDieuEtMonDroit, setChildDynastyHasLegitimacyLegacyDieuEtMonDroit] = useAtom($childDynastyHasLegitimacyLegacyDieuEtMonDroit);
   const [childCourtHasGovernmentMonasticHolyOrder, setChildCourtHasGovernmentMonasticHolyOrder] = useAtom($childCourtHasGovernmentMonasticHolyOrder);

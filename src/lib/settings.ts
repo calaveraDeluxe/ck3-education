@@ -35,7 +35,7 @@ export type Settings = {
   hasCourtTutor: boolean;
   courtTutorAptitude: Aptitude;
   courtTutorConfucianEducationTrait: Trait | undefined;
-  childHasSpecialTutelageModifier: Modifier | undefined;
+  childModifierSpecialTutelage: Modifier | undefined;
 
   hostHasSpouse: boolean;
   hostSpouseIsParentOfChild: boolean;
@@ -80,7 +80,7 @@ const defaultSettings: Readonly<Settings> = {
   hasCourtTutor: false,
   courtTutorAptitude: Aptitude.Terrible,
   courtTutorConfucianEducationTrait: undefined,
-  childHasSpecialTutelageModifier: undefined,
+  childModifierSpecialTutelage: undefined,
 
   hostHasSpouse: false,
   hostSpouseIsParentOfChild: false,

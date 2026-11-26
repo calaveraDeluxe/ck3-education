@@ -10,7 +10,7 @@ import { monasticEducation } from "../education/monasticEducation";
 import { spousePatronage } from "../education/spousePatronage";
 import { university } from "../education/university";
 import { wardEducation } from "../education/wardEducation";
-import { Affinity, Modifier, Skill } from "../lib/ck3Info";
+import { Affinity, Skill } from "../lib/ck3Info";
 import { merge, PROBABILITY_MAP_IDENTITY } from "../lib/probability";
 import { debouncedSaveSettingsToFragment, loadSettingsFromFragment, Settings } from "../lib/settings";
 
@@ -34,8 +34,8 @@ export const $childIntellectTrait = atom(loadedSettings.childIntellectTrait);
 export const $childWisdomTrait = atom(loadedSettings.childWisdomTrait);
 export const $childInbredTrait = atom(loadedSettings.childInbredTrait);
 export const $childBastardTrait = atom(loadedSettings.childBastardTrait);
-export const $childModifierSpecialTutelage = atom<Modifier>();
-export const $childModifierStudyingAtUniversity = atom<Modifier>();
+export const $childModifierSpecialTutelage = atom(loadedSettings.childModifierSpecialTutelage);
+export const $childModifierStudyingAtUniversity = atom(loadedSettings.childModifierStudyingAtUniversity);
 export const $childCultureHasTraditionCharismatic = atom(loadedSettings.childCultureHasTraditionCharismatic);
 export const $childCultureHasTraditionAgrarian = atom(loadedSettings.childCultureHasTraditionAgrarian);
 export const $childCultureHasTraditionFamilyEntrepreneurship = atom(loadedSettings.childCultureHasTraditionFamilyEntrepreneurship);
@@ -159,7 +159,7 @@ const $settings = atom<Settings>(get => {
     childWisdomTrait: get($childWisdomTrait),
     childInbredTrait: get($childInbredTrait),
     childBastardTrait: get($childBastardTrait),
-    childHasSpecialTutelageModifier: get($childModifierSpecialTutelage),
+    childModifierSpecialTutelage: get($childModifierSpecialTutelage),
     childCultureHasTraditionCharismatic: get($childCultureHasTraditionCharismatic),
     childCultureHasTraditionAgrarian: get($childCultureHasTraditionAgrarian),
     childCultureHasTraditionFamilyEntrepreneurship: get($childCultureHasTraditionFamilyEntrepreneurship),
