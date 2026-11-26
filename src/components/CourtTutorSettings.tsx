@@ -1,25 +1,19 @@
-import { Aptitude, Trait } from "../lib/ck3Info";
+import cl from "classnames";
+import { useAtom } from "jotai";
+import { Trait } from "../lib/ck3Info";
+import { useToggleAtom } from "../lib/useToggleState";
+import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $hasCourtTutor } from "../store/store";
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
 import { Checkbox } from "./Checkbox";
-import { ValueAndSetter, ValueAndToggle } from "./common-types";
 import Tooltip from "./Tooltip";
-import cl from "classnames";
 import TraitRadio from "./TraitRadio";
 
 
-type CourtTutorSettingsProps =
-  ValueAndSetter<"hasCourtTutor", boolean>
-  & ValueAndSetter<"courtTutorAptitude", Aptitude>
-  & ValueAndToggle<"courtTutorConfucianEducationTrait", Trait | undefined, Trait>;
+export function CourtTutorSettings(): React.ReactNode {
+  const [hasCourtTutor, setHasCourtTutor] = useAtom($hasCourtTutor);
+  const [courtTutorAptitude, setCourtTutorAptitude] = useAtom($courtTutorAptitude);
+  const [courtTutorConfucianEducationTrait, toggleCourtTutorConfucianEducationTrait] = useToggleAtom($courtTutorConfucianEducationTrait);
 
-export function CourtTutorSettings({
-  hasCourtTutor,
-  setHasCourtTutor,
-  courtTutorAptitude,
-  setCourtTutorAptitude,
-  courtTutorConfucianEducationTrait,
-  toggleCourtTutorConfucianEducationTrait,
-}: CourtTutorSettingsProps): React.ReactNode {
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasCourtTutor })}>
     <div className='SettingsSection-Header'>
       <Checkbox value={hasCourtTutor} onChange={setHasCourtTutor}>

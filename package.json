@@ -11,10 +11,13 @@
   },
   "dependencies": {
     "classnames": "^2.5.1",
+    "immer": "^11.2.10",
+    "jotai": "^3.0.2",
     "lodash": "^4.17.21",
     "lzutf8": "^0.6.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@calaveradeluxe/eslint-config-shared": "^1.0.5",

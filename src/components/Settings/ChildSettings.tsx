@@ -1,14 +1,16 @@
+import { useAtom } from "jotai";
 import { memo } from "react";
-
+import { Affinity, Modifier, Skill, Trait } from "../../lib/ck3Info";
+import { useToggleAtom } from "../../lib/useToggleState";
+import { $childBastardTrait, $childCourtHasGovernmentMonasticHolyOrder, $childCultureHasTraditionAgrarian, $childCultureHasTraditionCharismatic, $childCultureHasTraditionFamilyEntrepreneurship, $childDynastyHasKinLegacyStudiousYouth, $childDynastyHasLegitimacyLegacyDieuEtMonDroit, $childEducationAffinity, $childEducationFocusSkill, $childEstateHasEducationHall, $childInbredTrait, $childIntellectTrait, $childModifierSpecialTutelage, $childModifierStudyingAtUniversity, $childReligionHasSpecialDoctrineAhimsa, $childWisdomTrait } from "../../store/store";
 import { Checkbox } from "../Checkbox";
-import SkillRadio from "../SkillRadio";
-import TraitRadio from "../TraitRadio";
-import Tooltip from "../Tooltip";
 import Icon from "../Icon";
-import { Trait, Affinity, Skill, Modifier } from "../../lib/ck3Info";
-import { ValueAndSetter, ValueAndToggle } from "../common-types";
-import { SettingsTooltip } from "../SettingsTooltip";
 import ModifierRadio from "../ModifierRadio";
+import { SettingsTooltip } from "../SettingsTooltip";
+import SkillRadio from "../SkillRadio";
+import Tooltip from "../Tooltip";
+import TraitRadio from "../TraitRadio";
+
 
 const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
 const childIntellectTraitOptions = [Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3];
@@ -33,59 +35,24 @@ const AffinityRadio = memo(function ({ childAffinity, setChildAffinity }: Affini
   </div>;
 });
 
+export function ChildSettings(): React.ReactNode {
+  const [childEducationFocusSkill, setChildEducationFocusSkill] = useAtom($childEducationFocusSkill);
+  const [childIntellectTrait, toggleChildIntellectTrait] = useToggleAtom($childIntellectTrait);
+  const [childWisdomTrait, toggleChildWisdomTrait] = useToggleAtom($childWisdomTrait);
+  const [childInbredTrait, toggleChildInbredTrait] = useToggleAtom($childInbredTrait);
+  const [childBastardTrait, toggleChildBastardTrait] = useToggleAtom($childBastardTrait);
+  const [childModifierSpecialTutelage, toggleChildModifierSpecialTutelage] = useToggleAtom($childModifierSpecialTutelage);
+  const [childCultureHasTraditionCharismatic, setChildCultureHasTraditionCharismatic] = useAtom($childCultureHasTraditionCharismatic);
+  const [childCultureHasTraditionAgrarian, setChildCultureHasTraditionAgrarian] = useAtom($childCultureHasTraditionAgrarian);
+  const [childCultureHasTraditionFamilyEntrepreneurship, setChildCultureHasTraditionFamilyEntrepreneurship] = useAtom($childCultureHasTraditionFamilyEntrepreneurship);
+  const [childReligionHasSpecialDoctrineAhimsa, setChildReligionHasSpecialDoctrineAhimsa] = useAtom($childReligionHasSpecialDoctrineAhimsa);
+  const [childDynastyHasKinLegacyStudiousYouth, setChildDynastyHasKinLegacyStudiousYouth] = useAtom($childDynastyHasKinLegacyStudiousYouth);
+  const [childEducationAffinity, setChildEducationAffinity] = useAtom($childEducationAffinity);
+  const [childModifierStudyingAtUniversity, setChildModifierStudyingAtUniversity] = useAtom($childModifierStudyingAtUniversity);
+  const [estateHasEducationHall, setEstateHasEducationHall] = useAtom($childEstateHasEducationHall);
+  const [childDynastyHasLegitimacyLegacyDieuEtMonDroit, setChildDynastyHasLegitimacyLegacyDieuEtMonDroit] = useAtom($childDynastyHasLegitimacyLegacyDieuEtMonDroit);
+  const [childCourtHasGovernmentMonasticHolyOrder, setChildCourtHasGovernmentMonasticHolyOrder] = useAtom($childCourtHasGovernmentMonasticHolyOrder);
 
-type ChildSettingsProps =
-  & ValueAndSetter<"childEducationFocusSkill", Skill>
-  & ValueAndToggle<"childIntellectTrait", Trait | undefined, Trait>
-  & ValueAndToggle<"childWisdomTrait", Trait | undefined, Trait>
-  & ValueAndToggle<"childInbredTrait", Trait | undefined, Trait>
-  & ValueAndToggle<"childBastardTrait", Trait | undefined, Trait>
-  & ValueAndToggle<"childHasSpecialTutelageModifier", Modifier | undefined, Modifier>
-  & ValueAndSetter<"hasCultureTraditionCharismatic", boolean>
-  & ValueAndSetter<"hasCultureTraditionAgrarian", boolean>
-  & ValueAndSetter<"childHasCultureTraditionFamilyEntrepreneurship", boolean>
-  & ValueAndSetter<"childReligionHasSpecialDoctrineAhimsa", boolean>
-  & ValueAndSetter<"hasKinLegacyStudiousYouth", boolean>
-  & ValueAndSetter<"childAffinity", Affinity>
-  & ValueAndSetter<"visitsUniversity", boolean>
-  & ValueAndSetter<"estateHasEducationHall", boolean>
-  & ValueAndSetter<"hasLegitimacyLegacyDieuEtMonDroit", boolean>
-  & ValueAndSetter<"hasCourtGovernmentMonasticHolyOrder", boolean>;
-
-export function ChildSettings({
-  childEducationFocusSkill,
-  setChildEducationFocusSkill,
-  childIntellectTrait,
-  toggleChildIntellectTrait,
-  childWisdomTrait,
-  toggleChildWisdomTrait,
-  childInbredTrait,
-  toggleChildInbredTrait,
-  childBastardTrait,
-  toggleChildBastardTrait,
-  childHasSpecialTutelageModifier,
-  toggleChildHasSpecialTutelageModifier,
-  hasCultureTraditionCharismatic,
-  setHasCultureTraditionCharismatic,
-  hasCultureTraditionAgrarian,
-  setHasCultureTraditionAgrarian,
-  childHasCultureTraditionFamilyEntrepreneurship,
-  setChildHasCultureTraditionFamilyEntrepreneurship,
-  childReligionHasSpecialDoctrineAhimsa,
-  setChildReligionHasSpecialDoctrineAhimsa,
-  hasKinLegacyStudiousYouth,
-  setHasKinLegacyStudiousYouth,
-  childAffinity,
-  setChildAffinity,
-  visitsUniversity,
-  setVisitsUniversity,
-  estateHasEducationHall,
-  setEstateHasEducationHall,
-  hasLegitimacyLegacyDieuEtMonDroit,
-  setHasLegitimacyLegacyDieuEtMonDroit,
-  hasCourtGovernmentMonasticHolyOrder,
-  setHasCourtGovernmentMonasticHolyOrder
-}: ChildSettingsProps): React.ReactNode {
   return <div className="SettingsSection SettingsSection--open">
     <div className='SettingsSection-Header'>
       <span>Child</span>
@@ -95,7 +62,7 @@ export function ChildSettings({
       Education Focus:
       <SkillRadio options={childEducationFocusSkillOptions} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>
 
-      <AffinityRadio childAffinity={childAffinity} setChildAffinity={setChildAffinity} />
+      <AffinityRadio childAffinity={childEducationAffinity} setChildAffinity={setChildEducationAffinity} />
 
       Traits:
       <TraitRadio options={childIntellectTraitOptions} value={childIntellectTrait} toggle={toggleChildIntellectTrait}></TraitRadio>
@@ -104,12 +71,24 @@ export function ChildSettings({
       <TraitRadio options={childBastardTraitOptions} value={childBastardTrait} toggle={toggleChildBastardTrait}></TraitRadio>
 
       Character Modifiers:
-      <ModifierRadio
-        options={[Modifier.SpecialTutelage]}
-        value={childHasSpecialTutelageModifier}
-        toggle={toggleChildHasSpecialTutelageModifier} />
+      {/* TODO: Create a class for this inline styling */}
+      <div style={{ display: "flex", gap: "0.5rem" }}>
+        <ModifierRadio
+          options={[Modifier.SpecialTutelage]}
+          value={childModifierSpecialTutelage}
+          toggle={toggleChildModifierSpecialTutelage} />
 
-      <Checkbox value={hasCourtGovernmentMonasticHolyOrder} onChange={setHasCourtGovernmentMonasticHolyOrder}>
+        <ModifierRadio
+          options={[Modifier.StudyingAtUniversity]}
+          value={childModifierStudyingAtUniversity}
+          toggle={setChildModifierStudyingAtUniversity} />
+      </div>
+
+      {/* <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
+        <div>Does the child have the "Studying At University" modifier?</div>
+      </SettingsTooltip> */}
+
+      <Checkbox value={childCourtHasGovernmentMonasticHolyOrder} onChange={setChildCourtHasGovernmentMonasticHolyOrder}>
         The court the child is at has the government type "Monastic Holy Order"
         <Checkbox.ContentOutsideLabel>
           <SettingsTooltip wikiPath='Religion#Monastic_orders'>
@@ -118,23 +97,14 @@ export function ChildSettings({
         </Checkbox.ContentOutsideLabel>
       </Checkbox>
 
-      <Checkbox value={visitsUniversity} onChange={setVisitsUniversity}>
-        Child visits University
-        <Checkbox.ContentOutsideLabel>
-          <SettingsTooltip wikiPath='Attributes#Point_modifiers'>
-            <div>Does the child have the "Studying At University" modifier?</div>
-          </SettingsTooltip>
-        </Checkbox.ContentOutsideLabel>
-      </Checkbox>
-
-      <Checkbox value={hasKinLegacyStudiousYouth} onChange={setHasKinLegacyStudiousYouth}>
+      <Checkbox value={childDynastyHasKinLegacyStudiousYouth} onChange={setChildDynastyHasKinLegacyStudiousYouth}>
         Child's dynasty has the "Studious Youth" legacy <Icon icon='Kin_legacy_track' size="sm" type='legacyTrack' />
         <SettingsTooltip wikiPath='Dynasty#Kin'>
           <div>Does the childs dynasty have the second level of the Dynasty legacy "Kin"?</div>
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={hasLegitimacyLegacyDieuEtMonDroit} onChange={setHasLegitimacyLegacyDieuEtMonDroit}>
+      <Checkbox value={childDynastyHasLegitimacyLegacyDieuEtMonDroit} onChange={setChildDynastyHasLegitimacyLegacyDieuEtMonDroit}>
         Child's dynasty has the "Dieu et Mon Droit" (God and my right) legacy <Icon icon='Legitimacy_legacy_track' size="sm" type='legacyTrack' />
         <SettingsTooltip wikiPath='Dynasty#Legitimacy' requiresDlc='LegendsOfTheDead'>
           <div>Does the childs dynasty have the fifth level of the Dynasty legacy "Legitimacy"?</div>
@@ -142,7 +112,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={hasCultureTraditionCharismatic} onChange={setHasCultureTraditionCharismatic}>
+      <Checkbox value={childCultureHasTraditionCharismatic} onChange={setChildCultureHasTraditionCharismatic}>
         Child's culture has the "Charismatic" tradition <Icon icon='Tradition_Social_Charismatic_(Welcoming)' size='lg' type='tradition' />
         <SettingsTooltip wikiPath='Traditions#Charismatic'>
           <div>Does the childs culture have the cultural tradition "Charismatic"?</div>
@@ -150,7 +120,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={hasCultureTraditionAgrarian} onChange={setHasCultureTraditionAgrarian}>
+      <Checkbox value={childCultureHasTraditionAgrarian} onChange={setChildCultureHasTraditionAgrarian}>
         Child's culture has the "Agrarian" tradition <Icon icon='Tradition_Realm_Agrarian' size='lg' type='tradition' />
         <SettingsTooltip wikiPath='Traditions#Agrarian'>
           <div>Does the childs culture have the cultural tradition "Agrarian"?</div>
@@ -158,7 +128,7 @@ export function ChildSettings({
         </SettingsTooltip>
       </Checkbox>
 
-      <Checkbox value={childHasCultureTraditionFamilyEntrepreneurship} onChange={setChildHasCultureTraditionFamilyEntrepreneurship}>
+      <Checkbox value={childCultureHasTraditionFamilyEntrepreneurship} onChange={setChildCultureHasTraditionFamilyEntrepreneurship}>
         Child's culture has the "Family Business" tradition <Icon icon='Tradition_Realm_Family_Business' size='lg' type='tradition' />
         <SettingsTooltip wikiPath='Traditions#Family_Business'>
           <div>Does the childs culture have the cultural tradition "Family Business"?</div>

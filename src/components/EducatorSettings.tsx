@@ -1,52 +1,29 @@
-import { Trait, Skill } from "../lib/ck3Info";
+import cl from "classnames";
+import { useAtom } from "jotai";
+import { Skill, Trait } from "../lib/ck3Info";
+import { useToggleAtom } from "../lib/useToggleState";
+import { $childEducationFocusSkill, $educatorCultureHasTraditionBeaconOfLearning, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $hasEducator } from "../store/store";
 import { Checkbox } from "./Checkbox";
-import { ValueAndToggle, ValueAndSetter } from "./common-types";
 import Icon from "./Icon";
 import InputRangeSkill from "./InputRangeSkill";
 import { SettingsTooltip } from "./SettingsTooltip";
 import TraitRadio from "./TraitRadio";
-import cl from "classnames";
 
 
-type EducatorSettingsProps =
-  & { childEducationFocusSkill: Skill; }
-  & ValueAndSetter<"hasEducator", boolean>
-  & ValueAndToggle<"educatorIntellectTrait", Trait | undefined, Trait>
-  & ValueAndToggle<"educatorWisdomTrait", Trait | undefined, Trait>
-  & ValueAndSetter<"educatorTrainingSkill", Skill>
-  & ValueAndSetter<"educatorLearningSkill", Skill>
-  & ValueAndSetter<"educatorHasCulturalTraditionStoryteller", boolean>
-  & ValueAndSetter<"educatorHasCultureTraditionBeaconOfLearning", boolean>
-  & ValueAndSetter<"educatorHasCulturalTraditionNobleAdoption", boolean>
-  & ValueAndSetter<"educatorHasCulturalTraditionDynasticPragmatism", boolean>
-  & ValueAndSetter<"educatorHasCulturalTraditionNorthernStories", boolean>
-  & ValueAndSetter<"educatorHouseHasAttributeService", boolean>;
+export function EducatorSettings(): React.ReactNode {
+  const [childEducationFocusSkill] = useAtom($childEducationFocusSkill);
+  const [hasEducator, setHasEducator] = useAtom($hasEducator);
+  const [educatorIntellectTrait, toggleEducatorIntellectTrait] = useToggleAtom($educatorIntellectTrait);
+  const [educatorWisdomTrait, toggleEducatorWisdomTrait] = useToggleAtom($educatorWisdomTrait);
+  const [educatorTrainingSkillValue, setEducatorTrainingSkillValue] = useAtom($educatorTrainingSkillValue);
+  const [educatorLearningSkillValue, setEducatorLearningSkillValue] = useAtom($educatorLearningSkillValue);
+  const [educatorCultureHasTraditionStoryteller, setEducatorCultureHasTraditionStoryteller] = useAtom($educatorCultureHasTraditionStoryteller);
+  const [educatorCultureHasTraditionNobleAdoption, setEducatorCultureHasTraditionNobleAdoption] = useAtom($educatorCultureHasTraditionNobleAdoption);
+  const [educatorCultureHasTraditionDynasticPragmatism, setEducatorCultureHasTraditionDynasticPragmatism] = useAtom($educatorCultureHasTraditionDynasticPragmatism);
+  const [educatorCultureHasTraditionNorthernStories, setEducatorCultureHasTraditionNorthernStories] = useAtom($educatorCultureHasTraditionNorthernStories);
+  const [educatorCultureHasTraditionBeaconOfLearning, setEducatorCultureHasTraditionBeaconOfLearning] = useAtom($educatorCultureHasTraditionBeaconOfLearning);
+  const [educatorHouseHasAttributeService, setEducatorHouseHasAttributeService] = useAtom($educatorHouseHasAttributeService);
 
-export function EducatorSettings({
-  childEducationFocusSkill,
-  hasEducator,
-  setHasEducator,
-  educatorIntellectTrait,
-  toggleEducatorIntellectTrait,
-  educatorWisdomTrait,
-  toggleEducatorWisdomTrait,
-  educatorTrainingSkill,
-  setEducatorTrainingSkill,
-  educatorLearningSkill,
-  setEducatorLearningSkill,
-  educatorHasCulturalTraditionStoryteller,
-  setEducatorHasCulturalTraditionStoryteller,
-  educatorHasCultureTraditionBeaconOfLearning,
-  setEducatorHasCultureTraditionBeaconOfLearning,
-  educatorHasCulturalTraditionNobleAdoption,
-  setEducatorHasCulturalTraditionNobleAdoption,
-  educatorHasCulturalTraditionDynasticPragmatism,
-  setEducatorHasCulturalTraditionDynasticPragmatism,
-  educatorHasCulturalTraditionNorthernStories,
-  setEducatorHasCulturalTraditionNorthernStories,
-  educatorHouseHasAttributeService,
-  setEducatorHouseHasAttributeService
-}: EducatorSettingsProps): React.ReactNode {
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasEducator })}>
     <div className='SettingsSection-Header'>
       <Checkbox value={hasEducator} onChange={setHasEducator}>
@@ -57,10 +34,10 @@ export function EducatorSettings({
       <div className="SettingsSection-Body">
         <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
         <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
-        <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkill} setSkillValue={setEducatorTrainingSkill}>Training skill</InputRangeSkill>
-        <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkill} setSkillValue={setEducatorLearningSkill}>Learning skill</InputRangeSkill>
+        <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkillValue} setSkillValue={setEducatorTrainingSkillValue}>Training skill</InputRangeSkill>
+        <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkillValue} setSkillValue={setEducatorLearningSkillValue}>Learning skill</InputRangeSkill>
 
-        <Checkbox value={educatorHasCulturalTraditionStoryteller} onChange={setEducatorHasCulturalTraditionStoryteller}>
+        <Checkbox value={educatorCultureHasTraditionStoryteller} onChange={setEducatorCultureHasTraditionStoryteller}>
           Educator culture has the "Storytellers" tradition <Icon icon='Tradition_Social_Storytellers' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Storytellers'>
@@ -69,7 +46,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCulturalTraditionNobleAdoption} onChange={setEducatorHasCulturalTraditionNobleAdoption}>
+        <Checkbox value={educatorCultureHasTraditionDynasticPragmatism} onChange={setEducatorCultureHasTraditionDynasticPragmatism}>
           Educator culture has the "Noble Adoption" tradition <Icon icon='Tradition_Social_Noble_Adoption' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Noble_Adoption'>
@@ -78,7 +55,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCulturalTraditionDynasticPragmatism} onChange={setEducatorHasCulturalTraditionDynasticPragmatism}>
+        <Checkbox value={educatorCultureHasTraditionNorthernStories} onChange={setEducatorCultureHasTraditionNorthernStories}>
           Educator culture has the "Dynastic Pragmatism" tradition
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Dynastic_Pragmatism' requiresDlc='AllUnderHeaven'>
@@ -87,7 +64,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCulturalTraditionNorthernStories} onChange={setEducatorHasCulturalTraditionNorthernStories}>
+        <Checkbox value={educatorCultureHasTraditionBeaconOfLearning} onChange={setEducatorCultureHasTraditionBeaconOfLearning}>
           Educator culture has the "Northern Stories" tradition <Icon icon='Tradition_Social_Northern_Stories' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Northern_Stories' requiresDlc='NorthernLords'>
@@ -105,7 +82,7 @@ export function EducatorSettings({
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorHasCultureTraditionBeaconOfLearning} onChange={setEducatorHasCultureTraditionBeaconOfLearning}>
+        <Checkbox value={educatorCultureHasTraditionNobleAdoption} onChange={setEducatorCultureHasTraditionNobleAdoption}>
           Guardian culture has the "Beacon of Learning" tradition <Icon icon='Tradition_Social_Beacon_of_Learning' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Beacon_of_Learning' requiresDlc='LegacyOfPersia'>

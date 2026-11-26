@@ -1,34 +1,35 @@
-import LZUTF8 from "lzutf8";
-import { Skill, Trait, Affinity, Aptitude, Modifier } from "./ck3Info";
 import _ from "lodash";
+import LZUTF8 from "lzutf8";
+import { Affinity, Aptitude, Modifier, Skill, Trait } from "./ck3Info";
 
-type Settings = {
+
+export type Settings = {
   childEducationFocusSkill: Skill;
   childIntellectTrait: Trait | undefined;
   childWisdomTrait: Trait | undefined;
   childInbredTrait: Trait | undefined;
   childBastardTrait: Trait | undefined;
-  hasCultureTraditionCharismatic: boolean;
-  hasCultureTraditionAgrarian: boolean;
-  childHasCultureTraditionFamilyEntrepreneurship: boolean;
+  childCultureHasTraditionCharismatic: boolean;
+  childCultureHasTraditionAgrarian: boolean;
+  childCultureHasTraditionFamilyEntrepreneurship: boolean;
   childReligionHasSpecialDoctrineAhimsa: boolean;
-  hasKinLegacyStudiousYouth: boolean;
-  childAffinity: Affinity;
-  visitsUniversity: boolean;
-  estateHasEducationHall: boolean;
-  hasLegitimacyLegacyDieuEtMonDroit: boolean;
-  hasCourtGovernmentMonasticHolyOrder: boolean;
+  childDynastyHasKinLegacyStudiousYouth: boolean;
+  childEducationAffinity: Affinity;
+  childModifierStudyingAtUniversity: Modifier | undefined;
+  childEstateHasEducationHall: boolean;
+  childDynastyHasLegitimacyLegacyDieuEtMonDroit: boolean;
+  childCourtHasGovernmentMonasticHolyOrder: boolean;
 
   hasEducator: boolean;
   educatorIntellectTrait: Trait | undefined;
   educatorWisdomTrait: Trait | undefined;
-  educatorTrainingSkill: number;
-  educatorLearningSkill: number;
-  educatorHasCulturalTraditionStoryteller: boolean;
-  educatorHasCulturalTraditionNobleAdoption: boolean;
-  educatorHasCulturalTraditionDynasticPragmatism: boolean; // called tradition_tgp_japanese_houses
-  educatorHasCulturalTraditionNorthernStories: boolean;
-  educatorHasCultureTraditionBeaconOfLearning: boolean;
+  educatorTrainingSkillValue: number;
+  educatorLearningSkillValue: number;
+  educatorCultureHasTraditionStoryteller: boolean;
+  educatorCultureHasTraditionNobleAdoption: boolean;
+  educatorCultureHasTraditionDynasticPragmatism: boolean; // called tradition_tgp_japanese_houses
+  educatorCultureHasTraditionNorthernStories: boolean;
+  educatorCultureHasTraditionBeaconOfLearning: boolean;
   educatorHouseHasAttributeService: boolean;
 
   hasCourtTutor: boolean;
@@ -37,14 +38,14 @@ type Settings = {
   childHasSpecialTutelageModifier: Modifier | undefined;
 
   hostHasSpouse: boolean;
-  spouseIsParentOfChild: boolean;
-  spouseOpinionOfChild: number;
-  spouseOpinionOfLiege: number;
-  spousesSpouseIsParentOfChild: boolean;
-  spouseScholarTrait: Trait | undefined;
-  spouseLearningCharacterModifier: Modifier | undefined;
-  spouseLearningSkill: number;
-  spouseIsPerformingPatronageTask: boolean;
+  hostSpouseIsParentOfChild: boolean;
+  hostSpouseOpinionOfChild: number;
+  hostSpouseOpinionOfLiege: number;
+  hostSpousesSpouseIsParentOfChild: boolean;
+  hostSpouseScholarTrait: Trait | undefined;
+  hostSpouseModifierLearning: Modifier | undefined;
+  hostSpouseLearningSkillValue: number;
+  hostSpouseIsPerformingPatronageTask: boolean;
 };
 
 const defaultSettings: Readonly<Settings> = {
@@ -53,27 +54,27 @@ const defaultSettings: Readonly<Settings> = {
   childWisdomTrait: undefined,
   childInbredTrait: undefined,
   childBastardTrait: undefined,
-  hasCultureTraditionCharismatic: false,
-  hasCultureTraditionAgrarian: false,
-  childHasCultureTraditionFamilyEntrepreneurship: false,
+  childCultureHasTraditionCharismatic: false,
+  childCultureHasTraditionAgrarian: false,
+  childCultureHasTraditionFamilyEntrepreneurship: false,
   childReligionHasSpecialDoctrineAhimsa: false,
-  hasKinLegacyStudiousYouth: false,
-  childAffinity: Affinity.Neutral,
-  visitsUniversity: false,
-  estateHasEducationHall: false,
-  hasLegitimacyLegacyDieuEtMonDroit: false,
-  hasCourtGovernmentMonasticHolyOrder: false,
+  childDynastyHasKinLegacyStudiousYouth: false,
+  childEducationAffinity: Affinity.Neutral,
+  childModifierStudyingAtUniversity: undefined,
+  childEstateHasEducationHall: false,
+  childDynastyHasLegitimacyLegacyDieuEtMonDroit: false,
+  childCourtHasGovernmentMonasticHolyOrder: false,
 
   hasEducator: false,
   educatorIntellectTrait: undefined,
   educatorWisdomTrait: undefined,
-  educatorTrainingSkill: 0,
-  educatorLearningSkill: 0,
-  educatorHasCulturalTraditionStoryteller: false,
-  educatorHasCulturalTraditionNobleAdoption: false,
-  educatorHasCulturalTraditionDynasticPragmatism: false,
-  educatorHasCulturalTraditionNorthernStories: false,
-  educatorHasCultureTraditionBeaconOfLearning: false,
+  educatorTrainingSkillValue: 0,
+  educatorLearningSkillValue: 0,
+  educatorCultureHasTraditionStoryteller: false,
+  educatorCultureHasTraditionNobleAdoption: false,
+  educatorCultureHasTraditionDynasticPragmatism: false,
+  educatorCultureHasTraditionNorthernStories: false,
+  educatorCultureHasTraditionBeaconOfLearning: false,
   educatorHouseHasAttributeService: false,
 
   hasCourtTutor: false,
@@ -82,14 +83,14 @@ const defaultSettings: Readonly<Settings> = {
   childHasSpecialTutelageModifier: undefined,
 
   hostHasSpouse: false,
-  spouseIsParentOfChild: false,
-  spouseOpinionOfChild: 0,
-  spouseOpinionOfLiege: 0,
-  spousesSpouseIsParentOfChild: false,
-  spouseScholarTrait: undefined,
-  spouseLearningCharacterModifier: undefined,
-  spouseLearningSkill: 0,
-  spouseIsPerformingPatronageTask: false,
+  hostSpouseIsParentOfChild: false,
+  hostSpouseOpinionOfChild: 0,
+  hostSpouseOpinionOfLiege: 0,
+  hostSpousesSpouseIsParentOfChild: false,
+  hostSpouseScholarTrait: undefined,
+  hostSpouseModifierLearning: undefined,
+  hostSpouseLearningSkillValue: 0,
+  hostSpouseIsPerformingPatronageTask: false,
 };
 
 export function loadSettingsFromFragment(): Readonly<Settings> {

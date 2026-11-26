@@ -1,16 +1,23 @@
+import _ from "lodash";
+import { useMemo } from "react";
+import { educationPointsToLevel } from "../education/education";
 import { educationLevelColors } from "../lib/ck3Info";
 import { ProbabilityMap } from "../lib/probability";
-import { educationPointsToLevel } from "../education/education";
 import { BarChartEnty, BarVerticalChart } from "./BarChartVertical";
-import { useMemo } from "react";
-import _ from "lodash";
 
 
 function probabilityMapToEntries(probabilityMap: ProbabilityMap): BarChartEnty[] {
-  const sortedEntries = _.sortBy([...probabilityMap.entries()], ([k]) => k);
+  const maxPoints = _.max([...probabilityMap.keys()].map(points => points)) || 0;
 
-  return sortedEntries.map(([level, probability]) => {
-    return [String(level + 1), probability, educationLevelColors.get(educationPointsToLevel(level).level) || {}];
+  const entries: [number, number][] = [];
+  for (let points = 0; points <= maxPoints; points++) {
+    const probability = probabilityMap.get(points) || 0;
+
+    entries.push([points, probability]);
+  }
+
+  return entries.map(([points, probability]) => {
+    return [String(points), probability, educationLevelColors.get(educationPointsToLevel(points).level) || {}];
   });
 }
 
