@@ -264,3 +264,18 @@
 .Checkbox-Input {
   margin: 0 0.2rem 0 0;
 }
+
+.IconGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.5rem;
+}
+
+.IconGrid-Icon {
+  display: flex;
+  flex-direction: column;
+}
+
+.IconGrid-Image {
+  max-width: 100%;
+}

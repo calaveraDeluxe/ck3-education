@@ -8,10 +8,11 @@ import EducationLevelTable from "./components/EducationLevelTable";
 import EducationPointsBarChart from "./components/EducationPointsBarChart";
 import { EducatorSettings } from "./components/EducatorSettings";
 import { HostSpouseSettings } from "./components/HostSpouseSettings";
+import "./components/IconGrid";
+import { Icons } from "./components/IconGrid";
 import Row from "./components/Row";
 import { ChildSettings } from "./components/Settings/ChildSettings";
 import { $childEducationFocusSkill, $probabilities, $quantizedProbabilities, $spousePatrongeResult, $wardEducationResult } from "./store/store";
-
 
 export function App(): React.ReactNode {
   const probabilities = useAtomValue($probabilities);
@@ -22,44 +23,51 @@ export function App(): React.ReactNode {
 
   return (
     <Row>
-      <Column sticky>
-        <Row>
-          <Column>
-            <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill} />
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <EducationLevelBarChart probabilityMap={quantizedProbabilities} />
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <EducationLevelSegmentChart probabilityMap={quantizedProbabilities} />
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <EducationPointsBarChart probabilityMap={probabilities} title="Education points at 16th birthday" />
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <EducationPointsBarChart probabilityMap={wardEducationResult} title="Ward Education Result" />
-          </Column>
-        </Row>
-        <Row>
-          <Column>
-            <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge Result" />
-          </Column>
-        </Row>
-      </Column>
-      <Column>
-        <ChildSettings />
-        <EducatorSettings />
-        <CourtTutorSettings />
-        <HostSpouseSettings />
-      </Column>
+      {
+        !window
+          ? <Column><Icons /></Column>
+          : <>
+            <Column sticky>
+              <Row>
+                <Column>
+                  <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill} />
+                </Column>
+              </Row>
+              <Row>
+                <Column>
+                  <EducationLevelBarChart probabilityMap={quantizedProbabilities} />
+                </Column>
+              </Row>
+              <Row>
+                <Column>
+                  <EducationLevelSegmentChart probabilityMap={quantizedProbabilities} />
+                </Column>
+              </Row>
+              <Row>
+                <Column>
+                  <EducationPointsBarChart probabilityMap={probabilities} title="Education points at 16th birthday" />
+                </Column>
+              </Row>
+              <Row>
+                <Column>
+                  <EducationPointsBarChart probabilityMap={wardEducationResult} title="Ward Education Result" />
+                </Column>
+              </Row>
+              <Row>
+                <Column>
+                  <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge Result" />
+                </Column>
+              </Row>
+            </Column>
+            <Column>
+              <ChildSettings />
+              <EducatorSettings />
+              <CourtTutorSettings />
+              <HostSpouseSettings />
+            </Column>
+          </>
+      }
+
     </Row>
   );
 }

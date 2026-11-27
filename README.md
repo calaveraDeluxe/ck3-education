@@ -69,6 +69,8 @@ on_birthday // in common/on_action/birthday.txt
         // Check of education_[education_type]_variable to determine Skill level
   on_birthday_childhood
     on_birthday_education_events
+      childhood_education_boost
+        childhood_education.9103
       childhood_education
         childhood_education.9002 // in childhood_education_events.txt
           education_point_acquisition_effect // in 00_education_effects.txt

@@ -17,6 +17,7 @@
     "lzutf8": "^0.6.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
