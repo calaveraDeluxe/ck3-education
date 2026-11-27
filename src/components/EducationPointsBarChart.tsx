@@ -3,10 +3,10 @@ import { useMemo } from "react";
 import { educationPointsToLevel } from "../education/education";
 import { educationLevelColors } from "../lib/ck3Info";
 import { ProbabilityMap } from "../lib/probability";
-import { BarChartEnty, BarVerticalChart } from "./BarChartVertical";
+import { BarChartEntry, BarVerticalChart } from "./BarChartVertical";
 
 
-function probabilityMapToEntries(probabilityMap: ProbabilityMap): BarChartEnty[] {
+function probabilityMapToEntries(probabilityMap: ProbabilityMap): BarChartEntry[] {
   const maxPoints = _.max([...probabilityMap.keys()].map(points => points)) || 0;
 
   const entries: [number, number][] = [];
@@ -27,7 +27,7 @@ type EducationPointsBarChartProps = {
 };
 
 export default function EducationPointsBarChart({ probabilityMap, title }: EducationPointsBarChartProps): React.ReactNode {
-  const entries: BarChartEnty[] = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
+  const entries = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
 
   return <BarVerticalChart entries={entries} title={title}></BarVerticalChart>;
 }

@@ -1,8 +1,8 @@
-import { ProbabilityMap } from "../lib/probability";
-import { educationLevelColors, Skill, skillToEducationTraitIcon } from "../lib/ck3Info";
-import { type StyleFn } from "./common-types";
 import _ from "lodash";
 import { traitIcons } from "../assets/icons";
+import { educationLevelColors, Skill, skillToEducationTraitIcon } from "../lib/ck3Info";
+import { ProbabilityMap } from "../lib/probability";
+
 
 type EducationLevelTableProps = {
   probabilityMap: ProbabilityMap;
@@ -10,12 +10,12 @@ type EducationLevelTableProps = {
 };
 
 export default function EducationLevelTable({ probabilityMap, childEducationFocusSkill }: EducationLevelTableProps): React.ReactNode {
-  const styleFn: StyleFn = (level: number) => educationLevelColors.get(level) || {};
+  const styleFn = (level: number): Record<string, string> => educationLevelColors.get(level) || {};
   const entries = _.sortBy(Array.from(probabilityMap.entries()), ([k, _v]) => k);
   return <table className='EducationLevelTable'>
     <tbody>
       {entries.map(([k, v], i) => {
-        const style = { ...styleFn(k, v) } as React.CSSProperties;
+        const style = { ...styleFn(k) } as React.CSSProperties;
         const key = `${k}-${i}`;
         return <tr key={key} style={style} className='EducationLevelTable-Row'>
           <td>

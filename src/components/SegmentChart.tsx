@@ -1,27 +1,18 @@
 import _ from "lodash";
-import { ProbabilityMap } from "../lib/probability";
-import { type StyleFn, KeyFn } from "./common-types";
 
+
+export type SegmentChartEntry = [label: string, value: number, style?: Record<string, string>];
 
 type SegmentChartParams = {
-  probabilityMap: ProbabilityMap;
-  styleFn?: StyleFn;
-  keyFn?: KeyFn;
+  entries: SegmentChartEntry[];
 };
-
-const emptyStylFn: StyleFn = () => ({});
-const emptyKeyFn: KeyFn = (k) => k;
-
-export default function SegmentChart({ probabilityMap, keyFn, styleFn }: SegmentChartParams): React.ReactNode {
-  styleFn = styleFn ?? emptyStylFn;
-  keyFn = keyFn ?? emptyKeyFn;
-  const entries = _.sortBy(Array.from(probabilityMap.entries()), ([k, _v]) => k);
+export default function SegmentChart({ entries }: SegmentChartParams): React.ReactNode {
   return <div className="SegmentChart">
     <div className="SegmentChart-Segments">
-      {entries.map(([k, v], i) => {
-        const style = { ...{ "--SegmentChart-width": `${v * 100}%` }, ...styleFn(k, v) } as React.CSSProperties;
-        const key = `${k}-${i}`;
-        return <div className='SegmentChart-Segment' style={style} key={key} title={`${keyFn(k)} - ${(_.round(v * 100, 2))}%`}></div>;
+      {entries.map(([label, value, style], i) => {
+        const divStyle = { ...{ "--SegmentChart-width": `${value * 100}%` }, ...(style ?? {}) } as React.CSSProperties;
+        const key = `${label}-${i}`;
+        return <div className='SegmentChart-Segment' style={divStyle} key={key} title={`${label} - ${(_.round(value * 100, 2))}%`}></div>;
       })}
     </div>
   </div>;

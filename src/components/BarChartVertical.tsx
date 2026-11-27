@@ -1,9 +1,9 @@
 import _ from "lodash";
 
-export type BarChartEnty = [label: string, value: number, style?: Record<string, string>];
+export type BarChartEntry = [label: string, value: number, style?: Record<string, string>];
 
 type BarChartVerticalParams = {
-  entries: BarChartEnty[];
+  entries: BarChartEntry[];
   title: string;
 };
 

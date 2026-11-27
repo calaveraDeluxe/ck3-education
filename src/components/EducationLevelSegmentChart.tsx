@@ -1,15 +1,22 @@
-import { ProbabilityMap } from "../lib/probability";
-import SegmentChart from "./SegmentChart";
+import _ from "lodash";
+import { useMemo } from "react";
 import { educationLevelColors } from "../lib/ck3Info";
-import { type StyleFn, KeyFn } from "./common-types";
+import { ProbabilityMap } from "../lib/probability";
+import SegmentChart, { SegmentChartEntry } from "./SegmentChart";
+
+
+function probabilityMapToEntries(probabilityMap: ProbabilityMap): SegmentChartEntry[] {
+  return _.orderBy([...probabilityMap.entries()], ([level]) => level).map(([level, probability]) => {
+    return [String(level + 1), probability, educationLevelColors.get(level)];
+  });
+}
 
 type EducationLevelSegmentChartParams = {
   probabilityMap: ProbabilityMap;
-  keyFn?: KeyFn;
 };
 
 export default function EducationLevelSegmentChart({ probabilityMap }: EducationLevelSegmentChartParams): React.ReactNode {
-  const styleFn: StyleFn = (level: number) => educationLevelColors.get(level) || {};
-  const keyFn = (k: number): number => k + 1;
-  return <SegmentChart probabilityMap={probabilityMap} styleFn={styleFn} keyFn={keyFn}></SegmentChart>;
+  const entries = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
+
+  return <SegmentChart entries={entries}></SegmentChart>;
 }
