@@ -2,7 +2,7 @@ import cl from "classnames";
 import { useAtom } from "jotai";
 import { Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $childEducationFocusSkill, $educatorCultureHasTraditionBeaconOfLearning, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $hasEducator } from "../store/store";
+import { $childEducationFocusSkill, $guardianCultureHasTraditionBeaconOfLearning, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $hasEducator } from "../store/store";
 import { Checkbox } from "./Checkbox";
 import Icon from "./Icon";
 import InputRangeSkill from "./InputRangeSkill";
@@ -21,7 +21,7 @@ export function EducatorSettings(): React.ReactNode {
   const [educatorCultureHasTraditionNobleAdoption, setEducatorCultureHasTraditionNobleAdoption] = useAtom($educatorCultureHasTraditionNobleAdoption);
   const [educatorCultureHasTraditionDynasticPragmatism, setEducatorCultureHasTraditionDynasticPragmatism] = useAtom($educatorCultureHasTraditionDynasticPragmatism);
   const [educatorCultureHasTraditionNorthernStories, setEducatorCultureHasTraditionNorthernStories] = useAtom($educatorCultureHasTraditionNorthernStories);
-  const [educatorCultureHasTraditionBeaconOfLearning, setEducatorCultureHasTraditionBeaconOfLearning] = useAtom($educatorCultureHasTraditionBeaconOfLearning);
+  const [guardianCultureHasTraditionBeaconOfLearning, setGuardianCultureHasTraditionBeaconOfLearning] = useAtom($guardianCultureHasTraditionBeaconOfLearning);
   const [educatorHouseHasAttributeService, setEducatorHouseHasAttributeService] = useAtom($educatorHouseHasAttributeService);
 
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasEducator })}>
@@ -82,7 +82,7 @@ export function EducatorSettings(): React.ReactNode {
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorCultureHasTraditionBeaconOfLearning} onChange={setEducatorCultureHasTraditionBeaconOfLearning}>
+        <Checkbox value={guardianCultureHasTraditionBeaconOfLearning} onChange={setGuardianCultureHasTraditionBeaconOfLearning}>
           Guardian culture has the "Beacon of Learning" tradition <Icon icon='Tradition_Social_Beacon_of_Learning' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Beacon_of_Learning' requiresDlc='LegacyOfPersia'>

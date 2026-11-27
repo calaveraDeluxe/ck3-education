@@ -29,7 +29,7 @@ export type Settings = {
   educatorCultureHasTraditionNobleAdoption: boolean;
   educatorCultureHasTraditionDynasticPragmatism: boolean; // called tradition_tgp_japanese_houses
   educatorCultureHasTraditionNorthernStories: boolean;
-  educatorCultureHasTraditionBeaconOfLearning: boolean;
+  guardianCultureHasTraditionBeaconOfLearning: boolean;
   educatorHouseHasAttributeService: boolean;
 
   hasCourtTutor: boolean;
@@ -74,7 +74,7 @@ const defaultSettings: Readonly<Settings> = {
   educatorCultureHasTraditionNobleAdoption: false,
   educatorCultureHasTraditionDynasticPragmatism: false,
   educatorCultureHasTraditionNorthernStories: false,
-  educatorCultureHasTraditionBeaconOfLearning: false,
+  guardianCultureHasTraditionBeaconOfLearning: false,
   educatorHouseHasAttributeService: false,
 
   hasCourtTutor: false,

@@ -62,7 +62,7 @@ export const $educatorCultureHasTraditionStoryteller = atom(loadedSettings.educa
 export const $educatorCultureHasTraditionNobleAdoption = atom(loadedSettings.educatorCultureHasTraditionNobleAdoption);
 export const $educatorCultureHasTraditionDynasticPragmatism = atom(loadedSettings.educatorCultureHasTraditionDynasticPragmatism);
 export const $educatorCultureHasTraditionNorthernStories = atom(loadedSettings.educatorCultureHasTraditionNorthernStories);
-export const $educatorCultureHasTraditionBeaconOfLearning = atom(loadedSettings.educatorCultureHasTraditionBeaconOfLearning);
+export const $guardianCultureHasTraditionBeaconOfLearning = atom(loadedSettings.guardianCultureHasTraditionBeaconOfLearning);
 export const $educatorHouseHasAttributeService = atom(loadedSettings.educatorHouseHasAttributeService);
 
 export const $educatorTraits = atomCleanList([$educatorIntellectTrait, $educatorWisdomTrait]);
@@ -135,7 +135,7 @@ export const $probabilities = atom(get => {
     get($wardEducationResult),
     get($childModifierStudyingAtUniversity) ? university() : PROBABILITY_MAP_IDENTITY,
     get($childDynastyHasKinLegacyStudiousYouth) ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY,
-    get($hasEducator) && get($educatorCultureHasTraditionBeaconOfLearning) ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
+    get($hasEducator) && get($guardianCultureHasTraditionBeaconOfLearning) ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY,
     get($childCultureHasTraditionCharismatic) ? culturalTraditionCharismatic(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY,
     get($childCultureHasTraditionAgrarian) ? culturalTraditionAgrarian(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY,
     get($hasCourtTutor) ? courtTutor(get($childEducationFocusSkill), get($courtTutorAptitude), get($courtTutorTraits), get($childCharacterModifiers)) : PROBABILITY_MAP_IDENTITY,
@@ -179,7 +179,7 @@ const $settings = atom<Settings>(get => {
     educatorCultureHasTraditionNobleAdoption: get($educatorCultureHasTraditionNobleAdoption),
     educatorCultureHasTraditionDynasticPragmatism: get($educatorCultureHasTraditionDynasticPragmatism),
     educatorCultureHasTraditionNorthernStories: get($educatorCultureHasTraditionNorthernStories),
-    educatorCultureHasTraditionBeaconOfLearning: get($educatorCultureHasTraditionBeaconOfLearning),
+    guardianCultureHasTraditionBeaconOfLearning: get($guardianCultureHasTraditionBeaconOfLearning),
     educatorHouseHasAttributeService: get($educatorHouseHasAttributeService),
     hasCourtTutor: get($hasCourtTutor),
     courtTutorAptitude: get($courtTutorAptitude),
