@@ -46,7 +46,7 @@ export function EducatorSettings(): React.ReactNode {
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorCultureHasTraditionDynasticPragmatism} onChange={setEducatorCultureHasTraditionDynasticPragmatism}>
+        <Checkbox value={educatorCultureHasTraditionNobleAdoption} onChange={setEducatorCultureHasTraditionNobleAdoption}>
           Educator culture has the "Noble Adoption" tradition <Icon icon='Tradition_Social_Noble_Adoption' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Noble_Adoption'>
@@ -55,7 +55,7 @@ export function EducatorSettings(): React.ReactNode {
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorCultureHasTraditionNorthernStories} onChange={setEducatorCultureHasTraditionNorthernStories}>
+        <Checkbox value={educatorCultureHasTraditionDynasticPragmatism} onChange={setEducatorCultureHasTraditionDynasticPragmatism}>
           Educator culture has the "Dynastic Pragmatism" tradition
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Dynastic_Pragmatism' requiresDlc='AllUnderHeaven'>
@@ -64,7 +64,7 @@ export function EducatorSettings(): React.ReactNode {
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorCultureHasTraditionBeaconOfLearning} onChange={setEducatorCultureHasTraditionBeaconOfLearning}>
+        <Checkbox value={educatorCultureHasTraditionNorthernStories} onChange={setEducatorCultureHasTraditionNorthernStories}>
           Educator culture has the "Northern Stories" tradition <Icon icon='Tradition_Social_Northern_Stories' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Northern_Stories' requiresDlc='NorthernLords'>
@@ -82,7 +82,7 @@ export function EducatorSettings(): React.ReactNode {
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
 
-        <Checkbox value={educatorCultureHasTraditionNobleAdoption} onChange={setEducatorCultureHasTraditionNobleAdoption}>
+        <Checkbox value={educatorCultureHasTraditionBeaconOfLearning} onChange={setEducatorCultureHasTraditionBeaconOfLearning}>
           Guardian culture has the "Beacon of Learning" tradition <Icon icon='Tradition_Social_Beacon_of_Learning' size='lg' type='tradition' />
           <Checkbox.ContentOutsideLabel>
             <SettingsTooltip wikiPath='Traditions#Beacon_of_Learning' requiresDlc='LegacyOfPersia'>
