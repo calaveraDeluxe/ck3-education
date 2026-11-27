@@ -79,6 +79,21 @@ export function merge(
   return result;
 }
 
+export function applyProbabilityMapPointsFn(probabilities: ProbabilityMap, probabilityFns: ProbabilityMap | ProbabilityMapPointsFn): ProbabilityMap {
+  const result: ProbabilityMap = new Map();
+  for (const [v1, p1] of probabilities.entries()) {
+    for (const [fn, p2] of probabilityFns.entries()) {
+      if (typeof fn !== "function") continue;
+
+      const v2 = fn(v1, p1);
+      const p = p1 * p2 + (result.get(v2) || 0);
+      result.set(v2, p);
+    }
+  }
+
+  return result.size > 0 ? result : PROBABILITY_MAP_IDENTITY;
+}
+
 export function probabilityMapFromWeights(weights: Map<number, number>): ProbabilityMap {
   const total = _.sum([...weights.values()]);
   return new Map([...weights.entries()].map(([points, weight]) => [points, weight / total]));

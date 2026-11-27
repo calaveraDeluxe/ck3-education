@@ -12,7 +12,7 @@ import "./components/IconGrid";
 import { Icons } from "./components/IconGrid";
 import Row from "./components/Row";
 import { ChildSettings } from "./components/Settings/ChildSettings";
-import { $childEducationFocusSkill, $probabilities, $quantizedProbabilities, $spousePatrongeResult, $wardEducationResult } from "./store/store";
+import { $childEducationFocusSkill, $culturalTraditionBeaconOfLearningPoints, $probabilities, $quantizedProbabilities, $spousePatrongeResult, $wardEducationResult } from "./store/store";
 
 export function App(): React.ReactNode {
   const probabilities = useAtomValue($probabilities);
@@ -20,6 +20,7 @@ export function App(): React.ReactNode {
   const childEducationFocusSkill = useAtomValue($childEducationFocusSkill);
   const wardEducationResult = useAtomValue($wardEducationResult);
   const spousePatrongeResult = useAtomValue($spousePatrongeResult);
+  const culturalTraditionBeaconOfLearningPoints = useAtomValue($culturalTraditionBeaconOfLearningPoints);
 
   return (
     <Row>
@@ -58,6 +59,11 @@ export function App(): React.ReactNode {
                   <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge Result" />
                 </Column>
               </Row>
+              <Row>
+                <Column>
+                  <EducationPointsBarChart probabilityMap={culturalTraditionBeaconOfLearningPoints} title="Beacon of Learning" />
+                </Column>
+              </Row>
             </Column>
             <Column>
               <ChildSettings />
@@ -67,7 +73,6 @@ export function App(): React.ReactNode {
             </Column>
           </>
       }
-
     </Row>
   );
 }

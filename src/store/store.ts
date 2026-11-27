@@ -11,7 +11,7 @@ import { spousePatronage } from "../education/spousePatronage";
 import { university } from "../education/university";
 import { wardEducation } from "../education/wardEducation";
 import { Affinity, Skill } from "../lib/ck3Info";
-import { merge, PROBABILITY_MAP_IDENTITY } from "../lib/probability";
+import { applyProbabilityMapPointsFn, merge, PROBABILITY_MAP_IDENTITY } from "../lib/probability";
 import { debouncedSaveSettingsToFragment, loadSettingsFromFragment, Settings } from "../lib/settings";
 
 
@@ -112,6 +112,44 @@ export const $wardEducationResult = atom(get => {
   );
 });
 
+export const $universityResult = atom(get => {
+  return get($childModifierStudyingAtUniversity) ? university() : PROBABILITY_MAP_IDENTITY;
+});
+
+export const $dynastyLegacyStudiousYouthResult = atom(get => {
+  return get($childDynastyHasKinLegacyStudiousYouth) ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY;
+});
+
+export const $culturalTraditionBeaconOfLearningResult = atom(get => {
+  return get($hasEducator) && get($guardianCultureHasTraditionBeaconOfLearning) ? culturalTraditionBeaconOfLearning() : PROBABILITY_MAP_IDENTITY;
+});
+
+export const $culturalTraditionBeaconOfLearningPoints = atom(get => {
+  const result = get($culturalTraditionBeaconOfLearningResult);
+  const probabilities = [
+    get($wardEducationResult),
+    get($childModifierStudyingAtUniversity) ? university() : PROBABILITY_MAP_IDENTITY,
+    get($childDynastyHasKinLegacyStudiousYouth) ? dynastyLegacyStudiousYouth() : PROBABILITY_MAP_IDENTITY
+  ].reduce(merge, PROBABILITY_MAP_IDENTITY);
+
+  return applyProbabilityMapPointsFn(probabilities, result);
+});
+
+export const $culturalTraditionCharismaticResult = atom(get => {
+  return get($childCultureHasTraditionCharismatic) ? culturalTraditionCharismatic(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY;
+});
+
+export const $culturalTraditionAgrarianResult = atom(get => {
+  return get($childCultureHasTraditionAgrarian) ? culturalTraditionAgrarian(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY;
+});
+
+export const $courtTutorResult = atom(get => {
+  return get($hasCourtTutor) ? courtTutor(get($childEducationFocusSkill), get($courtTutorAptitude), get($courtTutorTraits), get($childCharacterModifiers)) : PROBABILITY_MAP_IDENTITY;
+});
+
+export const $monasticEducationResult = atom(get => {
+  return get($childCourtHasGovernmentMonasticHolyOrder) ? monasticEducation(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY;
+});
 
 export const $spousePatrongeResult = atom(get => {
   return get($hostHasSpouse) ?
