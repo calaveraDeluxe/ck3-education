@@ -21,7 +21,7 @@ export enum Trait {
   Inbred,
   Bastard,
   LegitimizedBastard,
-  Scholar,
+  Erudite,
   ConfucianEducation,
 }
 
@@ -79,7 +79,7 @@ traitToIcon.set(Trait.Shrewd, traitIcons.Trait_shrewd);
 traitToIcon.set(Trait.Inbred, traitIcons.Trait_inbred);
 traitToIcon.set(Trait.Bastard, traitIcons.Trait_bastard);
 traitToIcon.set(Trait.LegitimizedBastard, traitIcons.Trait_legitimized_bastard);
-traitToIcon.set(Trait.Scholar, traitIcons.Trait_scholar);
+traitToIcon.set(Trait.Erudite, traitIcons.Trait_scholar);
 traitToIcon.set(Trait.ConfucianEducation, traitIcons.Trait_confucian_education);
 
 export const traitToName = new Map<Trait, string>();
@@ -94,7 +94,7 @@ traitToName.set(Trait.Shrewd, "Shrewd");
 traitToName.set(Trait.Inbred, "Inbred");
 traitToName.set(Trait.Bastard, "Bastard");
 traitToName.set(Trait.LegitimizedBastard, "Legitimized Bastard");
-traitToName.set(Trait.Scholar, "Scholar");
+traitToName.set(Trait.Erudite, "Erudite");
 traitToName.set(Trait.ConfucianEducation, "Confucian Education");
 
 export const skillToIcon = new Map<Skill, string>();

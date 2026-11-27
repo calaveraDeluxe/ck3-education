@@ -39,7 +39,7 @@ export function HostSpouseSettings(): React.ReactNode {
         <InputRangeInt value={hostSpouseOpinionOfChild} onChange={setHostSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={hostSpouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
         <InputRangeInt value={hostSpouseOpinionOfLiege} onChange={setHostSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={hostSpouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
         Traits:
-        <TraitRadio options={[Trait.Scholar]} value={hostSpouseScholarTrait} toggle={toggleHostSpouseScholarTrait}></TraitRadio>
+        <TraitRadio options={[Trait.Erudite]} value={hostSpouseScholarTrait} toggle={toggleHostSpouseScholarTrait}></TraitRadio>
         Character Modifiers:
         <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={hostSpouseLearningCharacterModifier} toggle={toggleHostSpouseLearningCharacterModifier}></ModifierRadio>
         <InputRangeSkill skill={Skill.Learning} setSkillValue={setHostSpouseLearningSkillValue} skillValue={hostSpouseLearningSkillValue}>Spouse learning skill</InputRangeSkill>

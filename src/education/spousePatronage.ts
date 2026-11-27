@@ -14,12 +14,13 @@ const _monumentallyHighSkillRating = 25;
 // From 00_councillor_effects.txt add_patronage_spouse_education_points_effect
 
 /*
+#Learning
 spouse_learning_tier_1_trigger = {
   scope:councillor = {
     OR = {
       has_character_modifier = councillor_spouse_learning_2_modifier
       has_character_modifier = councillor_spouse_learning_1_modifier
-      has_trait = scholar
+      has_trait = erudite
       learning >= spouse_skill_rating_1
       is_performing_council_task = task_patronage
     }
@@ -29,7 +30,7 @@ spouse_learning_tier_1_trigger = {
 function spouseLearningTier1Trigger(spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
   return spouseCharacterModifiers.includes(Modifier.Learning1) ||
     spouseCharacterModifiers.includes(Modifier.Learning2) ||
-    spouseTraits.includes(Trait.Scholar) ||
+    spouseTraits.includes(Trait.Erudite) ||
     spouseLearningSkill >= mediocreSkillRating ||
     spouseIsPerformingPatronageTask;
 }
@@ -43,7 +44,7 @@ spouse_learning_tier_2_trigger = {
     }
     OR = {
       has_character_modifier = councillor_spouse_learning_2_modifier
-      has_trait = scholar
+      has_trait = erudite
       learning >= spouse_skill_rating_3
       AND = {
         is_performing_council_task = task_patronage
@@ -51,7 +52,7 @@ spouse_learning_tier_2_trigger = {
           learning >= spouse_skill_rating_2
           has_character_modifier = councillor_spouse_learning_2_modifier
           has_character_modifier = councillor_spouse_learning_1_modifier
-          has_trait = scholar
+          has_trait = erudite
         }
       }
     }
@@ -62,15 +63,15 @@ function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacte
   return spouseOpinionOfLiege > 30 &&
     (
       spouseCharacterModifiers.includes(Modifier.Learning2) ||
-      spouseTraits.includes(Trait.Scholar) ||
-      spouseLearningSkill > decentSkillRating ||
+      spouseTraits.includes(Trait.Erudite) ||
+      spouseLearningSkill >= decentSkillRating ||
       (
         spouseIsPerformingPatronageTask &&
         (
-          spouseLearningSkill > mediumSkillRating ||
+          spouseLearningSkill >= mediumSkillRating ||
           spouseCharacterModifiers.includes(Modifier.Learning1) ||
           spouseCharacterModifiers.includes(Modifier.Learning2) ||
-          spouseTraits.includes(Trait.Scholar)
+          spouseTraits.includes(Trait.Erudite)
         )
       )
     );
@@ -84,14 +85,14 @@ spouse_learning_tier_3_trigger = {
       value > 50
     }
     OR = {
-      has_trait = scholar
+      has_trait = erudite
       learning >= spouse_skill_rating_4
       AND = {
         is_performing_council_task = task_patronage
         OR = {
           learning >= spouse_skill_rating_2
           has_character_modifier = councillor_spouse_learning_2_modifier
-          has_trait = scholar
+          has_trait = erudite
         }
       }
     }
@@ -101,14 +102,14 @@ spouse_learning_tier_3_trigger = {
 function spouseLearningTier3Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
   return spouseOpinionOfLiege > 50 &&
     (
-      spouseTraits.includes(Trait.Scholar) ||
+      spouseTraits.includes(Trait.Erudite) ||
       spouseLearningSkill >= veryHighSkillRating ||
       (
         spouseIsPerformingPatronageTask &&
         (
-          spouseLearningSkill > mediumSkillRating ||
+          spouseLearningSkill >= mediumSkillRating ||
           spouseCharacterModifiers.includes(Modifier.Learning2) ||
-          spouseTraits.includes(Trait.Scholar)
+          spouseTraits.includes(Trait.Erudite)
         )
       )
     );
