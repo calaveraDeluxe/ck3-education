@@ -55,6 +55,7 @@ export function ChildSettings(): React.ReactNode {
 
   return <div className="SettingsSection SettingsSection--open">
     <div className='SettingsSection-Header'>
+      <Icon icon={"Child"} />
       <span>Child</span>
     </div>
 
