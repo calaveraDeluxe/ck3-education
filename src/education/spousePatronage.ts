@@ -1,4 +1,4 @@
-import { Trait, Modifier } from "../lib/ck3Info";
+import { Trait, Modifier, NUMBER_OF_ROLLS } from "../lib/ck3Info";
 import { ProbabilityMap, PROBABILITY_MAP_IDENTITY, probabilityMapOfGettingExactlyAfterNTries } from "../lib/probability";
 
 // From 00_basic_values.txt
@@ -163,8 +163,7 @@ export function spousePatronage(
   // FIXME: Why divide by 100? How does the game handle random rolls with a single weight?
   const successChance = success / 100;
 
-  // FIXME: There is a constant defined somewhere for the number of tries
-  const result = probabilityMapOfGettingExactlyAfterNTries(9, successChance, i => i);
+  const result = probabilityMapOfGettingExactlyAfterNTries(NUMBER_OF_ROLLS, successChance, i => i);
 
   return result;
 }

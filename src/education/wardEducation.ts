@@ -1,12 +1,6 @@
-import { Trait, Affinity, Skill } from "../lib/ck3Info";
+import { Trait, Affinity, Skill, NUMBER_OF_ROLLS } from "../lib/ck3Info";
 import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from "../lib/probability";
 
-/* Its not clear if the number of times the education is applied is 9 or 10.
-  The code suggests 10, but in a discussion here it is claimed that it is
-  only 9.
-  https://ck3.paradoxwikis.com/Talk:Attributes#Odds_of_recieving_each_education_level
-*/
-const NUMBER_OF_ROLLS = 9;
 
 // From scripted_effects/00_education_effects.txt education_point_acquisition_support_effect
 export function wardEducation(

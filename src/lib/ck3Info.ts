@@ -1,5 +1,13 @@
 import { skillIcons, traitIcons, modifierIcons } from "../assets/icons";
 
+/* Its not clear if the number of times the education is applied is 9 or 10.
+  The code suggests 10, but in a discussion here it is claimed that it is
+  only 9.
+  https://ck3.paradoxwikis.com/Talk:Attributes#Odds_of_recieving_each_education_level
+*/
+export const NUMBER_OF_ROLLS = 10;
+
+
 const educationLevelColors = new Map<number, { [key: string]: string; }>();
 educationLevelColors.set(0, { "--EducationLevel-color": "red" });
 educationLevelColors.set(1, { "--EducationLevel-color": "orange" });
