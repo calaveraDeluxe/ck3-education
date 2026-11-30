@@ -46,17 +46,17 @@ export function App(): React.ReactNode {
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={probabilities} title="Education points at 16th birthday" />
+                  <EducationPointsBarChart probabilityMap={probabilities} title="Education point distribution at 16th birthday" />
                 </Column>
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={wardEducationResult} title="Ward Education Result" />
+                  <EducationPointsBarChart probabilityMap={wardEducationResult} title="Ward Education point distribution" />
                 </Column>
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge Result" />
+                  <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge point distribution" />
                 </Column>
               </Row>
               <Row>
