@@ -2,7 +2,7 @@ import _ from "lodash";
 import { useMemo } from "react";
 import { educationLevelColors } from "../lib/ck3Info";
 import { ProbabilityMap } from "../lib/probability";
-import SegmentChart, { SegmentChartEntry } from "./SegmentChart";
+import { SegmentChart, SegmentChartEntry } from "./SegmentChart";
 
 
 function probabilityMapToEntries(probabilityMap: ProbabilityMap): SegmentChartEntry[] {

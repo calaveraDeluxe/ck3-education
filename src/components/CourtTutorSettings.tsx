@@ -1,18 +1,20 @@
 import cl from "classnames";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $hasCourtTutor } from "../store/store";
+import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorResult, $hasCourtTutor } from "../store/store";
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
 import { Checkbox } from "./Checkbox";
 import Tooltip from "./Tooltip";
 import TraitRadio from "./TraitRadio";
+import { ProbabilityMapSegmentChart } from "./ProbabilityMapSegmentChart";
 
 
 export function CourtTutorSettings(): React.ReactNode {
   const [hasCourtTutor, setHasCourtTutor] = useAtom($hasCourtTutor);
   const [courtTutorAptitude, setCourtTutorAptitude] = useAtom($courtTutorAptitude);
   const [courtTutorConfucianEducationTrait, toggleCourtTutorConfucianEducationTrait] = useToggleAtom($courtTutorConfucianEducationTrait);
+  const courtTutorResult = useAtomValue($courtTutorResult);
 
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasCourtTutor })}>
     <div className='SettingsSection-Header'>
@@ -36,6 +38,7 @@ export function CourtTutorSettings(): React.ReactNode {
         </AptitudeRadioSelect>
         Traits:
         <TraitRadio options={[Trait.ConfucianEducation]} value={courtTutorConfucianEducationTrait} toggle={toggleCourtTutorConfucianEducationTrait}></TraitRadio>
+        <ProbabilityMapSegmentChart probabilityMap={courtTutorResult} />
       </div>
     }
   </div>;

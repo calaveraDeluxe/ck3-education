@@ -9,12 +9,11 @@
 - Add tooltips with explanations and caveats to each section
 - Tooltips sometimes overflows page
 - Describe Affinity better, include that it can be changed once and how
-- Maybe: change UI to tabs?
+- change UI to tabs
 - App: The Affinity should be a Radio component (not raw radio inputs)
 - Why are SkillRadio and TraitRadio dedicated components?
 - What are Northern Stories and Noble Adoption tradition?
-- Educator (Court Tutor vs Guardian vs Guru): in some cases, e.g. when adding education points in education_point_acquisition_support_effect, the game
-  checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of them (e.g. Beacon of Learning).
+- Educator (Court Tutor vs Guardian vs Guru): in some cases, e.g. when adding education points in education_point_acquisition_support_effect, the game checks for either a Guardian or, if none present, a Court Tutor. in other cases, it only considers one of them (e.g. Beacon of Learning).
   - We could ask for all relvant info (Learning skill, taught Skill, Traits, traditions) from the court tutor only if no Guardian is set and then use that info.
 
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
@@ -36,6 +35,12 @@
 
 - Icons:
   - university -> https://ck3.paradoxwikis.com/Special_districts#Universities
+
+- Replace React.ReactElement with React.ReactNode
+- unify exports (remove export default)
+- document what educator means (guardian -> court tutor -> guru)
+- in tooltip, document what each option roughly does (e.g. changes probability, is applied at 16th birthday etc.)
+- better colors for "Spouse Patronge point distribution" chart
 
 ---------------------------------
 
