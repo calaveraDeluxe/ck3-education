@@ -23,7 +23,6 @@
   - Consolidate runs of very low numbers at start/end into one entry?
 - Use a high number precision lib?
 - Checkboxes have an ContentOutsideLabel slot(?), use that for all tooltips
-- Use Zod when loading from fragment
 - When setting fragment, use pushState (or whatever the "new" history api is called) instead of `window.location.hash` to prevent spamming the history
   - currently you can go back, but we dont react to the fragment change (do we want to?)
 - Educator: when the child focus is learning, the educator settings have 2 independent learning sliders

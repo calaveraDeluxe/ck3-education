@@ -1,119 +1,93 @@
 import _ from "lodash";
 import LZUTF8 from "lzutf8";
 import { Affinity, Aptitude, Modifier, Skill, Trait } from "./ck3Info";
+import { z } from "zod";
 
 
-export type Settings = {
-  childEducationFocusSkill: Skill;
-  childIntellectTrait: Trait | undefined;
-  childWisdomTrait: Trait | undefined;
-  childInbredTrait: Trait | undefined;
-  childBastardTrait: Trait | undefined;
-  childCultureHasTraditionCharismatic: boolean;
-  childCultureHasTraditionAgrarian: boolean;
-  childCultureHasTraditionFamilyEntrepreneurship: boolean;
-  childReligionHasSpecialDoctrineAhimsa: boolean;
-  childDynastyHasKinLegacyStudiousYouth: boolean;
-  childEducationAffinity: Affinity;
-  childModifierStudyingAtUniversity: Modifier | undefined;
-  childEstateHasEducationHall: boolean;
-  childDynastyHasLegitimacyLegacyDieuEtMonDroit: boolean;
-  childCourtHasGovernmentMonasticHolyOrder: boolean;
+const TraitParser = z.enum(Trait);
+const SkillParser = z.enum(Object.values(Skill));
+const AffinityParser = z.enum(Object.values(Affinity));
+const ModifierParser = z.enum(Object.values(Modifier));
+const AptitudeParser = z.enum(Object.values(Aptitude));
 
-  hasEducator: boolean;
-  educatorIntellectTrait: Trait | undefined;
-  educatorWisdomTrait: Trait | undefined;
-  educatorTrainingSkillValue: number;
-  educatorLearningSkillValue: number;
-  educatorCultureHasTraditionStoryteller: boolean;
-  educatorCultureHasTraditionNobleAdoption: boolean;
-  educatorCultureHasTraditionDynasticPragmatism: boolean; // called tradition_tgp_japanese_houses
-  educatorCultureHasTraditionNorthernStories: boolean;
-  guardianCultureHasTraditionBeaconOfLearning: boolean;
-  educatorHouseHasAttributeService: boolean;
+const OptionalBool = z.boolean().optional().default(false);
 
-  hasCourtTutor: boolean;
-  courtTutorAptitude: Aptitude;
-  courtTutorConfucianEducationTrait: Trait | undefined;
-  childModifierSpecialTutelage: Modifier | undefined;
+const SettingsParser = z.object({
+  childEducationFocusSkill: SkillParser.default(Skill.Diplomacy),
+  childIntellectTrait: TraitParser.optional(),
+  childWisdomTrait: TraitParser.optional(),
+  childInbredTrait: TraitParser.optional(),
+  childBastardTrait: TraitParser.optional(),
+  childCultureHasTraditionCharismatic: OptionalBool,
+  childCultureHasTraditionAgrarian: OptionalBool,
+  childCultureHasTraditionFamilyEntrepreneurship: OptionalBool,
+  childReligionHasSpecialDoctrineAhimsa: OptionalBool,
+  childDynastyHasKinLegacyStudiousYouth: OptionalBool,
+  childEducationAffinity: AffinityParser.optional().default(Affinity.Neutral),
+  childModifierStudyingAtUniversity: ModifierParser.optional(),
+  childEstateHasEducationHall: OptionalBool,
+  childDynastyHasLegitimacyLegacyDieuEtMonDroit: OptionalBool,
+  childCourtHasGovernmentMonasticHolyOrder: OptionalBool,
 
-  hostHasSpouse: boolean;
-  hostSpouseIsParentOfChild: boolean;
-  hostSpouseOpinionOfChild: number;
-  hostSpouseOpinionOfLiege: number;
-  hostSpousesSpouseIsParentOfChild: boolean;
-  hostSpouseScholarTrait: Trait | undefined;
-  hostSpouseModifierLearning: Modifier | undefined;
-  hostSpouseLearningSkillValue: number;
-  hostSpouseIsPerformingPatronageTask: boolean;
-};
+  hasEducator: OptionalBool,
+  educatorIntellectTrait: TraitParser.optional(),
+  educatorWisdomTrait: TraitParser.optional(),
+  educatorTrainingSkillValue: z.number().optional().default(0),
+  educatorLearningSkillValue: z.number().optional().default(0),
+  educatorCultureHasTraditionStoryteller: OptionalBool,
+  educatorCultureHasTraditionNobleAdoption: OptionalBool,
+  educatorCultureHasTraditionDynasticPragmatism: OptionalBool,
+  educatorCultureHasTraditionNorthernStories: OptionalBool,
+  guardianCultureHasTraditionBeaconOfLearning: OptionalBool,
+  educatorHouseHasAttributeService: OptionalBool,
 
-const defaultSettings: Readonly<Settings> = {
-  childEducationFocusSkill: Skill.Diplomacy,
-  childIntellectTrait: undefined,
-  childWisdomTrait: undefined,
-  childInbredTrait: undefined,
-  childBastardTrait: undefined,
-  childCultureHasTraditionCharismatic: false,
-  childCultureHasTraditionAgrarian: false,
-  childCultureHasTraditionFamilyEntrepreneurship: false,
-  childReligionHasSpecialDoctrineAhimsa: false,
-  childDynastyHasKinLegacyStudiousYouth: false,
-  childEducationAffinity: Affinity.Neutral,
-  childModifierStudyingAtUniversity: undefined,
-  childEstateHasEducationHall: false,
-  childDynastyHasLegitimacyLegacyDieuEtMonDroit: false,
-  childCourtHasGovernmentMonasticHolyOrder: false,
+  hasCourtTutor: OptionalBool,
+  courtTutorAptitude: AptitudeParser.optional().default(Aptitude.Average),
+  courtTutorConfucianEducationTrait: TraitParser.optional(),
+  childModifierSpecialTutelage: ModifierParser.optional(),
 
-  hasEducator: false,
-  educatorIntellectTrait: undefined,
-  educatorWisdomTrait: undefined,
-  educatorTrainingSkillValue: 0,
-  educatorLearningSkillValue: 0,
-  educatorCultureHasTraditionStoryteller: false,
-  educatorCultureHasTraditionNobleAdoption: false,
-  educatorCultureHasTraditionDynasticPragmatism: false,
-  educatorCultureHasTraditionNorthernStories: false,
-  guardianCultureHasTraditionBeaconOfLearning: false,
-  educatorHouseHasAttributeService: false,
+  hostHasSpouse: OptionalBool,
+  hostSpouseIsParentOfChild: OptionalBool,
+  hostSpouseOpinionOfChild: z.number().optional().default(0),
+  hostSpouseOpinionOfLiege: z.number().optional().default(0),
+  hostSpousesSpouseIsParentOfChild: OptionalBool,
+  hostSpouseScholarTrait: TraitParser.optional(),
+  hostSpouseModifierLearning: ModifierParser.optional(),
+  hostSpouseLearningSkillValue: z.number().optional().default(0),
+  hostSpouseIsPerformingPatronageTask: OptionalBool,
+});
+export type Settings = z.infer<typeof SettingsParser>;
 
-  hasCourtTutor: false,
-  courtTutorAptitude: Aptitude.Terrible,
-  courtTutorConfucianEducationTrait: undefined,
-  childModifierSpecialTutelage: undefined,
+const defaultSettings = SettingsParser.parse({});
 
-  hostHasSpouse: false,
-  hostSpouseIsParentOfChild: false,
-  hostSpouseOpinionOfChild: 0,
-  hostSpouseOpinionOfLiege: 0,
-  hostSpousesSpouseIsParentOfChild: false,
-  hostSpouseScholarTrait: undefined,
-  hostSpouseModifierLearning: undefined,
-  hostSpouseLearningSkillValue: 0,
-  hostSpouseIsPerformingPatronageTask: false,
-};
 
 export function loadSettingsFromFragment(): Readonly<Settings> {
   const fragment = window.location.hash.substring(1);
-  if (fragment.length === 0) {
-    return defaultSettings;
-  }
-  try {
-    const json = LZUTF8.decompress(fragment, { inputEncoding: "Base64" });
-    const settings = JSON.parse(json) as Settings;
-    return { ...defaultSettings, ...settings };
-  } catch (e) {
-    if (e instanceof DOMException) {
-      console.error("error in loadSettingsFromFragment", e);
-      return defaultSettings;
-    } else {
-      throw e;
+  let rawSettings: unknown = {};
+
+  if (fragment.length > 0) {
+    try {
+      const json = LZUTF8.decompress(fragment, { inputEncoding: "Base64" });
+      rawSettings = JSON.parse(json);
+    } catch (e) {
+      if (e instanceof DOMException) {
+        console.error("error in loadSettingsFromFragment", e);
+      } else {
+        throw e;
+      }
     }
   }
+
+  const settings: Settings = SettingsParser.parse(rawSettings);
+  return settings;
+}
+
+function isSettingsKey(key: string): key is keyof typeof defaultSettings {
+  return key in defaultSettings;
 }
 
 export function saveSettingsToFragment(settings: Settings): void {
-  const json = JSON.stringify(settings);
+  const json = JSON.stringify(Object.fromEntries(Object.entries(settings).filter(([key, value]) => isSettingsKey(key) && value !== defaultSettings[key])));
   const base64 = LZUTF8.compress(json, { outputEncoding: "Base64" });
   window.location.hash = base64;
 }
