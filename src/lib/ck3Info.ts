@@ -17,51 +17,56 @@ educationLevelColors.set(4, { "--EducationLevel-color": "#00ff10" });
 
 export { educationLevelColors };
 
-export enum Trait {
-  Shrewd = 1,
-  GoodIntellect1,
-  GoodIntellect2,
-  GoodIntellect3,
-  Dull,
-  BadIntellect1,
-  BadIntellect2,
-  BadIntellect3,
-  Inbred,
-  Bastard,
-  LegitimizedBastard,
-  Erudite,
-  ConfucianEducation,
-}
+export const Trait = {
+  Shrewd: "Shrewd",
+  GoodIntellect1: "GoodIntellect1",
+  GoodIntellect2: "GoodIntellect2",
+  GoodIntellect3: "GoodIntellect3",
+  Dull: "Dull",
+  BadIntellect1: "BadIntellect1",
+  BadIntellect2: "BadIntellect2",
+  BadIntellect3: "BadIntellect3",
+  Inbred: "Inbred",
+  Bastard: "Bastard",
+  LegitimizedBastard: "LegitimizedBastard",
+  Erudite: "Erudite",
+  ConfucianEducation: "ConfucianEducation",
+} as const;
+export type Trait = keyof typeof Trait;
 
-export enum Affinity {
-  Positive = 1,
-  Neutral,
-  Negative
-}
+export const Affinity = {
+  Positive: "Positive",
+  Neutral: "Neutral",
+  Negative: "Negative",
+} as const;
+export type Affinity = keyof typeof Affinity;
 
-export enum Aptitude {
-  Terrible = 1,
-  Poor,
-  Average,
-  Good,
-  Excellent
-}
+export const Aptitude = {
+  Terrible: "Terrible",
+  Poor: "Poor",
+  Average: "Average",
+  Good: "Good",
+  Excellent: "Excellent",
+} as const;
+export type Aptitude = keyof typeof Aptitude;
 
-export enum Skill {
-  Diplomacy = 1,
-  Martial,
-  Stewardship,
-  Intrigue,
-  Learning,
-  Prowess
-}
+export const Skill = {
+  Diplomacy: "Diplomacy",
+  Martial: "Martial",
+  Stewardship: "Stewardship",
+  Intrigue: "Intrigue",
+  Learning: "Learning",
+  Prowess: "Prowess",
+} as const;
+export type Skill = keyof typeof Skill;
 
-export enum Modifier {
-  Learning1 = 1,
-  Learning2,
-  SpecialTutelage,
-  StudyingAtUniversity,
-}
+export const Modifier = {
+  Learning1: "Learning1",
+  Learning2: "Learning2",
+  SpecialTutelage: "SpecialTutelage",
+  StudyingAtUniversity: "StudyingAtUniversity",
+} as const;
+export type Modifier = keyof typeof Modifier;
 
 export const modifierToIcon = new Map<Modifier, string>();
 modifierToIcon.set(Modifier.Learning1, modifierIcons.learning_positive);
@@ -76,34 +81,34 @@ modifierToName.set(Modifier.SpecialTutelage, "Special Tutelage");
 modifierToName.set(Modifier.StudyingAtUniversity, "Studying At University");
 
 export const traitToIcon = new Map<Trait, string>();
-traitToIcon.set(Trait.BadIntellect1, traitIcons.Trait_intellect_bad_1);
-traitToIcon.set(Trait.BadIntellect2, traitIcons.Trait_intellect_bad_2);
-traitToIcon.set(Trait.BadIntellect3, traitIcons.Trait_intellect_bad_3);
-traitToIcon.set(Trait.GoodIntellect1, traitIcons.Trait_intellect_good_1);
-traitToIcon.set(Trait.GoodIntellect2, traitIcons.Trait_intellect_good_2);
-traitToIcon.set(Trait.GoodIntellect3, traitIcons.Trait_intellect_good_3);
-traitToIcon.set(Trait.Dull, traitIcons.Trait_dull);
-traitToIcon.set(Trait.Shrewd, traitIcons.Trait_shrewd);
-traitToIcon.set(Trait.Inbred, traitIcons.Trait_inbred);
-traitToIcon.set(Trait.Bastard, traitIcons.Trait_bastard);
-traitToIcon.set(Trait.LegitimizedBastard, traitIcons.Trait_legitimized_bastard);
-traitToIcon.set(Trait.Erudite, traitIcons.Trait_scholar);
-traitToIcon.set(Trait.ConfucianEducation, traitIcons.Trait_confucian_education);
+traitToIcon.set("BadIntellect1", traitIcons.Trait_intellect_bad_1);
+traitToIcon.set("BadIntellect2", traitIcons.Trait_intellect_bad_2);
+traitToIcon.set("BadIntellect3", traitIcons.Trait_intellect_bad_3);
+traitToIcon.set("GoodIntellect1", traitIcons.Trait_intellect_good_1);
+traitToIcon.set("GoodIntellect2", traitIcons.Trait_intellect_good_2);
+traitToIcon.set("GoodIntellect3", traitIcons.Trait_intellect_good_3);
+traitToIcon.set("Dull", traitIcons.Trait_dull);
+traitToIcon.set("Shrewd", traitIcons.Trait_shrewd);
+traitToIcon.set("Inbred", traitIcons.Trait_inbred);
+traitToIcon.set("Bastard", traitIcons.Trait_bastard);
+traitToIcon.set("LegitimizedBastard", traitIcons.Trait_legitimized_bastard);
+traitToIcon.set("Erudite", traitIcons.Trait_scholar);
+traitToIcon.set("ConfucianEducation", traitIcons.Trait_confucian_education);
 
 export const traitToName = new Map<Trait, string>();
-traitToName.set(Trait.BadIntellect1, "Slow");
-traitToName.set(Trait.BadIntellect2, "Stupid");
-traitToName.set(Trait.BadIntellect3, "Imbecile");
-traitToName.set(Trait.GoodIntellect1, "Quick");
-traitToName.set(Trait.GoodIntellect2, "Intelligent");
-traitToName.set(Trait.GoodIntellect3, "Genius");
-traitToName.set(Trait.Dull, "Dull");
-traitToName.set(Trait.Shrewd, "Shrewd");
-traitToName.set(Trait.Inbred, "Inbred");
-traitToName.set(Trait.Bastard, "Bastard");
-traitToName.set(Trait.LegitimizedBastard, "Legitimized Bastard");
-traitToName.set(Trait.Erudite, "Erudite");
-traitToName.set(Trait.ConfucianEducation, "Confucian Education");
+traitToName.set("BadIntellect1", "Slow");
+traitToName.set("BadIntellect2", "Stupid");
+traitToName.set("BadIntellect3", "Imbecile");
+traitToName.set("GoodIntellect1", "Quick");
+traitToName.set("GoodIntellect2", "Intelligent");
+traitToName.set("GoodIntellect3", "Genius");
+traitToName.set("Dull", "Dull");
+traitToName.set("Shrewd", "Shrewd");
+traitToName.set("Inbred", "Inbred");
+traitToName.set("Bastard", "Bastard");
+traitToName.set("LegitimizedBastard", "Legitimized Bastard");
+traitToName.set("Erudite", "Erudite");
+traitToName.set("ConfucianEducation", "Confucian Education");
 
 export const skillToIcon = new Map<Skill, string>();
 skillToIcon.set(Skill.Diplomacy, skillIcons.Diplomacy);
