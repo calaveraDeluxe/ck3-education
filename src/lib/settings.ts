@@ -5,33 +5,37 @@ import { z } from "zod";
 
 
 const TraitParser = z.enum(Trait);
-const SkillParser = z.enum(Object.values(Skill));
-const AffinityParser = z.enum(Object.values(Affinity));
+const TraitParserOptional = TraitParser.optional().prefault(undefined);
 const ModifierParser = z.enum(Object.values(Modifier));
+const ModifierParserOptional = ModifierParser.optional().prefault(undefined);
+
+const AffinityParser = z.enum(Object.values(Affinity));
+const SkillParser = z.enum(Object.values(Skill));
 const AptitudeParser = z.enum(Object.values(Aptitude));
 
 const OptionalBool = z.boolean().optional().default(false);
 
 const SettingsParser = z.object({
   childEducationFocusSkill: SkillParser.default(Skill.Diplomacy),
-  childIntellectTrait: TraitParser.optional(),
-  childWisdomTrait: TraitParser.optional(),
-  childInbredTrait: TraitParser.optional(),
-  childBastardTrait: TraitParser.optional(),
+  childIntellectTrait: TraitParserOptional,
+  childWisdomTrait: TraitParserOptional,
+  childInbredTrait: TraitParserOptional,
+  childBastardTrait: TraitParserOptional,
   childCultureHasTraditionCharismatic: OptionalBool,
   childCultureHasTraditionAgrarian: OptionalBool,
   childCultureHasTraditionFamilyEntrepreneurship: OptionalBool,
   childReligionHasSpecialDoctrineAhimsa: OptionalBool,
   childDynastyHasKinLegacyStudiousYouth: OptionalBool,
   childEducationAffinity: AffinityParser.optional().default(Affinity.Neutral),
-  childModifierStudyingAtUniversity: ModifierParser.optional(),
+  childModifierSpecialTutelage: ModifierParserOptional,
+  childModifierStudyingAtUniversity: ModifierParserOptional,
   childEstateHasEducationHall: OptionalBool,
   childDynastyHasLegitimacyLegacyDieuEtMonDroit: OptionalBool,
   childCourtHasGovernmentMonasticHolyOrder: OptionalBool,
 
   hasEducator: OptionalBool,
-  educatorIntellectTrait: TraitParser.optional(),
-  educatorWisdomTrait: TraitParser.optional(),
+  educatorIntellectTrait: TraitParserOptional,
+  educatorWisdomTrait: TraitParserOptional,
   educatorTrainingSkillValue: z.number().optional().default(0),
   educatorLearningSkillValue: z.number().optional().default(0),
   educatorCultureHasTraditionStoryteller: OptionalBool,
@@ -43,23 +47,21 @@ const SettingsParser = z.object({
 
   hasCourtTutor: OptionalBool,
   courtTutorAptitude: AptitudeParser.optional().default(Aptitude.Average),
-  courtTutorConfucianEducationTrait: TraitParser.optional(),
-  childModifierSpecialTutelage: ModifierParser.optional(),
+  courtTutorConfucianEducationTrait: TraitParserOptional,
 
   hostHasSpouse: OptionalBool,
   hostSpouseIsParentOfChild: OptionalBool,
   hostSpouseOpinionOfChild: z.number().optional().default(0),
   hostSpouseOpinionOfLiege: z.number().optional().default(0),
   hostSpousesSpouseIsParentOfChild: OptionalBool,
-  hostSpouseScholarTrait: TraitParser.optional(),
-  hostSpouseModifierLearning: ModifierParser.optional(),
+  hostSpouseScholarTrait: TraitParserOptional,
+  hostSpouseModifierLearning: ModifierParserOptional,
   hostSpouseLearningSkillValue: z.number().optional().default(0),
   hostSpouseIsPerformingPatronageTask: OptionalBool,
 });
 export type Settings = z.infer<typeof SettingsParser>;
 
 const defaultSettings = SettingsParser.parse({});
-
 
 export function loadSettingsFromFragment(): Readonly<Settings> {
   const fragment = window.location.hash.substring(1);
@@ -87,7 +89,9 @@ function isSettingsKey(key: string): key is keyof typeof defaultSettings {
 }
 
 export function saveSettingsToFragment(settings: Settings): void {
-  const json = JSON.stringify(Object.fromEntries(Object.entries(settings).filter(([key, value]) => isSettingsKey(key) && value !== defaultSettings[key])));
+  const json = JSON.stringify(Object.fromEntries(
+    Object.entries(settings).filter(([key, value]) => isSettingsKey(key) && value !== defaultSettings[key])
+  ));
   const base64 = LZUTF8.compress(json, { outputEncoding: "Base64" });
   window.location.hash = base64;
 }
