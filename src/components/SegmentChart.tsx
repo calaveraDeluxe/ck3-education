@@ -18,7 +18,6 @@ export function SegmentChart({ entries }: SegmentChartParams): React.ReactNode {
           key={key}
           title={`${label} - ${(_.round(value * 100, 2))}%`}
         >
-          {label} ({`${_.round(value * 100, 2)}%`})
         </div>;
       })}
     </div>
