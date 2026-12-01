@@ -61,7 +61,7 @@ export function App(): React.ReactNode {
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={culturalTraditionBeaconOfLearningPoints} title="Beacon of Learning" />
+                  <EducationPointsBarChart probabilityMap={culturalTraditionBeaconOfLearningPoints} title="Beacon of Learning point distribution" />
                 </Column>
               </Row>
             </Column>
