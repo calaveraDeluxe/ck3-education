@@ -40,7 +40,10 @@
 - document what educator means (guardian -> court tutor -> guru)
 - in tooltip, document what each option roughly does (e.g. changes probability, is applied at 16th birthday etc.)
 - better colors for "Spouse Patronge point distribution" chart
-
+- start level at 1, not 0
+- Brand type for level, points
+- jotai state history for undo/redo
+  - there are o will be settings that need to be excluded from undo, how would that be done?
 ---------------------------------
 
 
