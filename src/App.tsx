@@ -33,15 +33,8 @@ export function App(): React.ReactNode {
                 <Column>
                   <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill} />
                 </Column>
-              </Row>
-              <Row>
                 <Column>
                   <EducationLevelBarChart probabilityMap={quantizedProbabilities} />
-                </Column>
-              </Row>
-              <Row>
-                <Column>
-                  <EducationLevelSegmentChart probabilityMap={quantizedProbabilities} />
                 </Column>
               </Row>
               <Row>
