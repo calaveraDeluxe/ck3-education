@@ -1,8 +1,6 @@
 import { z } from "zod";
 import icons from "../../scripts/icons.json";
 
-console.log(icons);
-
 
 const Icon = z.object({
   title: z.string(),
