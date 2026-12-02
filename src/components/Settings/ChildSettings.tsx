@@ -1,6 +1,6 @@
 import { useAtom } from "jotai";
 import { memo } from "react";
-import { Affinity, Modifier, Skill, Trait } from "../../lib/ck3Info";
+import { Affinity, BastardTrait, InbredTrait, IntellectTrait, Modifier, Skill, Trait, WisdomTrait } from "../../lib/ck3Info";
 import { useToggleAtom } from "../../lib/useToggleState";
 import { $childBastardTrait, $childCourtHasGovernmentMonasticHolyOrder, $childCultureHasTraditionAgrarian, $childCultureHasTraditionCharismatic, $childCultureHasTraditionFamilyEntrepreneurship, $childDynastyHasKinLegacyStudiousYouth, $childDynastyHasLegitimacyLegacyDieuEtMonDroit, $childEducationAffinity, $childEducationFocusSkill, $childEstateHasEducationHall, $childInbredTrait, $childIntellectTrait, $childModifierSpecialTutelage, $childModifierStudyingAtUniversity, $childReligionHasSpecialDoctrineAhimsa, $childWisdomTrait } from "../../store/store";
 import { Checkbox } from "../Checkbox";
@@ -9,14 +9,14 @@ import ModifierRadio from "../ModifierRadio";
 import { SettingsTooltip } from "../SettingsTooltip";
 import SkillRadio from "../SkillRadio";
 import Tooltip from "../Tooltip";
-import TraitRadio from "../TraitRadio";
+import { TraitRadio } from "../TraitRadio";
 
 
 const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
-const childIntellectTraitOptions = [Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3];
-const childWisdomTraitOptions = [Trait.Dull, Trait.Shrewd];
-const childInbredTraitOptions = [Trait.Inbred];
-const childBastardTraitOptions = [Trait.Bastard, Trait.LegitimizedBastard];
+const childIntellectTraitOptions = Object.values(IntellectTrait);
+const childWisdomTraitOptions = Object.values(WisdomTrait);
+const childInbredTraitOptions = Object.values(InbredTrait);
+const childBastardTraitOptions = Object.values(BastardTrait);
 
 type AffinityRadioProps = {
   childAffinity: Affinity;

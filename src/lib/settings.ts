@@ -1,11 +1,16 @@
 import _ from "lodash";
 import LZUTF8 from "lzutf8";
-import { Affinity, Aptitude, Modifier, Skill, Trait } from "./ck3Info";
+import { Affinity, Aptitude, BastardTrait, ConfucianEducationTrait, EruditeTrait, InbredTrait, IntellectTrait, Modifier, Skill, WisdomTrait } from "./ck3Info";
 import { z } from "zod";
 
 
-const TraitParser = z.enum(Trait);
-const TraitParserOptional = TraitParser.optional().prefault(undefined);
+const IntellectTraitParserOptional = z.enum(IntellectTrait).optional().prefault(undefined);
+const WisdomTraitParserOptional = z.enum(WisdomTrait).optional().prefault(undefined);
+const BastardTraitParserOptional = z.enum(BastardTrait).optional().prefault(undefined);
+const InbredTraitParserOptional = z.enum(InbredTrait).optional().prefault(undefined);
+const EruditeTraitParserOptional = z.enum(EruditeTrait).optional().prefault(undefined);
+const ConfucianEducationTraitParserOptional = z.enum(ConfucianEducationTrait).optional().prefault(undefined);
+
 const ModifierParser = z.enum(Object.values(Modifier));
 const ModifierParserOptional = ModifierParser.optional().prefault(undefined);
 
@@ -17,10 +22,10 @@ const OptionalBool = z.boolean().optional().default(false);
 
 const SettingsParser = z.object({
   childEducationFocusSkill: SkillParser.default(Skill.Diplomacy),
-  childIntellectTrait: TraitParserOptional,
-  childWisdomTrait: TraitParserOptional,
-  childInbredTrait: TraitParserOptional,
-  childBastardTrait: TraitParserOptional,
+  childIntellectTrait: IntellectTraitParserOptional,
+  childWisdomTrait: WisdomTraitParserOptional,
+  childInbredTrait: InbredTraitParserOptional,
+  childBastardTrait: BastardTraitParserOptional,
   childCultureHasTraditionCharismatic: OptionalBool,
   childCultureHasTraditionAgrarian: OptionalBool,
   childCultureHasTraditionFamilyEntrepreneurship: OptionalBool,
@@ -34,8 +39,8 @@ const SettingsParser = z.object({
   childCourtHasGovernmentMonasticHolyOrder: OptionalBool,
 
   hasEducator: OptionalBool,
-  educatorIntellectTrait: TraitParserOptional,
-  educatorWisdomTrait: TraitParserOptional,
+  educatorIntellectTrait: IntellectTraitParserOptional,
+  educatorWisdomTrait: WisdomTraitParserOptional,
   educatorTrainingSkillValue: z.number().optional().default(0),
   educatorLearningSkillValue: z.number().optional().default(0),
   educatorCultureHasTraditionStoryteller: OptionalBool,
@@ -47,14 +52,14 @@ const SettingsParser = z.object({
 
   hasCourtTutor: OptionalBool,
   courtTutorAptitude: AptitudeParser.optional().default(Aptitude.Average),
-  courtTutorConfucianEducationTrait: TraitParserOptional,
+  courtTutorConfucianEducationTrait: ConfucianEducationTraitParserOptional,
 
   hostHasSpouse: OptionalBool,
   hostSpouseIsParentOfChild: OptionalBool,
   hostSpouseOpinionOfChild: z.number().optional().default(0),
   hostSpouseOpinionOfLiege: z.number().optional().default(0),
   hostSpousesSpouseIsParentOfChild: OptionalBool,
-  hostSpouseScholarTrait: TraitParserOptional,
+  hostSpouseEruditeTrait: EruditeTraitParserOptional,
   hostSpouseModifierLearning: ModifierParserOptional,
   hostSpouseLearningSkillValue: z.number().optional().default(0),
   hostSpouseIsPerformingPatronageTask: OptionalBool,

@@ -6,8 +6,8 @@ type IconRadioParams<T extends string> = {
   options: T[];
   value: T | undefined;
   toggle: (trait: T) => void;
-  translations: Map<T, string>;
-  icons: Map<T, string>;
+  translations: Map<string, string>;
+  icons: Map<string, string>;
 };
 
 export default function IconRadio<T extends string>({ options, value, toggle, translations, icons }: IconRadioParams<T>): React.ReactNode {

@@ -10,7 +10,7 @@ import { monasticEducation } from "../education/monasticEducation";
 import { spousePatronage } from "../education/spousePatronage";
 import { university } from "../education/university";
 import { wardEducation } from "../education/wardEducation";
-import { Affinity, Skill } from "../lib/ck3Info";
+import { Affinity, IntellectTrait, Skill } from "../lib/ck3Info";
 import { applyProbabilityMapPointsFn, merge, PROBABILITY_MAP_IDENTITY } from "../lib/probability";
 import { debouncedSaveSettingsToFragment, loadSettingsFromFragment, Settings } from "../lib/settings";
 
@@ -90,12 +90,12 @@ export const $hostSpouseIsParentOfChild = atom(loadedSettings.hostSpouseIsParent
 export const $hostSpousesSpouseIsParentOfChild = atom(loadedSettings.hostSpousesSpouseIsParentOfChild);
 export const $hostSpouseOpinionOfChild = atom(loadedSettings.hostSpouseOpinionOfChild);
 export const $hostSpouseOpinionOfLiege = atom(loadedSettings.hostSpouseOpinionOfLiege);
-export const $hostSpouseScholarTrait = atom(loadedSettings.hostSpouseScholarTrait);
+export const $hostSpouseEruditeTrait = atom(loadedSettings.hostSpouseEruditeTrait);
 export const $hostSpouseLearningSkillValue = atom(loadedSettings.hostSpouseLearningSkillValue);
 export const $hostSpouseIsPerformingPatronageTask = atom(loadedSettings.hostSpouseIsPerformingPatronageTask);
 export const $hostSpouseModifierLearning = atom(loadedSettings.hostSpouseModifierLearning);
 
-export const $spouseTraits = atomCleanList([$hostSpouseScholarTrait]);
+export const $spouseTraits = atomCleanList([$hostSpouseEruditeTrait]);
 export const $spouseCharacterModifiers = atomCleanList([$hostSpouseModifierLearning]);
 
 
@@ -230,7 +230,7 @@ const $settings = atom<Settings>(get => {
     hostSpouseOpinionOfChild: get($hostSpouseOpinionOfChild),
     hostSpouseOpinionOfLiege: get($hostSpouseOpinionOfLiege),
     hostSpousesSpouseIsParentOfChild: get($hostSpousesSpouseIsParentOfChild),
-    hostSpouseScholarTrait: get($hostSpouseScholarTrait),
+    hostSpouseEruditeTrait: get($hostSpouseEruditeTrait),
     hostSpouseModifierLearning: get($hostSpouseModifierLearning),
     hostSpouseLearningSkillValue: get($hostSpouseLearningSkillValue),
     hostSpouseIsPerformingPatronageTask: get($hostSpouseIsPerformingPatronageTask),

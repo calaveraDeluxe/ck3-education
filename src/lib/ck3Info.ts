@@ -17,20 +17,38 @@ educationLevelColors.set(4, { "--EducationLevel-color": "#00ff10" });
 
 export { educationLevelColors };
 
-export const Trait = {
-  Shrewd: "Shrewd",
+export const IntellectTrait = {
   GoodIntellect1: "GoodIntellect1",
   GoodIntellect2: "GoodIntellect2",
   GoodIntellect3: "GoodIntellect3",
-  Dull: "Dull",
   BadIntellect1: "BadIntellect1",
   BadIntellect2: "BadIntellect2",
   BadIntellect3: "BadIntellect3",
-  Inbred: "Inbred",
-  Bastard: "Bastard",
-  LegitimizedBastard: "LegitimizedBastard",
-  Erudite: "Erudite",
-  ConfucianEducation: "ConfucianEducation",
+} as const;
+export type IntellectTrait = keyof typeof IntellectTrait;
+
+export const WisdomTrait = { Dull: "Dull", Shrewd: "Shrewd" } as const;
+export type WisdomTrait = keyof typeof WisdomTrait;
+
+export const BastardTrait = { Bastard: "Bastard", LegitimizedBastard: "LegitimizedBastard" } as const;
+export type BastardTrait = keyof typeof BastardTrait;
+
+export const InbredTrait = { Inbred: "Inbred" } as const;
+export type InbredTrait = keyof typeof InbredTrait;
+
+export const EruditeTrait = { Erudite: "Erudite" } as const;
+export type EruditeTrait = keyof typeof EruditeTrait;
+
+export const ConfucianEducationTrait = { ConfucianEducation: "ConfucianEducation" } as const;
+export type ConfucianEducationTrait = keyof typeof ConfucianEducationTrait;
+
+export const Trait = {
+  ...IntellectTrait,
+  ...WisdomTrait,
+  ...BastardTrait,
+  ...InbredTrait,
+  ...EruditeTrait,
+  ...ConfucianEducationTrait,
 } as const;
 export type Trait = keyof typeof Trait;
 

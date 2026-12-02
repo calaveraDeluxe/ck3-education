@@ -2,14 +2,14 @@ import cl from "classnames";
 import { useAtom } from "jotai";
 import { Modifier, Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $hostHasSpouse, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpouseScholarTrait, $hostSpousesSpouseIsParentOfChild } from "../store/store";
+import { $hostHasSpouse, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpouseEruditeTrait, $hostSpousesSpouseIsParentOfChild } from "../store/store";
 import { Checkbox } from "./Checkbox";
 import InputRangeInt from "./InputRangeInt";
 import InputRangeSkill from "./InputRangeSkill";
 import ModifierRadio from "./ModifierRadio";
 import OpinionText from "./OpinionText";
 import Tooltip from "./Tooltip";
-import TraitRadio from "./TraitRadio";
+import { TraitRadio } from "./TraitRadio";
 
 
 export function HostSpouseSettings(): React.ReactNode {
@@ -18,7 +18,7 @@ export function HostSpouseSettings(): React.ReactNode {
   const [hostSpousesSpouseIsParentOfChild, setHostSpousesSpouseIsParentOfChild] = useAtom($hostSpousesSpouseIsParentOfChild);
   const [hostSpouseOpinionOfChild, setHostSpouseOpinionOfChild] = useAtom($hostSpouseOpinionOfChild);
   const [hostSpouseOpinionOfLiege, setHostSpouseOpinionOfLiege] = useAtom($hostSpouseOpinionOfLiege);
-  const [hostSpouseScholarTrait, toggleHostSpouseScholarTrait] = useToggleAtom($hostSpouseScholarTrait);
+  const [hostSpouseEruditeTrait, toggleHostSpouseEruditeTrait] = useToggleAtom($hostSpouseEruditeTrait);
   const [hostSpouseLearningCharacterModifier, toggleHostSpouseLearningCharacterModifier] = useToggleAtom($hostSpouseModifierLearning);
   const [hostSpouseLearningSkillValue, setHostSpouseLearningSkillValue] = useAtom($hostSpouseLearningSkillValue);
   const [hostSpouseIsPerformingPatronageTask, setHostSpouseIsPerformingPatronageTask] = useAtom($hostSpouseIsPerformingPatronageTask);
@@ -39,7 +39,7 @@ export function HostSpouseSettings(): React.ReactNode {
         <InputRangeInt value={hostSpouseOpinionOfChild} onChange={setHostSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={hostSpouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>
         <InputRangeInt value={hostSpouseOpinionOfLiege} onChange={setHostSpouseOpinionOfLiege} min={-100} max={100}><OpinionText value={hostSpouseOpinionOfLiege} /> Spouse opinion of liege</InputRangeInt>
         Traits:
-        <TraitRadio options={[Trait.Erudite]} value={hostSpouseScholarTrait} toggle={toggleHostSpouseScholarTrait}></TraitRadio>
+        <TraitRadio options={[Trait.Erudite]} value={hostSpouseEruditeTrait} toggle={toggleHostSpouseEruditeTrait}></TraitRadio>
         Character Modifiers:
         <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={hostSpouseLearningCharacterModifier} toggle={toggleHostSpouseLearningCharacterModifier}></ModifierRadio>
         <InputRangeSkill skill={Skill.Learning} setSkillValue={setHostSpouseLearningSkillValue} skillValue={hostSpouseLearningSkillValue}>Spouse learning skill</InputRangeSkill>

@@ -7,7 +7,7 @@ import { Checkbox } from "./Checkbox";
 import Icon from "./Icon";
 import InputRangeSkill from "./InputRangeSkill";
 import { SettingsTooltip } from "./SettingsTooltip";
-import TraitRadio from "./TraitRadio";
+import { TraitRadio } from "./TraitRadio";
 
 
 export function EducatorSettings(): React.ReactNode {

@@ -1,12 +1,12 @@
 import { Trait, traitToIcon, traitToName } from "../lib/ck3Info";
 import IconRadio from "./IconRadio";
 
-type TraitRadioParams = {
-  options: Trait[];
-  value: Trait | undefined;
-  toggle: (trait: Trait) => void;
+type TraitRadioParams<T extends Trait> = {
+  options: T[];
+  value: T | undefined;
+  toggle: (trait: T) => void;
 };
 
-export function TraitRadio({ options, value, toggle }: TraitRadioParams): React.ReactNode {
+export function TraitRadio<T extends Trait>({ options, value, toggle }: TraitRadioParams<T>): React.ReactNode {
   return <IconRadio options={options} value={value} toggle={toggle} translations={traitToName} icons={traitToIcon}></IconRadio>;
 }

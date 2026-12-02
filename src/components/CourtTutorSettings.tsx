@@ -6,7 +6,7 @@ import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorRes
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
 import { Checkbox } from "./Checkbox";
 import Tooltip from "./Tooltip";
-import TraitRadio from "./TraitRadio";
+import { TraitRadio } from "./TraitRadio";
 import { ProbabilityMapSegmentChart } from "./ProbabilityMapSegmentChart";
 
 
