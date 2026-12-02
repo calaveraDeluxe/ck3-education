@@ -9,7 +9,6 @@
 - Add tooltips with explanations and caveats to each section
 - Tooltips sometimes overflows page
 - Describe Affinity better, include that it can be changed once and how
-- change UI to tabs
 - App: The Affinity should be a Radio component (not raw radio inputs)
 - Why are SkillRadio and TraitRadio dedicated components?
 - What are Northern Stories and Noble Adoption tradition?
@@ -28,7 +27,6 @@
 - Educator: when the child focus is learning, the educator settings have 2 independent learning sliders
 - have a compare function that locks in the current settings and compares them to whatever is selected later
 - check that the order of effects is the same as in game; this is relevant for e.g. Beacon of Learning
-- In some places variables/fields have a type of Skill/Trait where we know more precisly what Skills/Traits can be selected
 
 - check all places where `education_point_acquisition_effect` is called in addition to `on_birthday_childhood`
 
