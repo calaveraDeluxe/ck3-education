@@ -303,6 +303,8 @@ export const miscIcons = {
   Yes: "https://central.paradoxwikis.com/images/7/77/Yes.png",
   No: "https://central.paradoxwikis.com/images/0/04/No.png",
   Child: "https://ck3.paradoxwikis.com/images/8/87/Child.png",
+  Icon_cross: "https://ck3.paradoxwikis.com/images/e/e4/Icon_cross.png",
+  Icon_check: "https://ck3.paradoxwikis.com/images/0/0f/Icon_check.png",
 };
 
 export const skillIcons = {

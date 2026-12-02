@@ -1,5 +1,6 @@
 import React from "react";
 import { ReactNode } from "react";
+import Icon from "./Icon";
 
 
 type ContentOutsideLabelParams = {
@@ -30,7 +31,8 @@ export function Checkbox({ value, onChange, children }: CheckboxParams): React.R
 
   return <div className='Checkbox'>
     <label className='Checkbox-Label'>
-      <input type="checkbox" className='Checkbox-Input' checked={value} onChange={() => onChange(!value)} />
+      <Icon icon={value ? "Icon_check" : "Icon_cross"} size="sm" />
+      <input type="checkbox" className='Checkbox-Input' checked={value} onChange={() => onChange(!value)} style={{ display: "none" }} />
       {content}
     </label>
     {contentOutsideLabel}

@@ -15,6 +15,9 @@ import { applyProbabilityMapPointsFn, merge, PROBABILITY_MAP_IDENTITY } from "..
 import { debouncedSaveSettingsToFragment, loadSettingsFromFragment, Settings } from "../lib/settings";
 
 
+export type TabName = "child-settings" | "educator-settings" | "court-tutor-settings" | "host-spouse-settings";
+export const $selectedTab = atom<TabName>("child-settings");
+
 const store = getDefaultStore();
 
 const loadedSettings = loadSettingsFromFragment();

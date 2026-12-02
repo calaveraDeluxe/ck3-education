@@ -121,6 +121,25 @@
   align-self: start;
 }
 
+.SettingsTabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.SettingsTabs-Tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  border: 1px solid #b4b4b4;
+  border-radius: 0;
+}
+
+.SettingsTabs-Tab--Active {
+  font-weight: bold;
+}
+
 .SettingsSection {
   margin-bottom: 1rem;
   padding: 1rem;
@@ -131,6 +150,13 @@
   display: flex;
   align-items: center;
   font-size: 1.2rem;
+}
+
+.SettingsSection-Body .IconRadio,
+.SettingsSection-Body .InputRange,
+.SettingsSection-Body .Checkbox,
+.SettingsSection-Body .Radio {
+  margin-bottom: 0.5rem;
 }
 
 .SettingsSection--open .SettingsSection-Header {
