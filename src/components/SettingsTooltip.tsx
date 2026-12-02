@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import Tooltip from "./Tooltip";
+import { Tooltip } from "./Tooltip";
 
 const dlcs = {
   RoyalCourt: "Royal Court",

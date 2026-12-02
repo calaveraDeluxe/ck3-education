@@ -8,7 +8,7 @@ import InputRangeInt from "./InputRangeInt";
 import InputRangeSkill from "./InputRangeSkill";
 import ModifierRadio from "./ModifierRadio";
 import OpinionText from "./OpinionText";
-import Tooltip from "./Tooltip";
+import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 
 

@@ -8,7 +8,7 @@ import Icon from "../Icon";
 import ModifierRadio from "../ModifierRadio";
 import { SettingsTooltip } from "../SettingsTooltip";
 import SkillRadio from "../SkillRadio";
-import Tooltip from "../Tooltip";
+import { Tooltip } from "../Tooltip";
 import { TraitRadio } from "../TraitRadio";
 
 

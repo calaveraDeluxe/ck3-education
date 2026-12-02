@@ -5,7 +5,7 @@ import { useToggleAtom } from "../lib/useToggleState";
 import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorResult, $hasCourtTutor } from "../store/store";
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
 import { Checkbox } from "./Checkbox";
-import Tooltip from "./Tooltip";
+import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 import { ProbabilityMapSegmentChart } from "./ProbabilityMapSegmentChart";
 
