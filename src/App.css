@@ -1,3 +1,15 @@
+@define-mixin icon-highlight {
+  filter: grayscale(0) drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
+    drop-shadow(0 var(--icon-highlight-boder-width) 0 var(--icon-highlight-border-color))
+    drop-shadow(calc(var(--icon-highlight-boder-width) * -1) 0 0 var(--icon-highlight-border-color))
+    drop-shadow(0 calc(var(--icon-highlight-boder-width) * -1) 0 var(--icon-highlight-border-color));
+}
+
+:root {
+  --icon-highlight-boder-width: 1.5px;
+  --icon-highlight-border-color: #b5b5b5;
+}
+
 #root {
   display: flex;
   align-items: start;
@@ -60,8 +72,6 @@
 
 .IconRadio-Button {
   filter: grayscale(1);
-  --active-boder-width: 1.5px;
-  --active-border-color: #b5b5b5;
   width: 48px;
   transition: filter 0.15s;
   cursor: pointer;
@@ -73,10 +83,7 @@
 
 .IconRadio-Button--active,
 .IconRadio-Button:hover.IconRadio-Button--active {
-  /*filter: grayscale(0) drop-shadow(var(--active-boder-width) 0 0 var(--active-border-color));*/
-  filter: grayscale(0) drop-shadow(var(--active-boder-width) 0 0 var(--active-border-color))
-    drop-shadow(0 var(--active-boder-width) 0 var(--active-border-color)) drop-shadow(calc(var(--active-boder-width) * -1) 0 0 var(--active-border-color))
-    drop-shadow(0 calc(var(--active-boder-width) * -1) 0 var(--active-border-color));
+  @mixin icon-highlight;
 }
 
 .Radio {
@@ -165,8 +172,6 @@
 
 .Tooltip {
   display: inline-flex;
-  --active-boder-width: 1.5px;
-  --active-border-color: #b5b5b5;
   position: relative;
   margin-left: 0.25rem;
   cursor: pointer;
@@ -174,7 +179,7 @@
 }
 
 .Tooltip.Tooltip--stuck {
-  --active-border-color: #e8c88c;
+  --icon-highlight-border-color: #e8c88c;
 }
 
 .Tooltip-Image {
@@ -182,9 +187,7 @@
 }
 
 .Tooltip--open .Tooltip-Image {
-  filter: grayscale(0) drop-shadow(var(--active-boder-width) 0 0 var(--active-border-color))
-    drop-shadow(0 var(--active-boder-width) 0 var(--active-border-color)) drop-shadow(calc(var(--active-boder-width) * -1) 0 0 var(--active-border-color))
-    drop-shadow(0 calc(var(--active-boder-width) * -1) 0 var(--active-border-color));
+  @mixin icon-highlight;
 }
 
 .Tooltip-Content {
@@ -237,14 +240,6 @@
 }
 
 .Icon {
-  --active-boder-width: 0.9px;
-  --active-border-color: #b5b5b550;
-  --filter-outline: grayscale(0) drop-shadow(var(--active-boder-width) 0 0 var(--active-border-color))
-    drop-shadow(0 var(--active-boder-width) 0 var(--active-border-color)) drop-shadow(calc(var(--active-boder-width) * -1) 0 0 var(--active-border-color))
-    drop-shadow(0 calc(var(--active-boder-width) * -1) 0 var(--active-border-color));
-}
-
-.Icon {
   width: 32px;
 }
 
@@ -270,7 +265,9 @@
 
 .Icon--legacyTrack {
   alignment-baseline: text-bottom;
-  filter: var(--filter-outline);
+  --icon-highlight-boder-width: 0.9px;
+  --icon-highlight-border-color: #b5b5b550;
+  @mixin icon-highlight;
 }
 
 .EducationLevelTable-LevelValue {
