@@ -1,4 +1,4 @@
-@mixin icon-highlight {
+@mixin icon-highlight() {
   filter: grayscale(0) drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
     drop-shadow(0 var(--icon-highlight-boder-width) 0 var(--icon-highlight-border-color))
     drop-shadow(calc(var(--icon-highlight-boder-width) * -1) 0 0 var(--icon-highlight-border-color))
@@ -286,6 +286,12 @@
 
 .Checkbox-Input {
   margin: 0 0.2rem 0 0;
+}
+
+.Checkbox:hover .Checkbox-Icon {
+  --icon-highlight-boder-width: 0.9px;
+  --icon-highlight-border-color: #b5b5b550;
+  @include icon-highlight;
 }
 
 .IconGrid {

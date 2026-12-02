@@ -31,7 +31,7 @@ export function Checkbox({ value, onChange, children }: CheckboxParams): React.R
 
   return <div className='Checkbox'>
     <label className='Checkbox-Label'>
-      <Icon icon={value ? "Icon_check" : "Icon_cross"} size="sm" />
+      <Icon icon={value ? "Icon_check" : "Icon_cross"} size="sm" className="Checkbox-Icon" />
       <input type="checkbox" className='Checkbox-Input' checked={value} onChange={() => onChange(!value)} style={{ display: "none" }} />
       {content}
     </label>
