@@ -1,14 +1,13 @@
 import { useAtom } from "jotai";
-import { memo } from "react";
-import { Affinity, BastardTrait, InbredTrait, IntellectTrait, Modifier, Skill, Trait, WisdomTrait } from "../../lib/ck3Info";
+import { BastardTrait, InbredTrait, IntellectTrait, Modifier, Skill, WisdomTrait } from "../../lib/ck3Info";
 import { useToggleAtom } from "../../lib/useToggleState";
 import { $childBastardTrait, $childCourtHasGovernmentMonasticHolyOrder, $childCultureHasTraditionAgrarian, $childCultureHasTraditionCharismatic, $childCultureHasTraditionFamilyEntrepreneurship, $childDynastyHasKinLegacyStudiousYouth, $childDynastyHasLegitimacyLegacyDieuEtMonDroit, $childEducationAffinity, $childEducationFocusSkill, $childEstateHasEducationHall, $childInbredTrait, $childIntellectTrait, $childModifierSpecialTutelage, $childModifierStudyingAtUniversity, $childReligionHasSpecialDoctrineAhimsa, $childWisdomTrait } from "../../store/store";
+import { AffinityRadio } from "../AffinityRadio";
 import { Checkbox } from "../Checkbox";
 import Icon from "../Icon";
 import ModifierRadio from "../ModifierRadio";
 import { SettingsTooltip } from "../SettingsTooltip";
 import SkillRadio from "../SkillRadio";
-import { Tooltip } from "../Tooltip";
 import { TraitRadio } from "../TraitRadio";
 
 
@@ -17,23 +16,6 @@ const childIntellectTraitOptions = Object.values(IntellectTrait);
 const childWisdomTraitOptions = Object.values(WisdomTrait);
 const childInbredTraitOptions = Object.values(InbredTrait);
 const childBastardTraitOptions = Object.values(BastardTrait);
-
-type AffinityRadioProps = {
-  childAffinity: Affinity;
-  setChildAffinity: (affinity: Affinity) => void;
-};
-
-const AffinityRadio = memo(function ({ childAffinity, setChildAffinity }: AffinityRadioProps): React.ReactNode {
-  return <div className='Radio'>
-    Affinity:
-    <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Negative} checked={childAffinity === Affinity.Negative} onChange={() => setChildAffinity(Affinity.Negative)} /> Negative</label>
-    <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Neutral} checked={childAffinity === Affinity.Neutral} onChange={() => setChildAffinity(Affinity.Neutral)} /> Neutral</label>
-    <label className='Radio-Label'><input className='Radio-Input' name="childAffinity" type="radio" value={Affinity.Positive} checked={childAffinity === Affinity.Positive} onChange={() => setChildAffinity(Affinity.Positive)} /> Positive</label>
-    <Tooltip>
-      Whether or not the child has an affinity for the choosen Education Focus
-    </Tooltip>
-  </div>;
-});
 
 export function ChildSettings(): React.ReactNode {
   const [childEducationFocusSkill, setChildEducationFocusSkill] = useAtom($childEducationFocusSkill);
