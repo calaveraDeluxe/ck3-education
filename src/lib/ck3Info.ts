@@ -18,12 +18,12 @@ educationLevelColors.set(4, { "--EducationLevel-color": "#00ff10" });
 export { educationLevelColors };
 
 export const IntellectTrait = {
-  GoodIntellect1: "GoodIntellect1",
-  GoodIntellect2: "GoodIntellect2",
-  GoodIntellect3: "GoodIntellect3",
   BadIntellect1: "BadIntellect1",
   BadIntellect2: "BadIntellect2",
   BadIntellect3: "BadIntellect3",
+  GoodIntellect1: "GoodIntellect1",
+  GoodIntellect2: "GoodIntellect2",
+  GoodIntellect3: "GoodIntellect3",
 } as const;
 export type IntellectTrait = keyof typeof IntellectTrait;
 
