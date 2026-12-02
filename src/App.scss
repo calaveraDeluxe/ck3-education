@@ -1,4 +1,4 @@
-@define-mixin icon-highlight {
+@mixin icon-highlight {
   filter: grayscale(0) drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
     drop-shadow(0 var(--icon-highlight-boder-width) 0 var(--icon-highlight-border-color))
     drop-shadow(calc(var(--icon-highlight-boder-width) * -1) 0 0 var(--icon-highlight-border-color))
@@ -83,7 +83,7 @@
 
 .IconRadio-Button--active,
 .IconRadio-Button:hover.IconRadio-Button--active {
-  @mixin icon-highlight;
+  @include icon-highlight;
 }
 
 .Radio {
@@ -187,7 +187,7 @@
 }
 
 .Tooltip--open .Tooltip-Image {
-  @mixin icon-highlight;
+  @include icon-highlight;
 }
 
 .Tooltip-Content {
@@ -267,7 +267,7 @@
   alignment-baseline: text-bottom;
   --icon-highlight-boder-width: 0.9px;
   --icon-highlight-border-color: #b5b5b550;
-  @mixin icon-highlight;
+  @include icon-highlight;
 }
 
 .EducationLevelTable-LevelValue {

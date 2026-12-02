@@ -1,7 +1,7 @@
 import cl from "classnames";
 import { useAtom, useAtomValue } from "jotai";
 import { Activity } from "react";
-import "./App.css";
+import "./App.scss";
 import Column from "./components/Column";
 import { CourtTutorSettings } from "./components/CourtTutorSettings";
 import EducationLevelBarChart from "./components/EducationLevelBarChart";
