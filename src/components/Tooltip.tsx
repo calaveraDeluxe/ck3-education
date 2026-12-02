@@ -23,6 +23,11 @@ document.addEventListener("click", event => {
   }
 });
 
+function clearTimeoutRef(timeoutRef: React.RefObject<number | undefined>): void {
+  clearTimeout(timeoutRef.current);
+  timeoutRef.current = undefined;
+}
+
 type TooltipParams = React.PropsWithChildren<{
   iconName?: keyof typeof miscIcons;
 }>;
@@ -34,33 +39,26 @@ export function Tooltip({ children, iconName }: TooltipParams): React.ReactNode 
   const timeoutRef = useRef<number>(undefined);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const onOutsideClick = useCallback(() => {
-    setStuck(false);
-  }, []);
-
+  const onOutsideClick = useCallback(() => setStuck(false), []);
   useOutsideClick(containerRef, onOutsideClick);
 
   const onClick: MouseEventHandler = useCallback((event) => {
     event.preventDefault();
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = undefined;
+    clearTimeoutRef(timeoutRef);
     setStuck(!stuck);
   }, [stuck]);
 
-  function onMouseEnter(): void {
+  const onMouseEnter = useCallback(() => {
     if (timeoutRef.current === undefined && !stuck) {
-      timeoutRef.current = setTimeout(() => {
-        setStuck(true);
-      }, 1000);
+      timeoutRef.current = setTimeout(() => setStuck(true), 1000);
     }
     setHover(true);
-  }
+  }, [stuck]);
 
-  function onMouseLeave(): void {
-    clearTimeout(timeoutRef.current);
-    timeoutRef.current = undefined;
+  const onMouseLeave = useCallback(() => {
+    clearTimeoutRef(timeoutRef);
     setHover(false);
-  }
+  }, []);
 
   const icon = iconName ? miscIcons[iconName] : miscIcons.Unknown;
   const open = hover || stuck;
