@@ -3,7 +3,7 @@ import { allIcons } from "../assets/all_icons";
 import _ from "lodash";
 
 
-export function Icons(): React.ReactElement {
+export function Icons(): React.ReactNode {
   const [query, setQuery] = useState("");
 
   const minSize = _.minBy(allIcons, i => i.size);

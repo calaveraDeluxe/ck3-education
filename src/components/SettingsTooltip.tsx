@@ -20,7 +20,7 @@ type SettingsTooltipProps = {
   requiresDlc?: keyof typeof dlcs;
 };
 
-export function SettingsTooltip({ children, wikiPath, requiresDlc }: SettingsTooltipProps): React.ReactElement {
+export function SettingsTooltip({ children, wikiPath, requiresDlc }: SettingsTooltipProps): React.ReactNode {
   return <Tooltip>
     {children}
     {requiresDlc !== undefined ? <div><em>(Requires the "{dlcs[requiresDlc]}" DLC)</em></div> : null}

@@ -33,7 +33,6 @@
 - Icons:
   - university -> https://ck3.paradoxwikis.com/Special_districts#Universities
 
-- Replace React.ReactElement with React.ReactNode
 - unify exports (remove export default)
 - document what educator means (guardian -> court tutor -> guru)
 - in tooltip, document what each option roughly does (e.g. changes probability, is applied at 16th birthday etc.)

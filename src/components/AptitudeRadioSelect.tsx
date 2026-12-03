@@ -6,7 +6,7 @@ type AptitudeRadioSelectProps = React.PropsWithChildren<{
   aptitude: Aptitude;
   onChange: (aptitude: Aptitude) => void;
 }>;
-export function AptitudeRadioSelect({ name, aptitude, onChange, children }: AptitudeRadioSelectProps): React.ReactElement {
+export function AptitudeRadioSelect({ name, aptitude, onChange, children }: AptitudeRadioSelectProps): React.ReactNode {
 
   return <div className='Radio'>
     Aptitude:
