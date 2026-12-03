@@ -26,7 +26,7 @@ type EducationPointsBarChartProps = {
   title: string;
 };
 
-export default function EducationPointsBarChart({ probabilityMap, title }: EducationPointsBarChartProps): React.ReactNode {
+export function EducationPointsBarChart({ probabilityMap, title }: EducationPointsBarChartProps): React.ReactNode {
   const entries = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
 
   return <BarVerticalChart entries={entries} title={title}></BarVerticalChart>;

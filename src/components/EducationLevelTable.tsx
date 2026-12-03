@@ -9,7 +9,7 @@ type EducationLevelTableProps = {
   childEducationFocusSkill: Skill;
 };
 
-export default function EducationLevelTable({ probabilityMap, childEducationFocusSkill }: EducationLevelTableProps): React.ReactNode {
+export function EducationLevelTable({ probabilityMap, childEducationFocusSkill }: EducationLevelTableProps): React.ReactNode {
   const styleFn = (level: number): Record<string, string> => educationLevelColors.get(level) || {};
   const entries = _.sortBy(Array.from(probabilityMap.entries()), ([k, _v]) => k);
   return <table className='EducationLevelTable'>

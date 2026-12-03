@@ -15,7 +15,7 @@ type EducationLevelSegmentChartParams = {
   probabilityMap: ProbabilityMap;
 };
 
-export default function EducationLevelSegmentChart({ probabilityMap }: EducationLevelSegmentChartParams): React.ReactNode {
+export function EducationLevelSegmentChart({ probabilityMap }: EducationLevelSegmentChartParams): React.ReactNode {
   const entries = useMemo(() => probabilityMapToEntries(probabilityMap), [probabilityMap]);
 
   return <SegmentChart entries={entries}></SegmentChart>;

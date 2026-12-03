@@ -4,10 +4,10 @@ import { Modifier, Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
 import { $hostHasSpouse, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpouseEruditeTrait, $hostSpousesSpouseIsParentOfChild } from "../store/store";
 import { Checkbox } from "./Checkbox";
-import InputRangeInt from "./InputRangeInt";
-import InputRangeSkill from "./InputRangeSkill";
-import ModifierRadio from "./ModifierRadio";
-import OpinionText from "./OpinionText";
+import { InputRangeInt } from "./InputRangeInt";
+import { InputRangeSkill } from "./InputRangeSkill";
+import { ModifierRadio } from "./ModifierRadio";
+import { OpinionText } from "./OpinionText";
 import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 

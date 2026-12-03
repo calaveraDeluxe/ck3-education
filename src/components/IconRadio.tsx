@@ -10,7 +10,7 @@ type IconRadioParams<T extends string> = {
   icons: Map<string, string>;
 };
 
-export default function IconRadio<T extends string>({ options, value, toggle, translations, icons }: IconRadioParams<T>): React.ReactNode {
+export function IconRadio<T extends string>({ options, value, toggle, translations, icons }: IconRadioParams<T>): React.ReactNode {
   return <div className='IconRadio'>
     {options.map(trait => {
       const classes = cl({ "IconRadio-Button": true, "IconRadio-Button--active": value === trait });

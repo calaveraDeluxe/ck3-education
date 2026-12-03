@@ -6,7 +6,7 @@ type ColumnParams = {
   sticky?: boolean;
 };
 
-export default function Column({ children, sticky }: ColumnParams): React.ReactNode {
+export function Column({ children, sticky }: ColumnParams): React.ReactNode {
   return <div className={cl("Column", { "Column--sticky": !!sticky })}>
     {children}
   </div>;

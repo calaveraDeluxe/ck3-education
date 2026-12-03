@@ -2,19 +2,19 @@ import cl from "classnames";
 import { useAtom, useAtomValue } from "jotai";
 import { Activity } from "react";
 import "./App.scss";
-import Column from "./components/Column";
+import { Column } from "./components/Column";
 import { CourtTutorSettings } from "./components/CourtTutorSettings";
-import EducationLevelBarChart from "./components/EducationLevelBarChart";
-import EducationLevelTable from "./components/EducationLevelTable";
-import EducationPointsBarChart from "./components/EducationPointsBarChart";
+import { EducationLevelBarChart } from "./components/EducationLevelBarChart";
+import { EducationLevelTable } from "./components/EducationLevelTable";
+import { EducationPointsBarChart } from "./components/EducationPointsBarChart";
 import { EducatorSettings } from "./components/EducatorSettings";
 import { HostSpouseSettings } from "./components/HostSpouseSettings";
 import "./components/IconGrid";
 import { Icons } from "./components/IconGrid";
-import Row from "./components/Row";
+import { Row } from "./components/Row";
 import { ChildSettings } from "./components/Settings/ChildSettings";
 import { $childEducationFocusSkill, $culturalTraditionBeaconOfLearningPoints, $hasCourtTutor, $hasEducator, $hostHasSpouse, $probabilities, $quantizedProbabilities, $selectedTab, $spousePatrongeResult, $wardEducationResult } from "./store/store";
-import Icon from "./components/Icon";
+import { Icon } from "./components/Icon";
 
 
 export function App(): React.ReactNode {

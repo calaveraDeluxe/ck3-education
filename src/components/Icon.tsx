@@ -11,7 +11,7 @@ type IconProps = React.ImgHTMLAttributes<HTMLImageElement> & {
   type?: IconType;
 };
 
-export default function Icon({ icon, size, type, className: imgClassName, ...imgProps }: IconProps): React.ReactNode {
+export function Icon({ icon, size, type, className: imgClassName, ...imgProps }: IconProps): React.ReactNode {
   imgProps.src = allIcons[icon];
   const className = useMemo(() => {
     return cl(imgClassName, "Icon", { [`Icon--${size}`]: size, [`Icon--${type}`]: type });
