@@ -33,7 +33,6 @@
 - Icons:
   - university -> https://ck3.paradoxwikis.com/Special_districts#Universities
 
-- unify exports (remove export default)
 - document what educator means (guardian -> court tutor -> guru)
 - in tooltip, document what each option roughly does (e.g. changes probability, is applied at 16th birthday etc.)
 - better colors for "Spouse Patronge point distribution" chart
@@ -41,8 +40,12 @@
 - Brand type for level, points
 - jotai state history for undo/redo
   - there are o will be settings that need to be excluded from undo, how would that be done?
----------------------------------
 
+- Education Trait: Add tooltip with effect
+- Tooltips: Make tooltips attachable to any Component
+- Affinity: what childhood traits lead to what affinity?
+- 
+---------------------------------
 
 https://ck3.paradoxwikis.com/Event_modding
 https://ck3.paradoxwikis.com/Effects
