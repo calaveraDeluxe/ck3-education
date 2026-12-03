@@ -69,6 +69,7 @@ export function App(): React.ReactNode {
             <Column>
               <div className="SettingsTabs">
                 <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--Active": selectedTab === "child-settings" })} onClick={() => setSelectedTab("child-settings")} >
+                  <Icon icon={childEducationFocusSkill} size="xs" />
                   Child
                 </button>
                 <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--Active": selectedTab === "educator-settings" })} onClick={() => setSelectedTab("educator-settings")} >
