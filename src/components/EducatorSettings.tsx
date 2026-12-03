@@ -1,6 +1,6 @@
 import cl from "classnames";
 import { useAtom } from "jotai";
-import { Skill, Trait } from "../lib/ck3Info";
+import { Skill, skilltoName, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
 import { $childEducationFocusSkill, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $guardianCultureHasTraditionBeaconOfLearning, $hasEducator } from "../store/store";
 import { Checkbox } from "./Checkbox";
@@ -34,7 +34,8 @@ export function EducatorSettings(): React.ReactNode {
       <div className="SettingsSection-Body">
         <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
         <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
-        <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkillValue} setSkillValue={setEducatorTrainingSkillValue}>Training skill</InputRangeSkill>
+
+        <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkillValue} setSkillValue={setEducatorTrainingSkillValue}>{skilltoName.get(childEducationFocusSkill)} skill</InputRangeSkill>
         <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkillValue} setSkillValue={setEducatorLearningSkillValue}>Learning skill</InputRangeSkill>
 
         <Checkbox value={educatorCultureHasTraditionStoryteller} onChange={setEducatorCultureHasTraditionStoryteller}>
