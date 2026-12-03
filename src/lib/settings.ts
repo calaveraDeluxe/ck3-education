@@ -1,7 +1,7 @@
 import _ from "lodash";
 import LZUTF8 from "lzutf8";
-import { Affinity, Aptitude, BastardTrait, ConfucianEducationTrait, EruditeTrait, InbredTrait, IntellectTrait, Modifier, Skill, WisdomTrait } from "./ck3Info";
 import { z } from "zod";
+import { Affinity, Aptitude, BastardTrait, ConfucianEducationTrait, EruditeTrait, InbredTrait, IntellectTrait, Modifier, Skill, WisdomTrait } from "./ck3Info";
 
 
 const IntellectTraitParserOptional = z.enum(IntellectTrait).optional().prefault(undefined);

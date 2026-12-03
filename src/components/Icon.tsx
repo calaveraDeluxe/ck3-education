@@ -1,6 +1,6 @@
 import cl from "classnames";
-import { allIcons, IconName } from "../assets/icons";
 import { useMemo } from "react";
+import { allIcons, IconName } from "../assets/icons";
 
 type Size = "xs" | "sm" | "lg" | "xl";
 type IconType = "tradition" | "legacyTrack";

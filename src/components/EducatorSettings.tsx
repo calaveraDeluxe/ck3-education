@@ -2,7 +2,7 @@ import cl from "classnames";
 import { useAtom } from "jotai";
 import { Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $childEducationFocusSkill, $guardianCultureHasTraditionBeaconOfLearning, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $hasEducator } from "../store/store";
+import { $childEducationFocusSkill, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $guardianCultureHasTraditionBeaconOfLearning, $hasEducator } from "../store/store";
 import { Checkbox } from "./Checkbox";
 import { Icon } from "./Icon";
 import { InputRangeSkill } from "./InputRangeSkill";

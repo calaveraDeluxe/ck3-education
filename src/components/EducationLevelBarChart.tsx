@@ -1,8 +1,8 @@
+import _ from "lodash";
 import { useMemo } from "react";
 import { educationLevelColors } from "../lib/ck3Info";
 import { ProbabilityMap } from "../lib/probability";
-import { BarVerticalChart, BarChartEntry } from "./BarChartVertical";
-import _ from "lodash";
+import { BarChartEntry, BarVerticalChart } from "./BarChartVertical";
 
 
 function probabilityMapToEntries(probabilityMap: ProbabilityMap): BarChartEntry[] {

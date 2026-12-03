@@ -1,5 +1,5 @@
-import { traitIcons } from "../assets/icons";
 import cl from "classnames";
+import { traitIcons } from "../assets/icons";
 
 
 type IconRadioParams<T extends string> = {

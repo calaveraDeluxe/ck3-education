@@ -2,7 +2,7 @@ import cl from "classnames";
 import { useAtom } from "jotai";
 import { Modifier, Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $hostHasSpouse, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpouseEruditeTrait, $hostSpousesSpouseIsParentOfChild } from "../store/store";
+import { $hostHasSpouse, $hostSpouseEruditeTrait, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpousesSpouseIsParentOfChild } from "../store/store";
 import { Checkbox } from "./Checkbox";
 import { InputRangeInt } from "./InputRangeInt";
 import { InputRangeSkill } from "./InputRangeSkill";

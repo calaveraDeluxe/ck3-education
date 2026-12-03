@@ -1,4 +1,4 @@
-import { Skill, skilltoName, skillToIcon } from "../lib/ck3Info";
+import { Skill, skillToIcon, skilltoName } from "../lib/ck3Info";
 import { IconRadio } from "./IconRadio";
 
 type SkillRadioParams = {

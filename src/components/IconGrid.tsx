@@ -1,6 +1,6 @@
+import _ from "lodash";
 import { useState } from "react";
 import { allIcons } from "../assets/all_icons";
-import _ from "lodash";
 
 
 export function Icons(): React.ReactNode {

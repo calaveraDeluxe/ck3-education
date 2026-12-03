@@ -5,9 +5,9 @@ import { useToggleAtom } from "../lib/useToggleState";
 import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorResult, $hasCourtTutor } from "../store/store";
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
 import { Checkbox } from "./Checkbox";
+import { ProbabilityMapSegmentChart } from "./ProbabilityMapSegmentChart";
 import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
-import { ProbabilityMapSegmentChart } from "./ProbabilityMapSegmentChart";
 
 
 export function CourtTutorSettings(): React.ReactNode {

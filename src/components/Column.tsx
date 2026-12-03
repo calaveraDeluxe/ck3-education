@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
 import cl from "classnames";
+import { ReactNode } from "react";
 
 type ColumnParams = {
   children?: ReactNode;

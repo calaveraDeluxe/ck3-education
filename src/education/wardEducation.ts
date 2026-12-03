@@ -1,4 +1,4 @@
-import { Trait, Affinity, Skill, NUMBER_OF_ROLLS } from "../lib/ck3Info";
+import { Affinity, NUMBER_OF_ROLLS, Skill, Trait } from "../lib/ck3Info";
 import { ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from "../lib/probability";
 
 

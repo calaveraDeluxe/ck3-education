@@ -1,4 +1,4 @@
-import { Modifier, modifierToName, modifierToIcon } from "../lib/ck3Info";
+import { Modifier, modifierToIcon, modifierToName } from "../lib/ck3Info";
 import { IconRadio } from "./IconRadio";
 
 type ModifierRadioParams = {
