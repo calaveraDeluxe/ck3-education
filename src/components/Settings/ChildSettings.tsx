@@ -7,7 +7,7 @@ import { Checkbox } from "../Checkbox";
 import Icon from "../Icon";
 import ModifierRadio from "../ModifierRadio";
 import { SettingsTooltip } from "../SettingsTooltip";
-import SkillRadio from "../SkillRadio";
+import { SkillRadio } from "../SkillRadio";
 import { TraitRadio } from "../TraitRadio";
 
 
