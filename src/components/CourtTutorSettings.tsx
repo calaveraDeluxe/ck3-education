@@ -5,7 +5,7 @@ import { useToggleAtom } from "../lib/useToggleState";
 import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorResult, $hasCourtTutor } from "../store/store";
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
 import { Checkbox } from "./Checkbox";
-import { ProbabilityMapSegmentChart } from "./ProbabilityMapSegmentChart";
+import { SegmentChart } from "./SegmentChart";
 import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 
@@ -38,7 +38,7 @@ export function CourtTutorSettings(): React.ReactNode {
         </AptitudeRadioSelect>
         Traits:
         <TraitRadio options={[Trait.ConfucianEducation]} value={courtTutorConfucianEducationTrait} toggle={toggleCourtTutorConfucianEducationTrait}></TraitRadio>
-        <ProbabilityMapSegmentChart probabilityMap={courtTutorResult} />
+        <SegmentChart entriesOrProbabilityMap={courtTutorResult} type="key-gradient" />
       </div>
     }
   </div>;

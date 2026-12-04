@@ -6,6 +6,10 @@
     drop-shadow(0 calc(var(--icon-highlight-boder-width) * -1) 0 var(--icon-highlight-border-color));
 }
 
+@mixin chart-gradient() {
+  background-color:  color-mix(in oklch, #0072B2, #E69F00 var(--ChartEntry-gradient-progress));
+}
+
 :root {
   --icon-highlight-boder-width: 1.5px;
   --icon-highlight-border-color: #b5b5b5;
@@ -41,7 +45,12 @@
   width: 1rem;
   height: calc(var(--BarChartVertical-height) * 100%);
   transition: height 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-  background-color: var(--EducationLevel-color, #e16a00);
+  background-color: var(--ChartEntry-color, #ff00ff);
+}
+
+.BarChartVertical--type-key-gradient .BarChartVertical-Bar,
+.BarChartVertical--type-value-gradient .BarChartVertical-Bar {
+  @include chart-gradient();
 }
 
 .BarChartVertical-Legends {
@@ -234,7 +243,12 @@
   width: var(--SegmentChart-width);
   height: 100%;
   transition: width 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-  background-color: var(--EducationLevel-color, #e16a00);
+  background-color: var(--EducationLevel-color, #ff00ff);
+}
+
+.SegmentChart--type-key-gradient .SegmentChart-Segment,
+.SegmentChart--type-value-gradient .SegmentChart-Segment {
+  @include chart-gradient();
 }
 
 .Opinion--positive {

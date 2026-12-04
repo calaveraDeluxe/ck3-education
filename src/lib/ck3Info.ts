@@ -7,16 +7,6 @@ import { modifierIcons, skillIcons, traitIcons } from "../assets/icons";
 */
 export const NUMBER_OF_ROLLS = 10;
 
-
-const educationLevelColors = new Map<number, { [key: string]: string; }>();
-educationLevelColors.set(0, { "--EducationLevel-color": "red" });
-educationLevelColors.set(1, { "--EducationLevel-color": "orange" });
-educationLevelColors.set(2, { "--EducationLevel-color": "yellow" });
-educationLevelColors.set(3, { "--EducationLevel-color": "green" });
-educationLevelColors.set(4, { "--EducationLevel-color": "#00ff10" });
-
-export { educationLevelColors };
-
 export const IntellectTrait = {
   BadIntellect1: "BadIntellect1",
   BadIntellect2: "BadIntellect2",

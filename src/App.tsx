@@ -2,19 +2,18 @@ import cl from "classnames";
 import { useAtom, useAtomValue } from "jotai";
 import { Activity } from "react";
 import "./App.scss";
+import { BarChartVertical } from "./components/BarChartVertical";
 import { Column } from "./components/Column";
 import { CourtTutorSettings } from "./components/CourtTutorSettings";
-import { EducationLevelBarChart } from "./components/EducationLevelBarChart";
 import { EducationLevelTable } from "./components/EducationLevelTable";
-import { EducationPointsBarChart } from "./components/EducationPointsBarChart";
 import { EducatorSettings } from "./components/EducatorSettings";
 import { HostSpouseSettings } from "./components/HostSpouseSettings";
+import { Icon } from "./components/Icon";
 import "./components/IconGrid";
 import { Icons } from "./components/IconGrid";
 import { Row } from "./components/Row";
 import { ChildSettings } from "./components/Settings/ChildSettings";
-import { $childEducationFocusSkill, $culturalTraditionBeaconOfLearningPoints, $hasCourtTutor, $hasEducator, $hostHasSpouse, $probabilities, $quantizedProbabilities, $selectedTab, $spousePatrongeResult, $wardEducationResult } from "./store/store";
-import { Icon } from "./components/Icon";
+import { $childEducationFocusSkill, $culturalTraditionBeaconOfLearningPoints, $guardianCultureHasTraditionBeaconOfLearning, $hasCourtTutor, $hasEducator, $hostHasSpouse, $probabilities, $quantizedProbabilities, $selectedTab, $spousePatrongeResult, $wardEducationResult } from "./store/store";
 
 
 export function App(): React.ReactNode {
@@ -24,16 +23,19 @@ export function App(): React.ReactNode {
   const wardEducationResult = useAtomValue($wardEducationResult);
   const spousePatrongeResult = useAtomValue($spousePatrongeResult);
   const culturalTraditionBeaconOfLearningPoints = useAtomValue($culturalTraditionBeaconOfLearningPoints);
+  const guardianCultureHasTraditionBeaconOfLearning = useAtomValue($guardianCultureHasTraditionBeaconOfLearning);
 
   const [selectedTab, setSelectedTab] = useAtom($selectedTab);
   const hasEducator = useAtomValue($hasEducator);
   const hasCourtTutor = useAtomValue($hasCourtTutor);
   const hostHasSpouse = useAtomValue($hostHasSpouse);
 
+  const showIcons = false;
+
   return (
     <Row>
       {
-        !window
+        showIcons
           ? <Column><Icons /></Column>
           : <>
             <Column sticky>
@@ -42,29 +44,32 @@ export function App(): React.ReactNode {
                   <EducationLevelTable probabilityMap={quantizedProbabilities} childEducationFocusSkill={childEducationFocusSkill} />
                 </Column>
                 <Column>
-                  <EducationLevelBarChart probabilityMap={quantizedProbabilities} />
+                  <BarChartVertical entriesOrProbabilityMap={quantizedProbabilities} type="level" title="Education level probability" />
                 </Column>
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={probabilities} title="Education point distribution at 16th birthday" />
+                  <BarChartVertical entriesOrProbabilityMap={probabilities} type="points" title="Education point distribution at 16th birthday" />
                 </Column>
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={wardEducationResult} title="Ward Education point distribution" />
+                  <BarChartVertical entriesOrProbabilityMap={wardEducationResult} type="points" title="Ward Education point distribution" />
                 </Column>
               </Row>
               <Row>
                 <Column>
-                  <EducationPointsBarChart probabilityMap={spousePatrongeResult} title="Spouse Patronge point distribution" />
+                  <BarChartVertical entriesOrProbabilityMap={spousePatrongeResult} type="value-gradient" title="Spouse Patronge point distribution" />
                 </Column>
               </Row>
-              <Row>
-                <Column>
-                  <EducationPointsBarChart probabilityMap={culturalTraditionBeaconOfLearningPoints} title="Beacon of Learning point distribution" />
-                </Column>
-              </Row>
+              {guardianCultureHasTraditionBeaconOfLearning
+                ? <Row>
+                  <Column>
+                    <BarChartVertical entriesOrProbabilityMap={culturalTraditionBeaconOfLearningPoints} type="value-gradient" title="Beacon of Learning point distribution" />
+                  </Column>
+                </Row>
+                : null
+              }
             </Column>
             <Column>
               <div className="SettingsTabs">
