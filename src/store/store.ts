@@ -181,7 +181,6 @@ export const $probabilities = atom(get => {
     get($childCultureHasTraditionAgrarian) ? culturalTraditionAgrarian(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY,
     get($hasCourtTutor) ? courtTutor(get($childEducationFocusSkill), get($courtTutorAptitude), get($courtTutorTraits), get($childCharacterModifiers)) : PROBABILITY_MAP_IDENTITY,
     get($childCourtHasGovernmentMonasticHolyOrder) ? monasticEducation(get($childEducationFocusSkill)) : PROBABILITY_MAP_IDENTITY,
-    // FIXME: results_of_patronage_spouse_education_points_effect
     get($spousePatrongeResult),
   ].reduce(merge, PROBABILITY_MAP_IDENTITY);
 
