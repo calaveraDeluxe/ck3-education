@@ -1,0 +1,35 @@
+.BarChartVertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.BarChartVertical--type-key-gradient .BarChartVertical-Bar,
+.BarChartVertical--type-value-gradient .BarChartVertical-Bar {
+  @include colormap($var-name: --ChartEntry-gradient-progress);
+  @include colormap-colors-viridis();
+  @include colormap-bg();
+}
+
+.BarChartVertical-Title {
+  margin-bottom: 0.25rem;
+}
+
+.BarChartVertical-Chart {
+  display: grid;
+  grid-template-columns: repeat(var(--BarChartVertical-entry-count), minmax(0, 1rem));
+  grid-template-rows: auto min-content;
+  height: 120px;
+  column-gap: 0.25rem;
+}
+
+.BarChartVertical-Bar {
+  background-color: var(--ChartEntry-color, #ff00ff);
+  height: calc(var(--BarChartVertical-height) * 100%);
+  align-self: self-end;
+  transition: height 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.BarChartVertical-Legend {
+  font-size: 0.8rem;
+  text-align: center;
+}

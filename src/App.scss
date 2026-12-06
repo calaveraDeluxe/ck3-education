@@ -1,4 +1,5 @@
 @import "./assets/colormap-util.scss";
+@import "./assets/BarChartVertical.scss";
 
 @mixin icon-highlight() {
   filter: grayscale(0) drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
@@ -20,47 +21,6 @@
   max-width: 1280px;
   margin: 0 0;
   padding: 2rem;
-}
-
-.BarChartVertical {
-  display: flex;
-  flex-direction: column;
-}
-
-.BarChartVertical-Title {
-  margin-bottom: 0.25rem;
-}
-
-.BarChartVertical-Bars {
-  display: flex;
-  align-items: end;
-  gap: 0.25rem;
-  height: 120px;
-}
-
-.BarChartVertical-Bar {
-  width: 1rem;
-  height: calc(var(--BarChartVertical-height) * 100%);
-  transition: height 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-  background-color: var(--ChartEntry-color, #ff00ff);
-}
-
-.BarChartVertical--type-key-gradient .BarChartVertical-Bar,
-.BarChartVertical--type-value-gradient .BarChartVertical-Bar {
-  @include colormap($var-name: --ChartEntry-gradient-progress);
-  @include colormap-colors-viridis();
-  @include colormap-bg();
-}
-
-.BarChartVertical-Legends {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.BarChartVertical-Legend {
-  width: 1rem;
-  text-align: center;
-  font-size: 0.8rem;
 }
 
 .IconRadio {

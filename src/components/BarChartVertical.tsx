@@ -16,20 +16,19 @@ type BarChartVerticalParams = {
 
 export function BarChartVertical({ entriesOrProbabilityMap, title, type }: BarChartVerticalParams): React.ReactNode {
   const entries = prepareEntries(entriesOrProbabilityMap, type);
-  return <div className={cl("BarChartVertical", { [`BarChartVertical--type-${type}`]: true })}>
+  return <div className={cl("BarChartVertical", { [`BarChartVertical--type-${type}`]: true })} style={{ "--BarChartVertical-entry-count": entries.length } as React.CSSProperties}>
     <div className="BarChartVertical-Title">{title}</div>
-    <div className="BarChartVertical-Bars">
+    <div className="BarChartVertical-Chart">
       {entries.map(([label, value, percentOfMax, style], i) => {
         const divStyle = { ...{ "--BarChartVertical-height": percentOfMax }, ...(style ?? {}) } as React.CSSProperties;
         const key = `${label}-${i}`;
-        return <div className='BarChartVertical-Bar' style={divStyle} key={key} title={`${label} - ${roundedValue(value)}%`}></div>;
+        return <div key={key} className='BarChartVertical-Bar' style={divStyle} title={`${label} - ${roundedValue(value)}%`}></div>;
       })}
-    </div>
-    <div className="BarChartVertical-Legends">
       {entries.map(([label, value], i) => {
         const key = `${label}-${value}-${i}`;
-        return <div className='BarChartVertical-Legend' key={key} title={`${label} - ${roundedValue(value)}%`}>{label}</div>;
+        return <div key={key} className='BarChartVertical-Legend' title={`${label} - ${roundedValue(value)}%`}>{label}</div>;
       })}
     </div>
   </div>;
 }
+
