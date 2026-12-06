@@ -1,13 +1,10 @@
+@import "./assets/colormap-util.scss";
+
 @mixin icon-highlight() {
-  filter: grayscale(0) 
-    drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
+  filter: grayscale(0) drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
     drop-shadow(0 var(--icon-highlight-boder-width) 0 var(--icon-highlight-border-color))
     drop-shadow(calc(var(--icon-highlight-boder-width) * -1) 0 0 var(--icon-highlight-border-color))
     drop-shadow(0 calc(var(--icon-highlight-boder-width) * -1) 0 var(--icon-highlight-border-color));
-}
-
-@mixin chart-gradient() {
-  background-color:  color-mix(in oklch, #0072B2, #E69F00 var(--ChartEntry-gradient-progress));
 }
 
 :root {
@@ -50,7 +47,9 @@
 
 .BarChartVertical--type-key-gradient .BarChartVertical-Bar,
 .BarChartVertical--type-value-gradient .BarChartVertical-Bar {
-  @include chart-gradient();
+  @include colormap($var-name: --ChartEntry-gradient-progress);
+  @include colormap-colors-viridis();
+  @include colormap-bg();
 }
 
 .BarChartVertical-Legends {
@@ -141,7 +140,7 @@
 .SettingsTabs {
   display: flex;
   gap: 0.25rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .SettingsTabs-Tab {
@@ -153,8 +152,10 @@
   border-radius: 0;
 }
 
-.SettingsTabs-Tab--Active {
+.SettingsTabs-Tab--active {
   font-weight: bold;
+  margin-bottom: calc(-0.25rem - 1px);
+  border-bottom: 1px dashed grey;
 }
 
 .SettingsSection {
@@ -248,7 +249,9 @@
 
 .SegmentChart--type-key-gradient .SegmentChart-Segment,
 .SegmentChart--type-value-gradient .SegmentChart-Segment {
-  @include chart-gradient();
+  @include colormap(--ChartEntry-gradient-progress);
+  @include colormap-colors-viridis();
+  @include colormap-bg();
 }
 
 .Opinion--positive {
@@ -327,4 +330,13 @@
 
 .IconGrid-Image {
   max-width: 100%;
+}
+
+.ColorMapTest {
+  height: 30px;
+  margin-bottom: 10px;
+}
+
+.ColorMapTest:last-child {
+  margin-bottom: 0;
 }

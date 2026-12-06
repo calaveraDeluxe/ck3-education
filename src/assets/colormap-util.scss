@@ -1,0 +1,152 @@
+@mixin colormap($var-name: "--colormap-progress") {
+  --colormap-inverted: 0;
+  --v0: 1;
+  --v1: abs(calc(var(#{$var-name}) - var(--colormap-inverted)));
+  --v2: var(--v1) * var(--v1);
+  --v3: var(--v2) * var(--v1);
+  --v4: var(--v3) * var(--v1);
+  --v5: var(--v4) * var(--v1);
+  --v6: var(--v5) * var(--v1);
+  --v7: var(--v6) * var(--v1);
+  --rgb: rgb(clamp(0, var(--r), 255), clamp(0, var(--g), 255), clamp(0, var(--b), 255));
+}
+
+@mixin colormap-bg() {
+  background-color: var(--rgb);
+}
+
+@mixin colormap-color() {
+  color: var(--rgb);
+}
+
+@mixin colormap-border() {
+  border-color: var(--rgb);
+}
+
+@mixin colormap-colors-magma() {
+  --r: calc((18.66 * var(--v6) + -50.76 * var(--v5) + 52.17 * var(--v4) + -27.67 * var(--v3) + 8.35 * var(--v2) + 0.25 * var(--v1) + -0 * var(--v0)) * 255);
+  --g: calc((-11.49 * var(--v6) + 29.05 * var(--v5) + -27.94 * var(--v4) + 14.25 * var(--v3) + -3.6 * var(--v2) + 0.69 * var(--v1) + -0 * var(--v0)) * 255);
+  --b: calc((-5.57 * var(--v6) + 4.27 * var(--v5) + 12.88 * var(--v4) + -13.65 * var(--v3) + 0.33 * var(--v2) + 2.5 * var(--v1) + -0.01 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-inferno() {
+  --r: calc((25.09 * var(--v6) + -71.29 * var(--v5) + 77.16 * var(--v4) + -41.71 * var(--v3) + 11.62 * var(--v2) + 0.11 * var(--v1) + 0 * var(--v0)) * 255);
+  --g: calc((-12.22 * var(--v6) + 32.55 * var(--v5) + -33.42 * var(--v4) + 17.46 * var(--v3) + -3.95 * var(--v2) + 0.57 * var(--v1) + 0 * var(--v0)) * 255);
+  --b: calc(
+    (-23.12 * var(--v6) + 73.59 * var(--v5) + -82.25 * var(--v4) + 44.65 * var(--v3) + -16.26 * var(--v2) + 4.12 * var(--v1) + -0.04 * var(--v0)) * 255
+  );
+}
+
+@mixin colormap-colors-plasma() {
+  --r: calc((-3.62 * var(--v6) + 9.97 * var(--v5) + -11.07 * var(--v4) + 6.09 * var(--v3) + -2.65 * var(--v2) + 2.14 * var(--v1) + 0.06 * var(--v0)) * 255);
+  --g: calc((-22.91 * var(--v6) + 71.41 * var(--v5) + -82.64 * var(--v4) + 42.31 * var(--v3) + -7.46 * var(--v2) + 0.24 * var(--v1) + 0.02 * var(--v0)) * 255);
+  --b: calc((18.19 * var(--v6) + -54.02 * var(--v5) + 60.09 * var(--v4) + -28.49 * var(--v3) + 3.11 * var(--v2) + 0.74 * var(--v1) + 0.53 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-viridis() {
+  --r: calc((-5.43 * var(--v6) + 4.75 * var(--v5) + 6.2 * var(--v4) + -4.6 * var(--v3) + -0.33 * var(--v2) + 0.11 * var(--v1) + 0.27 * var(--v0)) * 255);
+  --g: calc((4.64 * var(--v6) + -13.75 * var(--v5) + 14.15 * var(--v4) + -5.76 * var(--v3) + 0.21 * var(--v2) + 1.4 * var(--v1) + 0.01 * var(--v0)) * 255);
+  --b: calc((26.27 * var(--v6) + -65.32 * var(--v5) + 56.66 * var(--v4) + -19.29 * var(--v3) + 0.09 * var(--v2) + 1.39 * var(--v1) + 0.33 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-cividis() {
+  --r: calc(
+    (25.78 * var(--v6) + -83.19 * var(--v5) + 102.37 * var(--v4) + -58.98 * var(--v3) + 15.43 * var(--v2) + -0.38 * var(--v1) + -0.01 * var(--v0)) * 255
+  );
+  --g: calc((0.69 * var(--v6) + -2.14 * var(--v5) + 2.6 * var(--v4) + -1.4 * var(--v3) + 0.39 * var(--v2) + 0.64 * var(--v1) + 0.14 * var(--v0)) * 255);
+  --b: calc((-28.26 * var(--v6) + 93.97 * var(--v5) + -121.3 * var(--v4) + 74.86 * var(--v3) + -22.36 * var(--v2) + 2.98 * var(--v1) + 0.29 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-twilight() {
+  --r: calc(
+    (85.43 * var(--v6) + -261.37 * var(--v5) + 296.51 * var(--v4) + -154.89 * var(--v3) + 40.71 * var(--v2) + -6.47 * var(--v1) + 0.99 * var(--v0)) * 255
+  );
+  --g: calc((9.55 * var(--v6) + -29.82 * var(--v5) + 23.91 * var(--v4) + 4.41 * var(--v3) + -7.82 * var(--v2) + -0.21 * var(--v1) + 0.85 * var(--v0)) * 255);
+  --b: calc(
+    (83.83 * var(--v6) + -262.64 * var(--v5) + 309.83 * var(--v4) + -164.8 * var(--v3) + 37.65 * var(--v2) + -3.83 * var(--v1) + 0.94 * var(--v0)) * 255
+  );
+}
+
+@mixin colormap-colors-turbo() {
+  --r: calc(
+    (-54.1 * var(--v6) + 220.42 * var(--v5) + -334.84 * var(--v4) + 228.66 * var(--v3) + -66.73 * var(--v2) + 7.01 * var(--v1) + 0.08 * var(--v0)) * 255
+  );
+  --g: calc((-21.58 * var(--v6) + 67.51 * var(--v5) + -69.3 * var(--v4) + 25.1 * var(--v3) + -4.93 * var(--v2) + 3.15 * var(--v1) + 0.07 * var(--v0)) * 255);
+  --b: calc(
+    (110.74 * var(--v6) + -305.39 * var(--v5) + 288.71 * var(--v4) + -91.68 * var(--v3) + -10.16 * var(--v2) + 7.66 * var(--v1) + 0.22 * var(--v0)) * 255
+  );
+}
+
+@mixin colormap-colors-berlin() {
+  --r: calc((17.6 * var(--v6) + -55.9 * var(--v5) + 65.24 * var(--v4) + -35.39 * var(--v3) + 12.52 * var(--v2) + -3.71 * var(--v1) + 0.65 * var(--v0)) * 255);
+  --g: calc((4.88 * var(--v6) + -13.04 * var(--v5) + 4.73 * var(--v4) + 12.64 * var(--v3) + -9.77 * var(--v2) + 0.55 * var(--v1) + 0.68 * var(--v0)) * 255);
+  --b: calc((-4.1 * var(--v6) + 9.37 * var(--v5) + -13.84 * var(--v4) + 18.12 * var(--v3) + -9.43 * var(--v2) + -0.44 * var(--v1) + 0.99 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-managua() {
+  --r: calc((28.22 * var(--v6) + -90.88 * var(--v5) + 106.8 * var(--v4) + -53.92 * var(--v3) + 11.37 * var(--v2) + -2.09 * var(--v1) + 1.01 * var(--v0)) * 255);
+  --g: calc(
+    (36.66 * var(--v6) + -108.25 * var(--v5) + 114.97 * var(--v4) + -51.83 * var(--v3) + 11.29 * var(--v2) + -2.75 * var(--v1) + 0.82 * var(--v0)) * 255
+  );
+  --b: calc((42.2 * var(--v6) + -117.31 * var(--v5) + 114.65 * var(--v4) + -45.96 * var(--v3) + 8.17 * var(--v2) + -1.14 * var(--v1) + 0.41 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-vanimo() {
+  --r: calc((65.88 * var(--v6) + -190.78 * var(--v5) + 197.12 * var(--v4) + -82.8 * var(--v3) + 12.47 * var(--v2) + -2.11 * var(--v1) + 1 * var(--v0)) * 255);
+  --g: calc((31.24 * var(--v6) + -91.56 * var(--v5) + 97.8 * var(--v4) + -46.46 * var(--v3) + 13 * var(--v2) + -3.83 * var(--v1) + 0.82 * var(--v0)) * 255);
+  --b: calc((55.07 * var(--v6) + -151.74 * var(--v5) + 150.9 * var(--v4) + -62.42 * var(--v3) + 10.4 * var(--v2) + -2.53 * var(--v1) + 0.99 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-Blues() {
+  --r: calc((16.42 * var(--v6) + -52.94 * var(--v5) + 65.44 * var(--v4) + -36.58 * var(--v3) + 8.13 * var(--v2) + -1.41 * var(--v1) + 0.98 * var(--v0)) * 255);
+  --g: calc((-0.28 * var(--v6) + -0.91 * var(--v5) + 4.19 * var(--v4) + -4.66 * var(--v3) + 1.53 * var(--v2) + -0.66 * var(--v1) + 0.99 * var(--v0)) * 255);
+  --b: calc((0.42 * var(--v6) + -3.28 * var(--v5) + 4.9 * var(--v4) + -2.76 * var(--v3) + 0.39 * var(--v2) + -0.25 * var(--v1) + 1 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-autumn() {
+  --r: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + 0 * var(--v1) + 1 * var(--v0)) * 255);
+  --g: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + 1 * var(--v1) + -0 * var(--v0)) * 255);
+  --b: calc((0 * var(--v6) + 0 * var(--v5) + 0 * var(--v4) + 0 * var(--v3) + 0 * var(--v2) + 0 * var(--v1) + 0 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-binary() {
+  --r: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + -1 * var(--v1) + 1 * var(--v0)) * 255);
+  --g: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + -1 * var(--v1) + 1 * var(--v0)) * 255);
+  --b: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + -1 * var(--v1) + 1 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-bone() {
+  --r: calc((-9.29 * var(--v6) + 26.2 * var(--v5) + -26.86 * var(--v4) + 12.5 * var(--v3) + -2.65 * var(--v2) + 1.09 * var(--v1) + -0 * var(--v0)) * 255);
+  --g: calc((5.36 * var(--v6) + -12.42 * var(--v5) + 8.27 * var(--v4) + -0.61 * var(--v3) + -0.54 * var(--v2) + 0.96 * var(--v1) + -0 * var(--v0)) * 255);
+  --b: calc((0.87 * var(--v6) + -5.26 * var(--v5) + 10.06 * var(--v4) + -8.06 * var(--v3) + 2.41 * var(--v2) + 0.98 * var(--v1) + 0.01 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-cool() {
+  --r: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + 1 * var(--v1) + -0 * var(--v0)) * 255);
+  --g: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + -1 * var(--v1) + 1 * var(--v0)) * 255);
+  --b: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + 0 * var(--v1) + 1 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-coolwarm() {
+  --r: calc((0.66 * var(--v6) + 1.41 * var(--v5) + -5.13 * var(--v4) + 2.24 * var(--v3) + 0.09 * var(--v2) + 1.2 * var(--v1) + 0.23 * var(--v0)) * 255);
+  --g: calc((-25.63 * var(--v6) + 72.8 * var(--v5) + -74.67 * var(--v4) + 32.22 * var(--v3) + -7.28 * var(--v2) + 2.3 * var(--v1) + 0.29 * var(--v0)) * 255);
+  --b: calc((-4.54 * var(--v6) + 9.57 * var(--v5) + -3.74 * var(--v4) + -1.59 * var(--v3) + -1.88 * var(--v2) + 1.56 * var(--v1) + 0.75 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-copper() {
+  --r: calc((11.71 * var(--v6) + -36.89 * var(--v5) + 41.73 * var(--v4) + -21.29 * var(--v3) + 4.92 * var(--v2) + 0.8 * var(--v1) + 0.01 * var(--v0)) * 255);
+  --g: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + 0.78 * var(--v1) + -0 * var(--v0)) * 255);
+  --b: calc((-0 * var(--v6) + 0 * var(--v5) + -0 * var(--v4) + 0 * var(--v3) + -0 * var(--v2) + 0.5 * var(--v1) + -0 * var(--v0)) * 255);
+}
+
+@mixin colormap-colors-cubehelix() {
+  --r: calc(
+    (-84.66 * var(--v6) + 302.65 * var(--v5) + -399.66 * var(--v4) + 237.26 * var(--v3) + -60.47 * var(--v2) + 6 * var(--v1) + -0.07 * var(--v0)) * 255
+  );
+  --g: calc(
+    (16.61 * var(--v6) + -80.66 * var(--v5) + 131.62 * var(--v4) + -92.28 * var(--v3) + 27.25 * var(--v2) + -1.61 * var(--v1) + 0.04 * var(--v0)) * 255
+  );
+  --b: calc(
+    (141.81 * var(--v6) + -392.77 * var(--v5) + 384.02 * var(--v4) + -152.13 * var(--v3) + 18.76 * var(--v2) + 1.38 * var(--v1) + -0.01 * var(--v0)) * 255
+  );
+}

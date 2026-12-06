@@ -92,13 +92,13 @@ function lerpBetween(min: number, max: number, value: number): number {
 export function probabilityMapToKeyGradientEntries(probabilityMap: ProbabilityMap): ChartEntry[] {
   return probabilityMapToEntries(
     probabilityMap,
-    ({ key, minKey, maxKey }) => ({ "--ChartEntry-gradient-progress": `${(lerpBetween(minKey, maxKey, key)) * 100}%` })
+    ({ key, minKey, maxKey }) => ({ "--ChartEntry-gradient-progress": `${(lerpBetween(minKey, maxKey, key))}` })
   );
 }
 
 export function probabilityMapToValueGradientEntries(probabilityMap: ProbabilityMap): ChartEntry[] {
   return probabilityMapToEntries(
     probabilityMap,
-    ({ percentOfMax }) => ({ "--ChartEntry-gradient-progress": `${percentOfMax * 100}%` })
+    ({ percentOfMax }) => ({ "--ChartEntry-gradient-progress": `${percentOfMax}` })
   );
 }

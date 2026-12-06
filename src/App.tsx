@@ -73,19 +73,19 @@ export function App(): React.ReactNode {
             </Column>
             <Column>
               <div className="SettingsTabs">
-                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--Active": selectedTab === "child-settings" })} onClick={() => setSelectedTab("child-settings")} >
+                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--active": selectedTab === "child-settings" })} onClick={() => setSelectedTab("child-settings")} >
                   <Icon icon={childEducationFocusSkill} size="xs" />
                   Child
                 </button>
-                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--Active": selectedTab === "educator-settings" })} onClick={() => setSelectedTab("educator-settings")} >
+                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--active": selectedTab === "educator-settings" })} onClick={() => setSelectedTab("educator-settings")} >
                   <Icon icon={hasEducator ? "Icon_check" : "Icon_cross"} size="xs" />
                   Educator
                 </button>
-                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--Active": selectedTab === "court-tutor-settings" })} onClick={() => setSelectedTab("court-tutor-settings")} >
+                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--active": selectedTab === "court-tutor-settings" })} onClick={() => setSelectedTab("court-tutor-settings")} >
                   <Icon icon={hasCourtTutor ? "Icon_check" : "Icon_cross"} size="xs" />
                   Court Tutor
                 </button>
-                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--Active": selectedTab === "host-spouse-settings" })} onClick={() => setSelectedTab("host-spouse-settings")} >
+                <button className={cl("SettingsTabs-Tab", { "SettingsTabs-Tab--active": selectedTab === "host-spouse-settings" })} onClick={() => setSelectedTab("host-spouse-settings")} >
                   <Icon icon={hostHasSpouse ? "Icon_check" : "Icon_cross"} size="xs" />
                   Host Spouse
                 </button>
