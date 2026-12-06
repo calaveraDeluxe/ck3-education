@@ -10,7 +10,7 @@ import { monasticEducation } from "../education/monasticEducation";
 import { spousePatronage } from "../education/spousePatronage";
 import { university } from "../education/university";
 import { wardEducation } from "../education/wardEducation";
-import { Affinity, IntellectTrait, Skill } from "../lib/ck3Info";
+import { Affinity, Skill } from "../lib/ck3Info";
 import { applyProbabilityMapPointsFn, merge, PROBABILITY_MAP_IDENTITY } from "../lib/probability";
 import { debouncedSaveSettingsToFragment, loadSettingsFromFragment, Settings } from "../lib/settings";
 
@@ -169,7 +169,6 @@ export const $spousePatrongeResult = atom(get => {
     )
     : PROBABILITY_MAP_IDENTITY;
 });
-
 
 export const $probabilities = atom(get => {
   const probabilities = [
