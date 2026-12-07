@@ -1,5 +1,5 @@
-@import "./assets/colormap-util.scss";
-@import "./assets/BarChartVertical.scss";
+@use "./assets/colormap-util.scss";
+@use "./assets/BarChartVertical.scss";
 
 @mixin icon-highlight() {
   filter: grayscale(0) drop-shadow(var(--icon-highlight-boder-width) 0 0 var(--icon-highlight-border-color))
@@ -209,9 +209,9 @@
 
 .SegmentChart--type-key-gradient .SegmentChart-Segment,
 .SegmentChart--type-value-gradient .SegmentChart-Segment {
-  @include colormap(--ChartEntry-gradient-progress);
-  @include colormap-colors-viridis();
-  @include colormap-bg();
+  @include colormap-util.colormap(--ChartEntry-gradient-progress);
+  @include colormap-util.colormap-colors-viridis();
+  @include colormap-util.colormap-bg();
 }
 
 .Opinion--positive {

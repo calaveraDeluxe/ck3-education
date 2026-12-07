@@ -1,3 +1,5 @@
+@use "./colormap-util.scss";
+
 .BarChartVertical {
   display: flex;
   flex-direction: column;
@@ -5,9 +7,9 @@
 
 .BarChartVertical--type-key-gradient .BarChartVertical-Bar,
 .BarChartVertical--type-value-gradient .BarChartVertical-Bar {
-  @include colormap($var-name: --ChartEntry-gradient-progress);
-  @include colormap-colors-viridis();
-  @include colormap-bg();
+  @include colormap-util.colormap($var-name: --ChartEntry-gradient-progress);
+  @include colormap-util.colormap-colors-viridis();
+  @include colormap-util.colormap-bg();
 }
 
 .BarChartVertical-Title {
