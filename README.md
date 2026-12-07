@@ -17,14 +17,10 @@
 
 - When does the Trait "Bastard" have an effect? -> Tooltip if needed
 
-- In bar graphs with many entries (30+), numbers dont align with the bars
-  - Put numbers and bars into the same container?
-  - Consolidate runs of very low numbers at start/end into one entry?
 - Use a high number precision lib?
 - Checkboxes have an ContentOutsideLabel slot(?), use that for all tooltips
 - When setting fragment, use pushState (or whatever the "new" history api is called) instead of `window.location.hash` to prevent spamming the history
   - currently you can go back, but we dont react to the fragment change (do we want to?)
-- Educator: when the child focus is learning, the educator settings have 2 independent learning sliders
 - have a compare function that locks in the current settings and compares them to whatever is selected later
 - check that the order of effects is the same as in game; this is relevant for e.g. Beacon of Learning
 
@@ -35,11 +31,10 @@
 
 - document what educator means (guardian -> court tutor -> guru)
 - in tooltip, document what each option roughly does (e.g. changes probability, is applied at 16th birthday etc.)
-- better colors for "Spouse Patronge point distribution" chart
 - start level at 1, not 0
 - Brand type for level, points
 - jotai state history for undo/redo
-  - there are o will be settings that need to be excluded from undo, how would that be done?
+  - there will be settings that need to be excluded from undo, how would that be done?
 
 - Education Trait: Add tooltip with effect
 - Tooltips: Make tooltips attachable to any Component
