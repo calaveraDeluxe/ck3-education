@@ -33,6 +33,7 @@ jobs:
 
       - id: read-commit-info
         run: |
+          echo "sha=$(git rev-parse "$GITHUB_SHA")" >> $GITHUB_OUTPUT
           echo "sha_short=$(git rev-parse --short "$GITHUB_SHA")" >> $GITHUB_OUTPUT
           echo "title=$(git log --format=%B -n 1 HEAD | head -n 1)" >> $GITHUB_OUTPUT
 
@@ -47,6 +48,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          VITE_GIT_COMMIT_SHA: ${{ steps.read-commit-info.outputs.sha }}
           VITE_GIT_COMMIT_SHA_SHORT: ${{ steps.read-commit-info.outputs.sha_short }}
           VITE_GIT_COMMIT_TITLE: ${{ steps.read-commit-info.outputs.title }}
 

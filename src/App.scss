@@ -301,3 +301,14 @@
 .ColorMapTest:last-child {
   margin-bottom: 0;
 }
+
+.Version {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  padding: 0.25rem;
+  margin: 0.25rem;
+  border: 1px solid gray;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.87);
+}

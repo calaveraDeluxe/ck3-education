@@ -30,15 +30,12 @@ export function App(): React.ReactNode {
 
   const showIcons = false;
 
-  return (
+  return <>
     <Row>
       {
         showIcons
           ? <Column><Icons /></Column>
           : <>
-            <pre>
-              {JSON.stringify(import.meta.env, null, 2)}
-            </pre>
             <Column sticky>
               <Row>
                 <Column>
@@ -89,5 +86,8 @@ export function App(): React.ReactNode {
           </>
       }
     </Row>
-  );
+    <a className="Version" href="https://github.com/calaveraDeluxe/ck3-education" target="_blank">
+      {import.meta.env.VITE_GIT_COMMIT_SHA_SHORT || "asdad454"}
+    </a>
+  </>;
 }
