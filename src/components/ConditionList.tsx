@@ -1,5 +1,5 @@
-import { Condition, ConditionAnd, ConditionOr, ConditionText } from "../education/spousePatronage";
 import { createBlock } from "../lib/block";
+import { Condition, ConditionAnd, ConditionOr, ConditionText } from "../lib/conditions";
 import { Icon } from "./Icon";
 
 
