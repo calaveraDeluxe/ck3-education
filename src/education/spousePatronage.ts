@@ -152,8 +152,8 @@ export function spousePatronage(
     success += 5;
   }
 
-  const hasBastardTrait = (childTraits.includes(Trait.Bastard) || childTraits.includes(Trait.LegitimizedBastard));
-  if (!spouseIsParentOfChild && spousesSpouseIsParentOfChild && hasBastardTrait && spouseOpinionOfChild < 50) {
+  const childHasBastardTrait = (childTraits.includes(Trait.Bastard) || childTraits.includes(Trait.LegitimizedBastard));
+  if (!spouseIsParentOfChild && spousesSpouseIsParentOfChild && childHasBastardTrait && spouseOpinionOfChild < 50) {
     success -= 20;
   }
 
