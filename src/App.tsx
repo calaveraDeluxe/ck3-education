@@ -31,6 +31,7 @@ export function App(): React.ReactNode {
   const showIcons = false;
 
   return <>
+    <title>{`${import.meta.env.PROD ? "" : "🚧 "}CK3 Education Calc`}</title>
     <Row>
       {
         showIcons
