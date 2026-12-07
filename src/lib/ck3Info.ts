@@ -8,9 +8,9 @@ import { modifierIcons, skillIcons, traitIcons } from "../assets/icons";
 export const NUMBER_OF_ROLLS = 10;
 
 export const IntellectTrait = {
-  BadIntellect1: "BadIntellect1",
-  BadIntellect2: "BadIntellect2",
   BadIntellect3: "BadIntellect3",
+  BadIntellect2: "BadIntellect2",
+  BadIntellect1: "BadIntellect1",
   GoodIntellect1: "GoodIntellect1",
   GoodIntellect2: "GoodIntellect2",
   GoodIntellect3: "GoodIntellect3",
