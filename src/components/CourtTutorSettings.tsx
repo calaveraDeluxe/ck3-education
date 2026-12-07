@@ -4,8 +4,8 @@ import { Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
 import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorResult, $hasCourtTutor } from "../store/store";
 import { AptitudeRadioSelect } from "./AptitudeRadioSelect";
+import { BarChartVertical } from "./BarChartVertical";
 import { Checkbox } from "./Checkbox";
-import { SegmentChart } from "./SegmentChart";
 import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 
@@ -38,7 +38,7 @@ export function CourtTutorSettings(): React.ReactNode {
         </AptitudeRadioSelect>
         Traits:
         <TraitRadio options={[Trait.ConfucianEducation]} value={courtTutorConfucianEducationTrait} toggle={toggleCourtTutorConfucianEducationTrait}></TraitRadio>
-        <SegmentChart entriesOrProbabilityMap={courtTutorResult} type="key-gradient" />
+        <BarChartVertical entriesOrProbabilityMap={courtTutorResult} type="value-gradient" title="Court Tutor point distribution" />
       </div>
     }
   </div>;

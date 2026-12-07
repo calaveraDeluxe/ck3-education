@@ -1,8 +1,9 @@
 import cl from "classnames";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { Skill, skilltoName, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $childEducationFocusSkill, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $guardianCultureHasTraditionBeaconOfLearning, $hasEducator } from "../store/store";
+import { $childEducationFocusSkill, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $guardianCultureHasTraditionBeaconOfLearning, $hasEducator, $wardEducationResult } from "../store/store";
+import { BarChartVertical } from "./BarChartVertical";
 import { Checkbox } from "./Checkbox";
 import { Icon } from "./Icon";
 import { InputRangeSkill } from "./InputRangeSkill";
@@ -23,6 +24,7 @@ export function EducatorSettings(): React.ReactNode {
   const [educatorCultureHasTraditionNorthernStories, setEducatorCultureHasTraditionNorthernStories] = useAtom($educatorCultureHasTraditionNorthernStories);
   const [guardianCultureHasTraditionBeaconOfLearning, setGuardianCultureHasTraditionBeaconOfLearning] = useAtom($guardianCultureHasTraditionBeaconOfLearning);
   const [educatorHouseHasAttributeService, setEducatorHouseHasAttributeService] = useAtom($educatorHouseHasAttributeService);
+  const wardEducationResult = useAtomValue($wardEducationResult);
 
   const trainingSkillIsLearning = childEducationFocusSkill === Skill.Learning;
 
@@ -97,6 +99,7 @@ export function EducatorSettings(): React.ReactNode {
             </SettingsTooltip>
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
+        <BarChartVertical entriesOrProbabilityMap={wardEducationResult} type="points" title="Ward Education point distribution" />
       </div>
     }
   </div>;

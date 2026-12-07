@@ -1,8 +1,9 @@
 import cl from "classnames";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { Modifier, Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
-import { $hostHasSpouse, $hostSpouseEruditeTrait, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpousesSpouseIsParentOfChild } from "../store/store";
+import { $hostHasSpouse, $hostSpouseEruditeTrait, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpousesSpouseIsParentOfChild, $spousePatrongeResult } from "../store/store";
+import { BarChartVertical } from "./BarChartVertical";
 import { Checkbox } from "./Checkbox";
 import { InputRangeInt } from "./InputRangeInt";
 import { InputRangeSkill } from "./InputRangeSkill";
@@ -22,6 +23,7 @@ export function HostSpouseSettings(): React.ReactNode {
   const [hostSpouseLearningCharacterModifier, toggleHostSpouseLearningCharacterModifier] = useToggleAtom($hostSpouseModifierLearning);
   const [hostSpouseLearningSkillValue, setHostSpouseLearningSkillValue] = useAtom($hostSpouseLearningSkillValue);
   const [hostSpouseIsPerformingPatronageTask, setHostSpouseIsPerformingPatronageTask] = useAtom($hostSpouseIsPerformingPatronageTask);
+  const spousePatrongeResult = useAtomValue($spousePatrongeResult);
 
   return <div className={cl("SettingsSection", { "SettingsSection--open": hostHasSpouse })}>
     <div className='SettingsSection-Header'>
@@ -44,6 +46,7 @@ export function HostSpouseSettings(): React.ReactNode {
         <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={hostSpouseLearningCharacterModifier} toggle={toggleHostSpouseLearningCharacterModifier}></ModifierRadio>
         <InputRangeSkill skill={Skill.Learning} setSkillValue={setHostSpouseLearningSkillValue} skillValue={hostSpouseLearningSkillValue}>Spouse learning skill</InputRangeSkill>
         <Checkbox value={hostSpouseIsPerformingPatronageTask} onChange={setHostSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
+        <BarChartVertical entriesOrProbabilityMap={spousePatrongeResult} type="value-gradient" title="Spouse Patronge point distribution" />
       </div>
     }
   </div>;

@@ -13,15 +13,13 @@ import "./components/IconGrid";
 import { Icons } from "./components/IconGrid";
 import { Row } from "./components/Row";
 import { ChildSettings } from "./components/Settings/ChildSettings";
-import { $childEducationFocusSkill, $culturalTraditionBeaconOfLearningPoints, $guardianCultureHasTraditionBeaconOfLearning, $hasCourtTutor, $hasEducator, $hostHasSpouse, $probabilities, $quantizedProbabilities, $selectedTab, $spousePatrongeResult, $wardEducationResult } from "./store/store";
+import { $childEducationFocusSkill, $culturalTraditionBeaconOfLearningPoints, $guardianCultureHasTraditionBeaconOfLearning, $hasCourtTutor, $hasEducator, $hostHasSpouse, $probabilities, $quantizedProbabilities, $selectedTab } from "./store/store";
 
 
 export function App(): React.ReactNode {
   const probabilities = useAtomValue($probabilities);
   const quantizedProbabilities = useAtomValue($quantizedProbabilities);
   const childEducationFocusSkill = useAtomValue($childEducationFocusSkill);
-  const wardEducationResult = useAtomValue($wardEducationResult);
-  const spousePatrongeResult = useAtomValue($spousePatrongeResult);
   const culturalTraditionBeaconOfLearningPoints = useAtomValue($culturalTraditionBeaconOfLearningPoints);
   const guardianCultureHasTraditionBeaconOfLearning = useAtomValue($guardianCultureHasTraditionBeaconOfLearning);
 
@@ -50,16 +48,6 @@ export function App(): React.ReactNode {
               <Row>
                 <Column>
                   <BarChartVertical entriesOrProbabilityMap={probabilities} type="points" title="Education point distribution at 16th birthday" />
-                </Column>
-              </Row>
-              <Row>
-                <Column>
-                  <BarChartVertical entriesOrProbabilityMap={wardEducationResult} type="points" title="Ward Education point distribution" />
-                </Column>
-              </Row>
-              <Row>
-                <Column>
-                  <BarChartVertical entriesOrProbabilityMap={spousePatrongeResult} type="value-gradient" title="Spouse Patronge point distribution" />
                 </Column>
               </Row>
               {guardianCultureHasTraditionBeaconOfLearning
