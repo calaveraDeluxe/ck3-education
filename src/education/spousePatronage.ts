@@ -180,17 +180,21 @@ export function spousePatronage(
   spouseLearningSkill: number,
   spouseIsPerformingPatronageTask: boolean
 ): ProbabilityMap {
-  if (!(spouseLearningTier1Trigger(spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask) && childHasEducationFocusTrigger())) {
+
+  const hasLearningTier1Trigger = spouseLearningTier1Trigger(spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask);
+  if (!(hasLearningTier1Trigger && childHasEducationFocusTrigger())) {
     return PROBABILITY_MAP_IDENTITY;
   }
 
   let success = 7;
 
-  if (spouseLearningTier2Trigger(spouseOpinionOfLiege, spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask)) {
+  const hasLearningTier2Trigger = spouseLearningTier2Trigger(spouseOpinionOfLiege, spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask);
+  if (hasLearningTier2Trigger) {
     success += 7;
   }
 
-  if (spouseLearningTier3Trigger(spouseOpinionOfLiege, spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask)) {
+  const hasLearningTier3Trigger = spouseLearningTier3Trigger(spouseOpinionOfLiege, spouseCharacterModifiers, spouseTraits, spouseLearningSkill, spouseIsPerformingPatronageTask);
+  if (hasLearningTier3Trigger) {
     success += 7;
   }
 
