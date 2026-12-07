@@ -1,5 +1,7 @@
 import { Modifier, NUMBER_OF_ROLLS, Trait } from "../lib/ck3Info";
+import { Condition, ConditionAnd, ConditionOr, ConditionText } from "../lib/conditions";
 import { PROBABILITY_MAP_IDENTITY, ProbabilityMap, probabilityMapOfGettingExactlyAfterNTries } from "../lib/probability";
+
 
 // From 00_basic_values.txt
 const _lowSkillRating = 5;
@@ -28,6 +30,14 @@ spouse_learning_tier_1_trigger = {
 }
 */
 function spouseLearningTier1Trigger(spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
+  const _condition: Condition = new ConditionOr([
+    new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning1)", spouseCharacterModifiers.includes(Modifier.Learning1)),
+    new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning2)", spouseCharacterModifiers.includes(Modifier.Learning2)),
+    new ConditionText("spouseTraits.includes(Trait.Erudite)", spouseTraits.includes(Trait.Erudite)),
+    new ConditionText("spouseLearningSkill >= mediocreSkillRating", spouseLearningSkill >= mediocreSkillRating),
+    new ConditionText("spouseIsPerformingPatronageTask", spouseIsPerformingPatronageTask),
+  ]);
+
   return spouseCharacterModifiers.includes(Modifier.Learning1) ||
     spouseCharacterModifiers.includes(Modifier.Learning2) ||
     spouseTraits.includes(Trait.Erudite) ||
@@ -60,6 +70,24 @@ spouse_learning_tier_2_trigger = {
 }
 */
 function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): boolean {
+  const _condition: Condition = new ConditionAnd([
+    new ConditionText("spouseOpinionOfLiege > 30", spouseOpinionOfLiege > 30),
+    new ConditionOr([
+      new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning2)", spouseCharacterModifiers.includes(Modifier.Learning2)),
+      new ConditionText("spouseTraits.includes(Trait.Erudite)", spouseTraits.includes(Trait.Erudite)),
+      new ConditionText("spouseLearningSkill >= decentSkillRating", spouseLearningSkill >= decentSkillRating),
+      new ConditionAnd([
+        new ConditionText("spouseIsPerformingPatronageTask", spouseIsPerformingPatronageTask),
+        new ConditionOr([
+          new ConditionText("spouseLearningSkill >= mediumSkillRating", spouseLearningSkill >= mediumSkillRating),
+          new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning1)", spouseCharacterModifiers.includes(Modifier.Learning1)),
+          new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning2)", spouseCharacterModifiers.includes(Modifier.Learning2)),
+          new ConditionText("spouseTraits.includes(Trait.Erudite)", spouseTraits.includes(Trait.Erudite)),
+        ])
+      ])
+    ])
+  ]);
+
   return spouseOpinionOfLiege > 30 &&
     (
       spouseCharacterModifiers.includes(Modifier.Learning2) ||
@@ -75,6 +103,28 @@ function spouseLearningTier2Trigger(spouseOpinionOfLiege: number, spouseCharacte
         )
       )
     );
+}
+
+export function spouseLearningTier2Condition(spouseOpinionOfLiege: number, spouseCharacterModifiers: Modifier[], spouseTraits: Trait[], spouseLearningSkill: number, spouseIsPerformingPatronageTask: boolean): Condition {
+  const condition: Condition = new ConditionAnd([
+    new ConditionText("spouseOpinionOfLiege > 30", spouseOpinionOfLiege > 30),
+    new ConditionOr([
+      new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning2)", spouseCharacterModifiers.includes(Modifier.Learning2)),
+      new ConditionText("spouseTraits.includes(Trait.Erudite)", spouseTraits.includes(Trait.Erudite)),
+      new ConditionText("spouseLearningSkill >= decentSkillRating", spouseLearningSkill >= decentSkillRating),
+      new ConditionAnd([
+        new ConditionText("spouseIsPerformingPatronageTask", spouseIsPerformingPatronageTask),
+        new ConditionOr([
+          new ConditionText("spouseLearningSkill >= mediumSkillRating", spouseLearningSkill >= mediumSkillRating),
+          new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning1)", spouseCharacterModifiers.includes(Modifier.Learning1)),
+          new ConditionText("spouseCharacterModifiers.includes(Modifier.Learning2)", spouseCharacterModifiers.includes(Modifier.Learning2)),
+          new ConditionText("spouseTraits.includes(Trait.Erudite)", spouseTraits.includes(Trait.Erudite)),
+        ])
+      ])
+    ])
+  ]);
+
+  return condition;
 }
 
 /*
