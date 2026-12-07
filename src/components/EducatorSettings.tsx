@@ -24,6 +24,8 @@ export function EducatorSettings(): React.ReactNode {
   const [guardianCultureHasTraditionBeaconOfLearning, setGuardianCultureHasTraditionBeaconOfLearning] = useAtom($guardianCultureHasTraditionBeaconOfLearning);
   const [educatorHouseHasAttributeService, setEducatorHouseHasAttributeService] = useAtom($educatorHouseHasAttributeService);
 
+  const trainingSkillIsLearning = childEducationFocusSkill === Skill.Learning;
+
   return <div className={cl("SettingsSection", { "SettingsSection--open": hasEducator })}>
     <div className='SettingsSection-Header'>
       <Checkbox value={hasEducator} onChange={setHasEducator}>
@@ -36,7 +38,10 @@ export function EducatorSettings(): React.ReactNode {
         <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
         <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>
 
-        <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkillValue} setSkillValue={setEducatorTrainingSkillValue}>{skilltoName.get(childEducationFocusSkill)} skill</InputRangeSkill>
+        {!trainingSkillIsLearning
+          ? <InputRangeSkill skill={childEducationFocusSkill} skillValue={educatorTrainingSkillValue} setSkillValue={setEducatorTrainingSkillValue}>{skilltoName.get(childEducationFocusSkill)} skill</InputRangeSkill>
+          : null
+        }
         <InputRangeSkill skill={Skill.Learning} skillValue={educatorLearningSkillValue} setSkillValue={setEducatorLearningSkillValue}>Learning skill</InputRangeSkill>
 
         <Checkbox value={educatorCultureHasTraditionStoryteller} onChange={setEducatorCultureHasTraditionStoryteller}>

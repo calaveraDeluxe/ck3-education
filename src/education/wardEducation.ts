@@ -10,8 +10,8 @@ export function wardEducation(
   childCultureHasFlagBetterStewardshipEducation: boolean,
   hasEducator: boolean,
   educatorTraits: Trait[],
-  educatorTrainingSkill: number,
-  educatorLearningSkill: number,
+  educatorTrainingSkillValue: number,
+  educatorLearningSkillValue: number,
   educatorCultureHasFlagBetterWardEducation: boolean,
   educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance: boolean,
 
@@ -25,8 +25,8 @@ export function wardEducation(
       childCultureHasFlagBetterStewardshipEducation,
       hasEducator,
       educatorTraits,
-      educatorTrainingSkill,
-      educatorLearningSkill,
+      educatorTrainingSkillValue,
+      educatorLearningSkillValue,
       educatorCultureHasFlagBetterWardEducation,
       educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance
     );
@@ -49,8 +49,8 @@ function successModifications(
   childCultureHasFlagBetterStewardshipEducation: boolean,
   hasEducator: boolean,
   educatorTraits: Trait[],
-  educatorTrainingSkill: number,
-  educatorLearningSkill: number,
+  educatorTrainingSkillValue: number,
+  educatorLearningSkillValue: number,
   educatorCultureHasFlagBetterWardEducation: boolean,
   educatorHouseHasAspirationParameterServiceHouseImprovedEducatorOutcomeChance: boolean
 ): number {
@@ -83,8 +83,12 @@ function successModifications(
       successModification += 5;
     }
 
-    successModification += educatorTrainingSkill * 0.4; // educator_skill_modifier_factor
-    successModification += educatorLearningSkill * 0.2; // educator_learning_skill_modifier_factor
+    if (childEducationFocusSkill === Skill.Learning) {
+      successModification += educatorLearningSkillValue * 0.4; // educator_skill_modifier_factor
+    } else {
+      successModification += educatorTrainingSkillValue * 0.4; // educator_skill_modifier_factor
+    }
+    successModification += educatorLearningSkillValue * 0.2; // educator_learning_skill_modifier_factor
 
     if (educatorCultureHasFlagBetterWardEducation) {
       successModification += 10;
