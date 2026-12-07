@@ -40,6 +40,7 @@ export function CourtTutorSettings(): React.ReactNode {
         </AptitudeRadioSelect>
         Traits:
         <TraitRadio options={[Trait.ConfucianEducation]} value={courtTutorConfucianEducationTrait} toggle={toggleCourtTutorConfucianEducationTrait}></TraitRadio>
+        <hr />
         <BarChartVertical entriesOrProbabilityMap={courtTutorResult} type="value-gradient" title="Court Tutor point distribution" />
       </div>
     }

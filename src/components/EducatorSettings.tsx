@@ -101,6 +101,7 @@ export function EducatorSettings(): React.ReactNode {
             </SettingsTooltip>
           </Checkbox.ContentOutsideLabel>
         </Checkbox>
+        <hr />
         <BarChartVertical entriesOrProbabilityMap={wardEducationResult} type="points" title="Ward Education point distribution" />
       </div>
     }

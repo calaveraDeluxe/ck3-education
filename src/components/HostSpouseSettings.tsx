@@ -48,6 +48,7 @@ export function HostSpouseSettings(): React.ReactNode {
         <ModifierRadio options={[Modifier.Learning1, Modifier.Learning2]} value={hostSpouseLearningCharacterModifier} toggle={toggleHostSpouseLearningCharacterModifier}></ModifierRadio>
         <InputRangeSkill skill={Skill.Learning} setSkillValue={setHostSpouseLearningSkillValue} skillValue={hostSpouseLearningSkillValue}>Spouse learning skill</InputRangeSkill>
         <Checkbox value={hostSpouseIsPerformingPatronageTask} onChange={setHostSpouseIsPerformingPatronageTask}>Spouse is performing patronage task</Checkbox>
+        <hr />
         <BarChartVertical entriesOrProbabilityMap={spousePatrongeResult} type="value-gradient" title="Spouse Patronge point distribution" />
       </div>
     }
