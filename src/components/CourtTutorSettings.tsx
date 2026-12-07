@@ -1,5 +1,5 @@
-import cl from "classnames";
 import { useAtom, useAtomValue } from "jotai";
+import { createBlock } from "../lib/block";
 import { Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
 import { $courtTutorAptitude, $courtTutorConfucianEducationTrait, $courtTutorResult, $hasCourtTutor } from "../store/store";
@@ -10,14 +10,16 @@ import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 
 
+const $SettingsSection = createBlock("SettingsSection");
+
 export function CourtTutorSettings(): React.ReactNode {
   const [hasCourtTutor, setHasCourtTutor] = useAtom($hasCourtTutor);
   const [courtTutorAptitude, setCourtTutorAptitude] = useAtom($courtTutorAptitude);
   const [courtTutorConfucianEducationTrait, toggleCourtTutorConfucianEducationTrait] = useToggleAtom($courtTutorConfucianEducationTrait);
   const courtTutorResult = useAtomValue($courtTutorResult);
 
-  return <div className={cl("SettingsSection", { "SettingsSection--open": hasCourtTutor })}>
-    <div className='SettingsSection-Header'>
+  return <div className={$SettingsSection({ open: hasCourtTutor })}>
+    <div className={$SettingsSection.Header()}>
       <Checkbox value={hasCourtTutor} onChange={setHasCourtTutor}>
         <span>Court Tutor / Guru</span>
       </Checkbox>
@@ -30,7 +32,7 @@ export function CourtTutorSettings(): React.ReactNode {
     </div>
 
     {hasCourtTutor &&
-      <div className="SettingsSection-Body">
+      <div className={$SettingsSection.Body()}>
         <AptitudeRadioSelect name="courtTutorAptitude" aptitude={courtTutorAptitude} onChange={setCourtTutorAptitude}>
           <Tooltip iconName="Warning">
             If no court tutor is employed and the Guru is picked instead, the game still considers the aptitude as a Court Tutor, not as Guru.

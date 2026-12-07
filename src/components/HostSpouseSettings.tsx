@@ -1,5 +1,5 @@
-import cl from "classnames";
 import { useAtom, useAtomValue } from "jotai";
+import { createBlock } from "../lib/block";
 import { Modifier, Skill, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
 import { $hostHasSpouse, $hostSpouseEruditeTrait, $hostSpouseIsParentOfChild, $hostSpouseIsPerformingPatronageTask, $hostSpouseLearningSkillValue, $hostSpouseModifierLearning, $hostSpouseOpinionOfChild, $hostSpouseOpinionOfLiege, $hostSpousesSpouseIsParentOfChild, $spousePatrongeResult } from "../store/store";
@@ -13,6 +13,8 @@ import { Tooltip } from "./Tooltip";
 import { TraitRadio } from "./TraitRadio";
 
 
+const $SettingsSection = createBlock("SettingsSection");
+
 export function HostSpouseSettings(): React.ReactNode {
   const [hostHasSpouse, setHostHasSpouse] = useAtom($hostHasSpouse);
   const [hostSpouseIsParentOfChild, setHostSpouseIsParentOfChild] = useAtom($hostSpouseIsParentOfChild);
@@ -25,8 +27,8 @@ export function HostSpouseSettings(): React.ReactNode {
   const [hostSpouseIsPerformingPatronageTask, setHostSpouseIsPerformingPatronageTask] = useAtom($hostSpouseIsPerformingPatronageTask);
   const spousePatrongeResult = useAtomValue($spousePatrongeResult);
 
-  return <div className={cl("SettingsSection", { "SettingsSection--open": hostHasSpouse })}>
-    <div className='SettingsSection-Header'>
+  return <div className={$SettingsSection({ open: hostHasSpouse })}>
+    <div className={$SettingsSection.Header()}>
       <Checkbox value={hostHasSpouse} onChange={setHostHasSpouse}>
         <span>Host Spouse</span>
       </Checkbox>
@@ -35,7 +37,7 @@ export function HostSpouseSettings(): React.ReactNode {
       </Tooltip>
     </div>
     {hostHasSpouse &&
-      <div className="SettingsSection-Body">
+      <div className={$SettingsSection.Body()}>
         <Checkbox value={hostSpouseIsParentOfChild} onChange={setHostSpouseIsParentOfChild}>Spouse is parent of child</Checkbox>
         <Checkbox value={hostSpousesSpouseIsParentOfChild} onChange={setHostSpousesSpouseIsParentOfChild}>Spouse's spouse is parent of child</Checkbox>
         <InputRangeInt value={hostSpouseOpinionOfChild} onChange={setHostSpouseOpinionOfChild} min={-100} max={100}><OpinionText value={hostSpouseOpinionOfChild} /> Spouse opinion of child</InputRangeInt>

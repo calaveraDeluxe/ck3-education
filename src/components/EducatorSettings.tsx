@@ -1,5 +1,5 @@
-import cl from "classnames";
 import { useAtom, useAtomValue } from "jotai";
+import { createBlock } from "../lib/block";
 import { Skill, skilltoName, Trait } from "../lib/ck3Info";
 import { useToggleAtom } from "../lib/useToggleState";
 import { $childEducationFocusSkill, $educatorCultureHasTraditionDynasticPragmatism, $educatorCultureHasTraditionNobleAdoption, $educatorCultureHasTraditionNorthernStories, $educatorCultureHasTraditionStoryteller, $educatorHouseHasAttributeService, $educatorIntellectTrait, $educatorLearningSkillValue, $educatorTrainingSkillValue, $educatorWisdomTrait, $guardianCultureHasTraditionBeaconOfLearning, $hasEducator, $wardEducationResult } from "../store/store";
@@ -10,6 +10,8 @@ import { InputRangeSkill } from "./InputRangeSkill";
 import { SettingsTooltip } from "./SettingsTooltip";
 import { TraitRadio } from "./TraitRadio";
 
+
+const $SettingsSection = createBlock("SettingsSection");
 
 export function EducatorSettings(): React.ReactNode {
   const [childEducationFocusSkill] = useAtom($childEducationFocusSkill);
@@ -28,14 +30,14 @@ export function EducatorSettings(): React.ReactNode {
 
   const trainingSkillIsLearning = childEducationFocusSkill === Skill.Learning;
 
-  return <div className={cl("SettingsSection", { "SettingsSection--open": hasEducator })}>
-    <div className='SettingsSection-Header'>
+  return <div className={$SettingsSection({ open: hasEducator })}>
+    <div className={$SettingsSection.Header()}>
       <Checkbox value={hasEducator} onChange={setHasEducator}>
         <span>Educator</span>
       </Checkbox>
     </div>
     {hasEducator &&
-      <div className="SettingsSection-Body">
+      <div className={$SettingsSection.Body()}>
         Traits:
         <TraitRadio options={[Trait.BadIntellect3, Trait.BadIntellect2, Trait.BadIntellect1, Trait.GoodIntellect1, Trait.GoodIntellect2, Trait.GoodIntellect3]} value={educatorIntellectTrait} toggle={toggleEducatorIntellectTrait}></TraitRadio>
         <TraitRadio options={[Trait.Dull, Trait.Shrewd]} value={educatorWisdomTrait} toggle={toggleEducatorWisdomTrait}></TraitRadio>

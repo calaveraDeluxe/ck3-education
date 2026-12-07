@@ -1,4 +1,5 @@
 import { useAtom } from "jotai";
+import { createBlock } from "../../lib/block";
 import { BastardTrait, InbredTrait, IntellectTrait, Modifier, Skill, WisdomTrait } from "../../lib/ck3Info";
 import { useToggleAtom } from "../../lib/useToggleState";
 import { $childBastardTrait, $childCourtHasGovernmentMonasticHolyOrder, $childCultureHasTraditionAgrarian, $childCultureHasTraditionCharismatic, $childCultureHasTraditionFamilyEntrepreneurship, $childDynastyHasKinLegacyStudiousYouth, $childDynastyHasLegitimacyLegacyDieuEtMonDroit, $childEducationAffinity, $childEducationFocusSkill, $childEstateHasEducationHall, $childInbredTrait, $childIntellectTrait, $childModifierSpecialTutelage, $childModifierStudyingAtUniversity, $childReligionHasSpecialDoctrineAhimsa, $childWisdomTrait } from "../../store/store";
@@ -10,6 +11,8 @@ import { SettingsTooltip } from "../SettingsTooltip";
 import { SkillRadio } from "../SkillRadio";
 import { TraitRadio } from "../TraitRadio";
 
+
+const $SettingsSection = createBlock("SettingsSection");
 
 const childEducationFocusSkillOptions = [Skill.Diplomacy, Skill.Martial, Skill.Stewardship, Skill.Intrigue, Skill.Learning];
 const childIntellectTraitOptions = Object.values(IntellectTrait);
@@ -35,13 +38,13 @@ export function ChildSettings(): React.ReactNode {
   const [childDynastyHasLegitimacyLegacyDieuEtMonDroit, setChildDynastyHasLegitimacyLegacyDieuEtMonDroit] = useAtom($childDynastyHasLegitimacyLegacyDieuEtMonDroit);
   const [childCourtHasGovernmentMonasticHolyOrder, setChildCourtHasGovernmentMonasticHolyOrder] = useAtom($childCourtHasGovernmentMonasticHolyOrder);
 
-  return <div className="SettingsSection SettingsSection--open">
-    <div className='SettingsSection-Header'>
+  return <div className={$SettingsSection({ open: true })}>
+    <div className={$SettingsSection.Header()}>
       <Icon icon={"Child"} />
       <span>Child</span>
     </div>
 
-    <div className='SettingsSection-Body'>
+    <div className={$SettingsSection.Body()}>
       Education Focus:
       <SkillRadio options={childEducationFocusSkillOptions} value={childEducationFocusSkill} toggle={setChildEducationFocusSkill}></SkillRadio>
 
