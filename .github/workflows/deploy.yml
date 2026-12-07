@@ -30,6 +30,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - id: read-commit-info
+        run: |
+          echo "sha_short=$(git rev-parse --short "$GITHUB_SHA")" >> $GITHUB_OUTPUT
+          echo "title=$(git log --format=%B -n 1 HEAD | head -n 1)" >> $GITHUB_OUTPUT
+
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -37,8 +43,13 @@ jobs:
           cache: "npm"
       - name: Install dependencies
         run: npm ci
+
       - name: Build
         run: npm run build
+        env:
+          VITE_GIT_COMMIT_SHA_SHORT: ${{ steps.read-commit-info.outputs.sha_short }}
+          VITE_GIT_COMMIT_TITLE: ${{ steps.read-commit-info.outputs.title }}
+
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload artifact

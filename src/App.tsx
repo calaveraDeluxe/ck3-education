@@ -36,6 +36,9 @@ export function App(): React.ReactNode {
         showIcons
           ? <Column><Icons /></Column>
           : <>
+            <pre>
+              {JSON.stringify(import.meta.env, null, 2)}
+            </pre>
             <Column sticky>
               <Row>
                 <Column>
