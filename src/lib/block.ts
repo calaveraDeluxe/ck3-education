@@ -22,7 +22,7 @@ function createBlockCl(name: string, styles?: CSSModuleClasses): ClassNamesFunct
 
       const mangledName = styles[name];
       if (!mangledName) {
-        console.warn(`no style mapping for ${name}`);
+        // console.warn(`no style mapping for ${name}`);
       }
       return mangledName;
     }
@@ -42,7 +42,7 @@ function createBlockCl(name: string, styles?: CSSModuleClasses): ClassNamesFunct
 
     namesToFnCache.set(name, cachedFn);
   } else {
-    console.log("createBlockCl cache hit");
+    // console.log("createBlockCl cache hit");
   }
 
   return cachedFn;
