@@ -87,7 +87,7 @@ export function App(): React.ReactNode {
       }
     </Row>
     <a className="Version" href="https://github.com/calaveraDeluxe/ck3-education" target="_blank">
-      {import.meta.env.VITE_GIT_COMMIT_SHA_SHORT || "asdad454"}
+      {import.meta.env.VITE_GIT_COMMIT_SHA_SHORT || "-- local --"}
     </a>
   </>;
 }
