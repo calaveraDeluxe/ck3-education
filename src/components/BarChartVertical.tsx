@@ -16,11 +16,13 @@ type BarChartVerticalParams = {
 
 export function BarChartVertical({ entriesOrProbabilityMap, title, type }: BarChartVerticalParams): React.ReactNode {
   const entries = prepareEntries(entriesOrProbabilityMap, type);
-  return <div className={cl("BarChartVertical", { [`BarChartVertical--type-${type}`]: true })} style={{ "--BarChartVertical-entry-count": entries.length } as React.CSSProperties}>
+  const style = { "--BarChartVertical-entry-count": entries.length } as React.CSSProperties;
+
+  return <div className={cl("BarChartVertical", { [`BarChartVertical--type-${type}`]: true })} style={style}>
     <div className="BarChartVertical-Title">{title}</div>
     <div className="BarChartVertical-Chart">
       {entries.map(([label, value, percentOfMax, style], i) => {
-        const divStyle = { ...{ "--BarChartVertical-height": percentOfMax }, ...(style ?? {}) } as React.CSSProperties;
+        const divStyle = { ...{ "--BarChartVertical-height": _.round(percentOfMax, 3) }, ...(style ?? {}) } as React.CSSProperties;
         const key = `${label}-${i}`;
         return <div key={key} className='BarChartVertical-Bar' style={divStyle} title={`${label} - ${roundedValue(value)}%`}></div>;
       })}
